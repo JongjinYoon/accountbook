@@ -15,7 +15,7 @@
   \*********************************************************************************************************************************************************************************************/
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
-eval("__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! axios */ \"./node_modules/axios/lib/axios.js\");\n\n/* harmony default export */ __webpack_exports__[\"default\"] = ({\n  name: 'MainContent',\n  components: {},\n  setup() {\n    axios__WEBPACK_IMPORTED_MODULE_0__[\"default\"].get(\"/api/items\").then(res => {\n      console.log(res);\n    });\n  }\n});\n\n//# sourceURL=webpack://frontend/./src/components/MainContent.vue?./node_modules/babel-loader/lib/index.js??clonedRuleSet-40.use%5B0%5D!./node_modules/vue-loader/dist/index.js??ruleSet%5B0%5D.use%5B0%5D");
+eval("__webpack_require__.r(__webpack_exports__);\n/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! axios */ \"./node_modules/axios/lib/axios.js\");\n\n/* harmony default export */ __webpack_exports__[\"default\"] = ({\n  name: 'MainContent',\n  components: {},\n  setup() {\n    axios__WEBPACK_IMPORTED_MODULE_0__[\"default\"].get(\"/api/menuList/topMenu\").then(res => {\n      console.log(res);\n    });\n  }\n});\n\n//# sourceURL=webpack://frontend/./src/components/MainContent.vue?./node_modules/babel-loader/lib/index.js??clonedRuleSet-40.use%5B0%5D!./node_modules/vue-loader/dist/index.js??ruleSet%5B0%5D.use%5B0%5D");
 
 /***/ }),
 

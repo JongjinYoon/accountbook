@@ -32,7 +32,7 @@
 
         },
         setup() {
-            axios.get("/api/items").then((res) => {
+            axios.get("/api/menuList/topMenu").then((res) => {
                 console.log(res);
             })
         }
