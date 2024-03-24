@@ -15,8 +15,8 @@ public class MainController {
     @Autowired
     MenuInfoRepository menuInfoRepository;
 
-    @GetMapping("/api/menuList/topMenu")
-    public List<MenuInfo> getTopMenuList() {
+    @GetMapping("/api/menuList/menuInfo")
+    public List<MenuInfo> getMenuList() {
         List<MenuInfo> menuList = menuInfoRepository.findAll();
 
         return menuList;

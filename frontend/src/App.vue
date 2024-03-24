@@ -1,7 +1,9 @@
 <template>
-  <TopManu />
-  <SideMenu />
-  <router-view></router-view>
+  <div>
+    <TopManu />
+    <SideMenu />
+    <router-view></router-view>
+  </div>
 </template>
 
 <script>
