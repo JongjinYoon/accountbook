@@ -6,18 +6,19 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.account.accountbook.dto.MenuInfoDto;
 import com.account.accountbook.entity.MenuInfo;
-import com.account.accountbook.repository.MenuInfoRepository;
+import com.account.accountbook.service.MainService;
 
 @RestController
 public class MainController {
     
     @Autowired
-    MenuInfoRepository menuInfoRepository;
+    MainService mainService;
 
     @GetMapping("/api/menuList/menuInfo")
-    public List<MenuInfo> getMenuList() {
-        List<MenuInfo> menuList = menuInfoRepository.findAll();
+    public List<MenuInfoDto> getMenuList() {
+        List<MenuInfoDto> menuList = mainService.getMenuInfo();
 
         return menuList;
     }
