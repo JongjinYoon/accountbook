@@ -5,14 +5,8 @@
             <div class="container-fluid">
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                        <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="#">매입관리</a>
-                        </li>
-                        <li class="nav-item">
-                        <a class="nav-link" href="#">매출관리</a>
-                        </li>
-                        <li class="nav-item">
-                        <a class="nav-link" href="#">재고관리</a>
+                        <li v-for = "item in items" :key="item.menu_code" class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="#">{{ item.menu_name }}</a>
                         </li>
                     </ul>
                     <form class="d-flex" role="search">
@@ -30,6 +24,21 @@
 
 <script>
     export default {
-        name: 'TopManu'
+        name: 'TopManu',
+        data() {
+            return {
+                items: []
+            }
+        },
+        methods: {
+            setSideMenu() {
+                
+            }
+        },
+        mounted() {
+            this.axios.get("/main/menuList/menuInfo", { params: { type: 1 } }).then((res) => {
+                this.items = res.data;
+            })
+        }
     }
 </script>

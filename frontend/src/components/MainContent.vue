@@ -33,16 +33,7 @@
 
         },
         setup() {
-            // onMounted(function() {
-            //     this.axios.get("/main/menuList/menuInfo").then((res) => {
-            //         console.log(res);
-            //     })
-            // })            
-        },
-        mounted() {
-            this.axios.get("/main/menuList/menuInfo", { params: { type: 2 } }).then((res) => {
-                    console.log(res);
-                })
+
         }
     }
 </script>

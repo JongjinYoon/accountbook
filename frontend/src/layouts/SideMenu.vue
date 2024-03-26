@@ -78,6 +78,16 @@
 
 <script>
     export default {
-        name: 'SideManu'
+        name: 'SideManu',
+        data() {
+            return {
+                items: []
+            }
+        },
+        mounted() {
+            this.axios.get("/main/menuList/menuInfo", { params: { type: 2 } }).then((res) => {
+                this.items = res.data;
+            })
+        }
     }
 </script>
