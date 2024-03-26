@@ -21,9 +21,9 @@ public class MainService {
     @Autowired
     MenuInfoRepository menuInfoRepository;
 
-    public List<MenuInfoDto> getMenuInfo() {
+    public List<MenuInfoDto> getMenuInfo(int type) {
 
-        List<MenuInfo> menuList = menuInfoRepository.findByType(1);
+        List<MenuInfo> menuList = menuInfoRepository.findByType(type);
         List<MenuInfoDto> menuInfoDtoList = new ArrayList();
         for(MenuInfo temp: menuList) {
             MenuInfoDto menuInfoDto = MenuInfoDto.of(temp);
