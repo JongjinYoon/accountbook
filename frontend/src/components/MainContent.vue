@@ -23,25 +23,14 @@
     </div>
 </template>
 
-<script lang="ts">
-    import { defineComponent } from 'vue';
+<script setup lang="ts">
+    // import { ref } from 'vue'
     
-    export default defineComponent {
-        name: 'MainContent',
-        data() {
-            return {
-                upperMenuCode: = "ROOT" as String
-            }            
-        }, 
-        components: {
+    // const upperMenuCode = ref('ROOT')
 
-        },
-        methods: {
-            setSideMenu(menuCode: String) {
-                this.upperMenuCode = menuCode;
-            }
-        },
-        setup() {
-        }
-    }
+    // function setSideMenu(menuCode: string) { // eslint-disable-line no-unused-vars
+    //     console.log(upperMenuCode.value)
+    //     upperMenuCode.value = menuCode
+    // }
+
 </script>

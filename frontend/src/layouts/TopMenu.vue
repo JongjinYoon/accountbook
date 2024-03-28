@@ -5,8 +5,8 @@
             <div class="container-fluid">
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                        <li v-for = "item in items" :key="item.menu_code" class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="#" @click="this.$parent.setMenuCode(item.menu_code)">{{ item.menu_name }}</a>
+                        <li v-for = "item in items" :key="item.menu_info_pk" class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="#" @click="setMenuCode(item.menu_code)">{{ item.menu_name }}</a>
                         </li>
                     </ul>
                     <form class="d-flex" role="search">
@@ -23,19 +23,33 @@
 </template>
 
 <script lang="ts">
-    export default {
+    import { defineComponent } from 'vue';
+    import axios from "axios";
+
+    interface menu {
+      menu_info_pk: number,
+      type: number,
+      menu_name: String,
+      upper_menu_code: String,
+      menu_code: String,      
+    }
+
+    export default defineComponent({
         name: 'TopMenu',
         data() {
             return {
-                items: []
+                items: [] as Array<menu>
             }
         },
         methods: {
+            setMenuCode(menuCode: String) {
+                this.$emit('setMenuCode', menuCode); 
+            }
         },
         mounted() {
-            this.axios.get("/main/menuList/menuInfo", { params: { type: 1 } }).then((res) => {
+            axios.get("/main/menuList/menuInfo", { params: { type: 1 } }).then((res) => {
                 this.items = res.data;
             })
         }
-    }
+    })
 </script>
