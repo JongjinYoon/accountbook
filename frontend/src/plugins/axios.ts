@@ -1,4 +1,5 @@
 import axios from "axios";
+import lodash from './lodash';
 
 axios.defaults.baseURL = 'http://localhost:8080/';
 
@@ -16,6 +17,7 @@ axios.interceptors.request.use(function (config) {
 axios.interceptors.response.use(function (response) {
   // Any status code that lie within the range of 2xx cause this function to trigger
   // Do something with response data
+  response.data = lodash.methods.snakeToCamel(response.data)
   console.log('response interceptor!!!!')
   return response;
 }, function (error) {

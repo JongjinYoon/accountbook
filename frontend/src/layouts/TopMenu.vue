@@ -5,8 +5,8 @@
             <div class="container-fluid">
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                        <li v-for = "item in items" :key="item.menu_info_pk" class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="#" @click="setMenuCode(item.menu_code)">{{ item.menu_name }}</a>
+                        <li v-for = "item in items" :key="item.menuInfoPk" class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="#" @click="setMenuCode(item.menuCode)">{{ item.menuName }}</a>
                         </li>
                     </ul>
                     <form class="d-flex" role="search">
@@ -27,11 +27,11 @@
     import axios from "axios";
 
     interface menu {
-      menu_info_pk: number,
-      type: number,
-      menu_name: String,
-      upper_menu_code: String,
-      menu_code: String,      
+        menuInfoPk: number,
+        type: number,
+        menuName: String,
+        upperMenuCode: String,
+        menuCode: String,       
     }
 
     export default defineComponent({
@@ -53,3 +53,16 @@
         }
     })
 </script>
+
+<style scoped>
+    .navbar-brand {
+        padding-top: .75rem;
+        padding-bottom: .75rem;
+        background-color: rgba(0, 0, 0, .25);
+        box-shadow: inset -1px 0 0 rgba(0, 0, 0, .25);
+    }
+
+    .navbar .form-control {
+        padding: .75rem 1rem;
+    }
+</style>

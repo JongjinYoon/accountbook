@@ -1,19 +1,26 @@
 <template>
+  <svgIcon />
   <TopMenu v-on:setMenuCode="setMenuCode"/>
-  <SideMenu v-bind:upperMenuCode="upperMenuCode" v-on:setMenuCode="setMenuCode"/>
-  <Router-view></Router-view>
+  <div class="container-fluid">
+    <div class="row">
+      <SideMenu v-bind:upperMenuCode="upperMenuCode" v-on:setMenuCode="setMenuCode"/>
+      <Router-view></Router-view>
+    </div>
+  </div>
 </template>
 
 <script lang="ts">
   import { defineComponent } from 'vue';
   import TopMenu from './layouts/TopMenu.vue'
   import SideMenu from './layouts/SideMenu.vue'
+  import svgIcon from './layouts/svgIcon.vue'
 
   export default defineComponent({
     name: 'App',
     components: {
       TopMenu,
-      SideMenu
+      SideMenu,
+      svgIcon
     },
     data() {
       return {
@@ -37,12 +44,9 @@
 </script>
 
 <style>
-#app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-  margin-top: 60px;
-}
+  .bi {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+  }
 </style>
