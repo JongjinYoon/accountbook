@@ -1,5 +1,5 @@
 <template>
-  <div class="sidebar border border-right col-md-3 col-lg-2 p-0 bg-body-tertiary">
+  <div class="sidebar border border-right col-md-3 col-lg-2 p-0 bg-body-tertiary" style="height: 100vh;">
     <div class="offcanvas-md offcanvas-end bg-body-tertiary" tabindex="-1" id="sidebarMenu" aria-labelledby="sidebarMenuLabel">
       <div class="offcanvas-header">
         <h5 class="offcanvas-title" id="sidebarMenuLabel">21 °C</h5>
@@ -11,7 +11,7 @@
           <li v-for = "item in selectedMenu" :key="item.menuInfoPk" class="nav-item">
             <a class="nav-link active" aria-current="page" href="#">
               <svg class="bi"><use xlink:href="#file-earmark"/></svg>
-              {{ item.menuName }}
+              <router-link to="/registGoods"> {{ item.menuName }} </router-link>
             </a>
           </li>
         </ul>

@@ -4,7 +4,7 @@
   <div class="container-fluid">
     <div class="row">
       <SideMenu v-bind:upperMenuCode="upperMenuCode" v-on:setMenuCode="setMenuCode"/>
-      <Router-view></Router-view>
+      <router-view></router-view>
     </div>
   </div>
 </template>

@@ -1,6 +1,8 @@
 <template>
     <header class="navbar navbar-dark sticky-top bg-dark flex-md-nowrap p-0 shadow">
-        <a class="navbar-brand col-md- col-lg-2 me-0 px-3" href="#">21 °C</a>
+        <a class="navbar-brand col-md- col-lg-2 me-0 px-3" href="#">
+          <router-link to="/"> 21 °C </router-link>
+        </a>
         <nav class="navbar navbar-expand-lg bg-body-tertiary" style="width: 100%; background-color: #e3f2fd;">
             <div class="container-fluid">
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
