@@ -1,42 +1,53 @@
-<template>
-  <div class="sidebar border border-right col-md-3 col-lg-2 p-0 bg-body-tertiary" style="height: 100vh;">
-    <div class="offcanvas-md offcanvas-end bg-body-tertiary" tabindex="-1" id="sidebarMenu" aria-labelledby="sidebarMenuLabel">
-      <div class="offcanvas-header">
-        <h5 class="offcanvas-title" id="sidebarMenuLabel">21 °C</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebarMenu" aria-label="Close"></button>
+<template>  
+  <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
+    <div class="position-sticky pt-3" style="height: 100vh;">
+      <div>
+      <hr class="my-3">
+      <ul class="nav flex-column">
+        <li v-for = "(item, index) in selectedMenu" :key="item.menuInfoPk" class="nav-item" @click="setSelected(index)">
+          <router-link :aria-current="{'page': selected == index}" :class="{ 'nav-link': true, 'active': selected == index}" to="/registGoods">
+            <svg class="bi"><use xlink:href="#file-earmark"/></svg>
+            <span data-feather="{{ item.menuName }}"></span>
+            {{ item.menuName }} 
+          </router-link>
+        </li>
+      </ul>
       </div>
-
-      <div class="offcanvas-body d-md-flex flex-column p-0 pt-lg-3 overflow-y-auto">
-        <ul class="nav flex-column">
-          <li v-for = "item in selectedMenu" :key="item.menuInfoPk" class="nav-item">
-            <a class="nav-link active" aria-current="page" href="#">
-              <svg class="bi"><use xlink:href="#file-earmark"/></svg>
-              <router-link to="/registGoods"> {{ item.menuName }} </router-link>
-            </a>
-          </li>
-        </ul>
-
-        <hr class="my-3">
-          <ul class="nav flex-column mb-auto">
-            <li class="nav-item">
-              <a class="nav-link d-flex align-items-center gap-2" href="#">
-                <svg class="bi"><use xlink:href="#gear-wide-connected"/></svg>
-                  Settings
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link d-flex align-items-center gap-2" href="#">
-                <svg class="bi"><use xlink:href="#door-closed"/></svg>
-                  Sign out
-              </a>
-            </li>
-          </ul>
+      <div style="margin-top: 200%;">
+      <hr class="my-3" sty>
+      <ul class="nav flex-column mb-auto">
+        <li class="nav-item">
+          <a class="nav-link d-flex align-items-center gap-2" href="#">
+            <svg class="bi"><use xlink:href="#gear-wide-connected"/></svg>
+              Settings
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link d-flex align-items-center gap-2" href="#">
+            <svg class="bi"><use xlink:href="#door-closed"/></svg>
+              Sign out
+          </a>
+        </li>
+      </ul>
       </div>
     </div>
-  </div>
+  </nav>
 </template>
 
 <style scoped>
+  .sidebar {
+    position: fixed;
+    top: 10px;
+    /* rtl:raw:
+    right: 0;
+    */
+    /* rtl:remove */
+    left: 0;
+    z-index: 100; /* Behind the navbar */
+    padding: 48px 0 0; /* Height of navbar */
+    box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+  }
+
   @media (min-width: 768px) {
     .sidebar .offcanvas-lg {
       position: -webkit-sticky;
@@ -51,9 +62,15 @@
   .sidebar .nav-link {
     font-size: .875rem;
     font-weight: 500;
+    border-radius: 5px 3px 3px 5px;
+    color: black;
   }
 
   .sidebar .nav-link.active {
+    font-size: .95rem;
+    box-shadow: -1px 0px 10px 1px rgba(0, 0, 0, .1);
+    background-color: rgb(203, 210, 214);
+    border-radius: 5px 3px 3px 5px;
     color: #2470dc;
   }
 
@@ -79,7 +96,8 @@
     data() {
         return {
           menuList: [] as Array<menu>,
-          selectedMenu: [] as Array<menu>
+          selectedMenu: [] as Array<menu>,
+          selected: 0 as number
         }
     },
     props: {
@@ -93,11 +111,15 @@
             this.selectedMenu.push(this.menuList[key])
           }              
         }
+        this.selected == 0
       }
     },
     methods: {
         setMenuCode(menuCode: String) {
             this.$emit('setMenuCode', menuCode); 
+        },
+        setSelected(index: number) {
+          this.selected = index
         }
     },
     mounted() {

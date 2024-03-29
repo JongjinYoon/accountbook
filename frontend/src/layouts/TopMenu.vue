@@ -1,14 +1,14 @@
 <template>
     <header class="navbar navbar-dark sticky-top bg-dark flex-md-nowrap p-0 shadow">
-        <a class="navbar-brand col-md- col-lg-2 me-0 px-3" href="#">
-          <router-link to="/"> 21 °C </router-link>
-        </a>
+          <router-link class="navbar-brand col-md- col-lg-2 me-0 px-3" to="/"> 
+           <img src="../assets/logo.png" alt="logo" />
+          </router-link>
         <nav class="navbar navbar-expand-lg bg-body-tertiary" style="width: 100%; background-color: #e3f2fd;">
             <div class="container-fluid">
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                        <li v-for = "item in items" :key="item.menuInfoPk" class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="#" @click="setMenuCode(item.menuCode)">{{ item.menuName }}</a>
+                        <li v-for = "(item, index) in items" :key="item.menuInfoPk" class="nav-item" @click="setSelected(index)">
+                            <a :class="{ 'nav-link': true, 'active': selected == index}" @click="setMenuCode(item.menuCode)" href="#">{{ item.menuName }}</a>
                         </li>
                     </ul>
                     <form class="d-flex" role="search">
@@ -40,12 +40,16 @@
         name: 'TopMenu',
         data() {
             return {
-                items: [] as Array<menu>
+                items: [] as Array<menu>,
+                selected: 0 as number
             }
         },
         methods: {
             setMenuCode(menuCode: String) {
                 this.$emit('setMenuCode', menuCode); 
+            },
+            setSelected(index: number) {
+            this.selected = index
             }
         },
         mounted() {
@@ -58,13 +62,20 @@
 
 <style scoped>
     .navbar-brand {
-        padding-top: .75rem;
-        padding-bottom: .75rem;
+        /* padding-top: .75rem;
+        padding-bottom: .75rem; */
         background-color: rgba(0, 0, 0, .25);
         box-shadow: inset -1px 0 0 rgba(0, 0, 0, .25);
     }
 
     .navbar .form-control {
         padding: .75rem 1rem;
+    }
+
+    img {
+        width: 70px;
+        height: 45px;
+        object-fit: scale-down;
+        object-position: center;
     }
 </style>
