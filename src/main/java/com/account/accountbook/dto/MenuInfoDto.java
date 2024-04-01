@@ -11,15 +11,15 @@ import lombok.Setter;
 @Setter
 public class MenuInfoDto {
     
-    private int menu_info_pk;
+    private int menuInfoPk;
 
     private int type;
 
-    private String menu_name;
+    private String menuName;
 
-    private String upper_menu_code;
+    private String upperMenuCode;
 
-    private String menu_code;
+    private String menuCode;
 
     private static ModelMapper modelMapper = new ModelMapper();
 

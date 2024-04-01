@@ -1,6 +1,6 @@
 <template>
     <header class="navbar navbar-dark sticky-top bg-dark flex-md-nowrap p-0 shadow">
-          <router-link class="navbar-brand col-md- col-lg-2 me-0 px-3" to="/"> 
+          <router-link class="navbar-brand col-md- col-lg-2 me-0 px-3" to="/home"> 
            <img src="../assets/logo.png" alt="logo" />
           </router-link>
         <nav class="navbar navbar-expand-lg bg-body-tertiary" style="width: 100%; background-color: #e3f2fd;">

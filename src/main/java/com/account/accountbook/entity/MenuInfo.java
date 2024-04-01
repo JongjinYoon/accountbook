@@ -19,18 +19,19 @@ public class MenuInfo {
   
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  private int menu_info_pk;
+  @Column(name = "menu_info_pk")
+  private int menuInfoPk;
 
-  @Column(length = 11)
+  @Column(name = "type", length = 11)
   private int type;
 
-  @Column(length = 100)
-  private String menu_name;
+  @Column(name = "menu_name", length = 100)
+  private String menuName;
 
-  @Column(length = 100)
-  private String upper_menu_code;
+  @Column(name = "upper_menu_code", length = 100)
+  private String upperMenuCode;
 
-  @Column(length = 100)
-  private String menu_code;
+  @Column(name = "menu_code", length = 100)
+  private String menuCode;
 
 }

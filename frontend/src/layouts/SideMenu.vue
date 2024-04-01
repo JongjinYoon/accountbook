@@ -25,7 +25,7 @@
         <li class="nav-item">
           <a class="nav-link d-flex align-items-center gap-2" href="#">
             <svg class="bi"><use xlink:href="#door-closed"/></svg>
-              Sign out
+              <router-link to="/user/login">Login</router-link>
           </a>
         </li>
       </ul>
@@ -124,7 +124,7 @@
     },
     mounted() {
         axios.get("/main/menuList/menuInfo", { params: { type: 2 } }).then((res) => {
-            this.menuList = res.data;
+            this.menuList = res.data
             this.setMenuCode('T01')
         })
     }

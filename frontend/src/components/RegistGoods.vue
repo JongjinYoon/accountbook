@@ -2,11 +2,10 @@
       <!-- 추후 App.vue로 빼야함-->
       <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom px-md-2">
         <h1 class="h3"> </h1>
-      </div> 
+      </div>
 
-      <div class="table-responsive small">
-        <div class="row g-5"></div>
-        <div class="col-md-5 col-lg-4 order-md-last">
+    <div class="row g-5">
+      <div class="col-md-5 col-lg-4 order-md-last">
         <h4 class="d-flex justify-content-between align-items-center mb-3">
           <span class="text-primary">Your cart</span>
           <span class="badge bg-primary rounded-pill">3</span>
@@ -15,25 +14,25 @@
           <li class="list-group-item d-flex justify-content-between lh-sm">
             <div>
               <h6 class="my-0">Product name</h6>
-              <small class="text-body-secondary">Brief description</small>
+              <small class="text-muted">Brief description</small>
             </div>
-            <span class="text-body-secondary">$12</span>
+            <span class="text-muted">$12</span>
           </li>
           <li class="list-group-item d-flex justify-content-between lh-sm">
             <div>
               <h6 class="my-0">Second product</h6>
-              <small class="text-body-secondary">Brief description</small>
+              <small class="text-muted">Brief description</small>
             </div>
-            <span class="text-body-secondary">$8</span>
+            <span class="text-muted">$8</span>
           </li>
           <li class="list-group-item d-flex justify-content-between lh-sm">
             <div>
               <h6 class="my-0">Third item</h6>
-              <small class="text-body-secondary">Brief description</small>
+              <small class="text-muted">Brief description</small>
             </div>
-            <span class="text-body-secondary">$5</span>
+            <span class="text-muted">$5</span>
           </li>
-          <li class="list-group-item d-flex justify-content-between bg-body-tertiary">
+          <li class="list-group-item d-flex justify-content-between bg-light">
             <div class="text-success">
               <h6 class="my-0">Promo code</h6>
               <small>EXAMPLECODE</small>
@@ -54,15 +53,15 @@
         </form>
       </div>
       <div class="col-md-7 col-lg-8">
-        <h3 class="mb-3">상품등록</h3>
+        <h4 class="mb-3">Billing address</h4>
         <form class="needs-validation" novalidate>
           <div class="row g-3">
             <div class="col-sm-6">
-              <label for="goodsName" class="form-label">상품명</label>
-              <input type="text" class="form-control" id="goodsName" placeholder="" value="" required>
-              <!-- <div class="invalid-feedback">
+              <label for="firstName" class="form-label">First name</label>
+              <input type="text" class="form-control" id="firstName" placeholder="" value="" required>
+              <div class="invalid-feedback">
                 Valid first name is required.
-              </div> -->
+              </div>
             </div>
 
             <div class="col-sm-6">
@@ -96,7 +95,7 @@
               <label for="address" class="form-label">Address</label>
               <input type="text" class="form-control" id="address" placeholder="1234 Main St" required>
               <div class="invalid-feedback">
-                Please enter your shipping address. 
+                Please enter your shipping address.
               </div>
             </div>
 

@@ -1,17 +1,31 @@
 import { createRouter, createWebHistory } from "vue-router"; 
+import LoginView from '@/components/LoginView.vue';
+import MainContent from '@/components/MainContent.vue';
+import RegistGoods from '@/components/RegistGoods.vue';
 
 const router = createRouter({  
     history: createWebHistory(""),  
     routes: [
         {      
-            path: "/",      
+            path: "/user/login",      
+            name: "LoginView",
+            components: { 
+                default: LoginView
+            }    
+        },
+        {      
+            path: "/home",      
             name: "MainContent",      
-            component: () => import("../components/MainContent.vue"),    
+            components: { 
+                default: MainContent
+            },    
         },
         {      
             path: "/registGoods",      
-            name: "RegistGoods",      
-            component: () => import("../components/RegistGoods.vue"),    
+            name: "RegistGoods",    
+            components: { 
+                default: RegistGoods
+            }   
         },
     ],
 }); 

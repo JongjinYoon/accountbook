@@ -21,7 +21,7 @@ public class MainController {
     @GetMapping("/menuList/menuInfo")
     public List<MenuInfoDto> getMenuList(@RequestParam("type")int type) {
         List<MenuInfoDto> menuList = mainService.getMenuInfo(type);
-
+        
         return menuList;
     }
 }
