@@ -1,9 +1,9 @@
 import { createApp } from 'vue'
-import App from './App.vue'
-import router from './router/index'
+import App from '@/App.vue'
+import router from '@/router'
 import BootstrapVue3 from 'bootstrap-vue-3'
-import axios from './plugins/axios' // eslint-disable-line no-unused-vars
-import store, { key } from "./store";
+import axios from '@/plugins/axios' // eslint-disable-line no-unused-vars
+import store, { key } from "@/store";
 
 // Optional, since every component import their Bootstrap functionality
 // the following line is not necessary
@@ -12,9 +12,9 @@ import store, { key } from "./store";
 import 'bootstrap/dist/css/bootstrap.css'
 import 'bootstrap-vue-3/dist/bootstrap-vue-3.css'
 
-const app = createApp(App);
+const app = createApp(App)
 
-app.config.globalProperties.axios = axios //axios 전역 설정
+app.config.globalProperties.axios = axios //axios 전역 설정(왜인지 안됨)
 
 app.use(router) // router 설정
 

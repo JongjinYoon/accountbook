@@ -82,8 +82,8 @@
 
 <script lang="ts">
   import { defineComponent } from 'vue';
-  import axios from "axios";
-  import store, { useStore } from '@/store';
+  import { useStore } from '@/store';
+  import axios from '@/plugins/axios'
   
   interface menu {
     menuInfoPk: number,
@@ -130,7 +130,7 @@
         },
         logout() {
           // 추후 로그아웃 여부 alert 추가
-          axios.post("/user/logout").then((res) => {
+          axios.post("/user/logout").then(() => {
             this.$router.push("/user/login")
           })
         }

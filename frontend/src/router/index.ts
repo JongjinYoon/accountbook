@@ -7,14 +7,27 @@ const router = createRouter({
     history: createWebHistory(""),  
     routes: [
         {      
+            path: "/login", // 추후 루트경로로 변경     
+            name: "root",
+            components: { 
+                loginComponent: LoginView
+            }    
+        },{      
+            path: "/home",      
+            name: "home",      
+            components: { 
+                default: MainContent
+            },    
+        },
+        {      
             path: "/user/login",      
             name: "LoginView",
             components: { 
-                default: LoginView
+                loginComponent: LoginView
             }    
         },
         {      
-            path: "/home",      
+            path: "/",      // 로그인 페이지 활성화 하면 삭제
             name: "MainContent",      
             components: { 
                 default: MainContent

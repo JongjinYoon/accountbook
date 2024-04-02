@@ -50,6 +50,7 @@ public class LoginController {
         throw new ResponseStatusException(HttpStatus.NOT_FOUND);
     }
 
+    @SuppressWarnings("rawtypes")
     @PostMapping("/logout")
     public ResponseEntity logout(HttpServletResponse res) {
         Cookie cookie = new Cookie("token", null);

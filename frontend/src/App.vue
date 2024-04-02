@@ -9,6 +9,20 @@
         </main>
       </div>
     </div>
+    <!-- 추후 로그인 페이지 쓸때 주석 여기 쓰면 됨-->
+    <!-- <svgIcon />
+    <TopMenu v-on:setMenuCode="setMenuCode"/>
+    <div class="container-fluid">
+      <div v-if="store.state.userId != 0" class="row">
+        <SideMenu v-bind:upperMenuCode="upperMenuCode" v-on:setMenuCode="setMenuCode"/>      
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-5">
+          <router-view></router-view>
+        </main>
+    </div>
+      <div v-else style="margin-top: 200px;">
+        <router-view name="loginComponent"></router-view>
+      </div>
+    </div> -->
 </template>
 
 <script lang="ts">
@@ -28,7 +42,6 @@
 
       const check = () => {
         axios.get("/user/check").then(({data}) => {
-          console.log("cookie : ", data)
           store.commit("setUserId", data || 0)
         })
       }
@@ -39,11 +52,7 @@
         check();
       })
 
-      watch(store, () => {
-        
-      })
-
-      return { userId }
+      return { store, userId }
     },
     components: {
       TopMenu,
@@ -61,6 +70,7 @@
       }
     },
     mounted() {
+      
     }
   });
   //const upperMenuCode = ref('ROOT')
