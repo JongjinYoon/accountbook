@@ -25,7 +25,8 @@
         <li class="nav-item">
           <a class="nav-link d-flex align-items-center gap-2" href="#">
             <svg class="bi"><use xlink:href="#door-closed"/></svg>
-              <router-link to="/user/login">Login</router-link>
+              <router-link v-if="store.state.userId == 0" to="/user/login">Login</router-link>
+              <a v-else @click="logout()">Logout</a>
           </a>
         </li>
       </ul>
@@ -82,6 +83,7 @@
 <script lang="ts">
   import { defineComponent } from 'vue';
   import axios from "axios";
+  import store, { useStore } from '@/store';
   
   interface menu {
     menuInfoPk: number,
@@ -93,6 +95,11 @@
 
   export default defineComponent({
     name: 'SideMenu',
+    setup() {
+      const store = useStore()
+
+      return { store }
+    },
     data() {
         return {
           menuList: [] as Array<menu>,
@@ -120,6 +127,12 @@
         },
         setSelected(index: number) {
           this.selected = index
+        },
+        logout() {
+          // 추후 로그아웃 여부 alert 추가
+          axios.post("/user/logout").then((res) => {
+            this.$router.push("/user/login")
+          })
         }
     },
     mounted() {

@@ -12,17 +12,36 @@
 </template>
 
 <script lang="ts">
-  import { defineComponent } from 'vue';
+  import { defineComponent, watch } from 'vue';
+  import { useStore } from "@/store";
+  import { useRoute } from 'vue-router';
   import TopMenu from './layouts/TopMenu.vue'
   import SideMenu from './layouts/SideMenu.vue'
   import svgIcon from './layouts/svgIcon.vue'
-  import { useStore } from "@/store";
+  import axios from 'axios';
 
   export default defineComponent({
     name: 'App',
     setup() {
       const store = useStore()
       const userId = store.state.userId
+
+      const check = () => {
+        axios.get("/user/check").then(({data}) => {
+          console.log("cookie : ", data)
+          store.commit("setUserId", data || 0)
+        })
+      }
+
+      const route = useRoute();
+
+      watch(route, () => { // 라우터로 인해 컴포넌트가 변할 경우 추적
+        check();
+      })
+
+      watch(store, () => {
+        
+      })
 
       return { userId }
     },
@@ -42,11 +61,6 @@
       }
     },
     mounted() {
-    },
-    watch: {
-      userId: function() {
-
-      } 
     }
   });
   //const upperMenuCode = ref('ROOT')

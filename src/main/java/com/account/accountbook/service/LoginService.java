@@ -17,12 +17,10 @@ public class LoginService {
     @Autowired
     LoginRepository loginRepository;
 
-    public int getLoginInfo(String userId, String userPwd) {
+    public User getLoginInfo(String userId, String userPwd) {
 
-        User userInfo = loginRepository.findByUserIdAndUserPwd(userId, userPwd);
-        
-        if(userInfo != null) return 1;
+        User userInfo = loginRepository.findByUserIdAndUserPwd(userId, userPwd);        
 
-        return 0;
+        return userInfo;
     }
 }
