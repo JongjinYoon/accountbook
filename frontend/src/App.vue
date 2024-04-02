@@ -42,7 +42,11 @@
       }
     },
     mounted() {
-      console.log(this.userId)
+    },
+    watch: {
+      userId: function() {
+
+      } 
     }
   });
   //const upperMenuCode = ref('ROOT')

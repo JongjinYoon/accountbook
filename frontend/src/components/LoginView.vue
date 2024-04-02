@@ -1,6 +1,6 @@
 <template>
     <main class="form-signin">
-        <form>
+        <form v-on:submit.prevent> <!-- preventDefault 대신 v-on:submit.prevent 작성해주면 새로고침 안됨-->
             <h1 class="h3 mb-3 fw-normal">Please sign in</h1>
 
             <div class="form-floating">
@@ -46,8 +46,7 @@
             const callback = (data: number) => {  
                 if(data > 0) {
                     store.commit('setUserId', data)
-                    //router.push({path: "/home"})
-                    //alert(store.state.userId)
+                    router.replace({path: "/home"})
                 } else {
                     alert("로그인에 실패하였습니다.")
                 }       
@@ -56,6 +55,8 @@
             return { state, submit }
         },
         mounted() {
+        },
+        methods: {
         }
     })
 </script>

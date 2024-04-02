@@ -16,10 +16,10 @@ public class LoginController {
     @Autowired
     LoginService loginService;
 
-    @GetMapping("/login")
-    public String login() {
-        return "aaa";
-    }
+    // @GetMapping("/login")
+    // public String login() {
+    //     return "aaa";
+    // }
 
     @PostMapping("/login")
     public int login(@RequestBody User user) {
