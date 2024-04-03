@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from "vue-router";
 import LoginView from '@/components/LoginView.vue';
 import MainContent from '@/components/MainContent.vue';
 import RegistGoods from '@/components/RegistGoods.vue';
+import NotFoundView from '@/exception/NotFoundView.vue'
 
 const router = createRouter({  
     history: createWebHistory(""),  
@@ -39,6 +40,13 @@ const router = createRouter({
             components: { 
                 default: RegistGoods
             }   
+        },
+        {
+            path: '/:pathMatch(.*)*',
+            name: 'not-found',
+            components: { 
+                error: NotFoundView
+            } 
         },
     ],
 }); 

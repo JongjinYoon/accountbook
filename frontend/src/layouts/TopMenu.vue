@@ -1,4 +1,5 @@
 <template>
+    <svgIcon />
     <header class="navbar navbar-dark sticky-top bg-dark flex-md-nowrap p-0 shadow">
           <router-link class="navbar-brand col-md- col-lg-2 me-0 px-3" to="/home"> 
            <img src="../assets/logo.png" alt="logo" />
@@ -27,6 +28,7 @@
 <script lang="ts">
     import { defineComponent } from 'vue';
     import axios from "axios";
+    import svgIcon from '@/layouts/svgIcon.vue'
 
     interface menu {
         menuInfoPk: number,
@@ -38,6 +40,9 @@
 
     export default defineComponent({
         name: 'TopMenu',
+        components: {
+            svgIcon
+        },
         data() {
             return {
                 items: [] as Array<menu>,

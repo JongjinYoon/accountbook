@@ -3,6 +3,7 @@ import { createStore, useStore as baseUseStore, Store } from "vuex";
 
 export interface State {
     userId: number;
+    routeName: string;
 }
 
 export const key: InjectionKey<Store<State>> = Symbol();
@@ -12,12 +13,16 @@ export default createStore<State>({
   state() {
     return {
       userId: 0,
+      routeName: 's'
     };
   },
   mutations: {
     setUserId(state, payload: number) {
       state.userId = payload;
     },
+    setRouteName(state, routeName: any){
+      state.routeName = routeName
+    }
   },
 });
 

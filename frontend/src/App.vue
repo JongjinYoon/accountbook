@@ -1,5 +1,8 @@
 <template>
-    <svgIcon />
+  <div v-if="store.state.routeName == 'not-found'">
+    <router-view name="error"></router-view>
+  </div>
+  <div v-else>
     <TopMenu v-on:setMenuCode="setMenuCode"/>
     <div class="container-fluid">
       <div class="row">
@@ -9,6 +12,7 @@
         </main>
       </div>
     </div>
+  </div>
     <!-- 추후 로그인 페이지 쓸때 주석 여기 쓰면 됨-->
     <!-- <svgIcon />
     <TopMenu v-on:setMenuCode="setMenuCode"/>
@@ -31,16 +35,14 @@
   import { useRoute } from 'vue-router';
   import TopMenu from './layouts/TopMenu.vue'
   import SideMenu from './layouts/SideMenu.vue'
-  import svgIcon from './layouts/svgIcon.vue'
   import axios from 'axios';
 
   export default defineComponent({
     name: 'App',
     setup() {
       const store = useStore()
-      const userId = store.state.userId
 
-      const check = () => {
+      const loginCheck = () => {
         axios.get("/user/check").then(({data}) => {
           store.commit("setUserId", data || 0)
         })
@@ -49,15 +51,16 @@
       const route = useRoute();
 
       watch(route, () => { // 라우터로 인해 컴포넌트가 변할 경우 추적
-        check();
+        store.commit("setRouteName", route.name)
+        console.log(store.state.routeName)
+        loginCheck();
       })
 
-      return { store, userId }
+      return { store }
     },
     components: {
       TopMenu,
-      SideMenu,
-      svgIcon
+      SideMenu
     },
     data() {
       return {
