@@ -5,7 +5,7 @@
       <hr class="my-3">
       <ul class="nav flex-column">
         <li v-for = "(item, index) in selectedMenu" :key="item.menuInfoPk" class="nav-item" @click="setSelected(index)">
-          <router-link :aria-current="{'page': selected == index}" :class="{ 'nav-link': true, 'active': selected == index}" to="/registGoods">
+          <router-link :aria-current="{'page': active == index}" :class="{ 'nav-link': true, 'active': active == index}" to="/registGoods">
             <svg class="bi"><use xlink:href="#file-earmark"/></svg>
             <span data-feather="{{ item.menuName }}"></span>
             {{ item.menuName }} 
@@ -104,7 +104,7 @@
         return {
           menuList: [] as Array<menu>,
           selectedMenu: [] as Array<menu>,
-          selected: 0 as number
+          active: 0 as number
         }
     },
     props: {
@@ -118,7 +118,7 @@
             this.selectedMenu.push(this.menuList[key])
           }              
         }
-        this.selected == 0
+        this.active == 0
       }
     },
     methods: {
@@ -126,7 +126,7 @@
             this.$emit('setMenuCode', menuCode); 
         },
         setSelected(index: number) {
-          this.selected = index
+          this.active = index
         },
         logout() {
           // 추후 로그아웃 여부 alert 추가

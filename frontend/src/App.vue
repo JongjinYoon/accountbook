@@ -1,7 +1,11 @@
 <template>
-  <div v-if="store.state.routeName == 'not-found'">
+  <div v-if="store.state.routeName == 'notFound'">
     <router-view name="error"></router-view>
   </div>
+  <!-- 추후 로그인 페이지 쓸때 주석 여기 쓰면 됨-->
+  <!-- <div v-else-if="store.state.routeName == 'login'" style="margin-top: 200px;">
+    <router-view name="login"></router-view>
+  </div> -->
   <div v-else>
     <TopMenu v-on:setMenuCode="setMenuCode"/>
     <div class="container-fluid">
@@ -12,21 +16,7 @@
         </main>
       </div>
     </div>
-  </div>
-    <!-- 추후 로그인 페이지 쓸때 주석 여기 쓰면 됨-->
-    <!-- <svgIcon />
-    <TopMenu v-on:setMenuCode="setMenuCode"/>
-    <div class="container-fluid">
-      <div v-if="store.state.userId != 0" class="row">
-        <SideMenu v-bind:upperMenuCode="upperMenuCode" v-on:setMenuCode="setMenuCode"/>      
-        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-5">
-          <router-view></router-view>
-        </main>
-    </div>
-      <div v-else style="margin-top: 200px;">
-        <router-view name="loginComponent"></router-view>
-      </div>
-    </div> -->
+  </div>    
 </template>
 
 <script lang="ts">
@@ -52,7 +42,6 @@
 
       watch(route, () => { // 라우터로 인해 컴포넌트가 변할 경우 추적
         store.commit("setRouteName", route.name)
-        console.log(store.state.routeName)
         loginCheck();
       })
 

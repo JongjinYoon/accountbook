@@ -11,7 +11,7 @@ const router = createRouter({
             path: "/login", // 추후 루트경로로 변경     
             name: "root",
             components: { 
-                loginComponent: LoginView
+                login: LoginView
             }    
         },{      
             path: "/home",      
@@ -22,28 +22,28 @@ const router = createRouter({
         },
         {      
             path: "/user/login",      
-            name: "LoginView",
+            name: "login",
             components: { 
-                loginComponent: LoginView
+                login: LoginView
             }    
         },
         {      
             path: "/",      // 로그인 페이지 활성화 하면 삭제
-            name: "MainContent",      
+            name: "rainContent",      
             components: { 
                 default: MainContent
             },    
         },
         {      
             path: "/registGoods",      
-            name: "RegistGoods",    
+            name: "registGoods",    
             components: { 
                 default: RegistGoods
             }   
         },
         {
             path: '/:pathMatch(.*)*',
-            name: 'not-found',
+            name: 'notFound',
             components: { 
                 error: NotFoundView
             } 
