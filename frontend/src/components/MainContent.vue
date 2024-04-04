@@ -3,106 +3,20 @@
     <caption>List of users</caption>
     <thead>
       <tr>
-        <th scope="col">#</th>
+        <th scope="col">id</th>
         <th scope="col">First</th>
         <th scope="col">Last</th>
-        <th scope="col">Handle</th>
       </tr>
     </thead>
     <tbody>
-      <!-- <tr v-for="(item, index) in items">
-        <th scope="row">1</th>
-        <td>Mark</td>
-        <td>Otto</td>
-        <td>@mdo</td>
-      </tr> -->
-      <tr>
-        <th scope="row">2</th>
-        <td>Jacob</td>
-        <td>Thornton</td>
-        <td>@fat</td>
-      </tr>
-      <tr>
-        <th scope="row">3</th>
-        <td>Larry</td>
-        <td>the Bird</td>
-        <td>@twitter</td>
-      </tr>
-      <tr>
-        <th scope="row">1</th>
-        <td>Mark</td>
-        <td>Otto</td>
-        <td>@mdo</td>
-      </tr>
-      <tr>
-        <th scope="row">2</th>
-        <td>Jacob</td>
-        <td>Thornton</td>
-        <td>@fat</td>
-      </tr>
-      <tr>
-        <th scope="row">3</th>
-        <td>Larry</td>
-        <td>the Bird</td>
-        <td>@twitter</td>
-      </tr>
-      <tr>
-        <th scope="row">1</th>
-        <td>Mark</td>
-        <td>Otto</td>
-        <td>@mdo</td>
-      </tr>
-      <tr>
-        <th scope="row">2</th>
-        <td>Jacob</td>
-        <td>Thornton</td>
-        <td>@fat</td>
-      </tr>
-      <tr>
-        <th scope="row">3</th>
-        <td>Larry</td>
-        <td>the Bird</td>
-        <td>@twitter</td>
-      </tr>
-      <tr>
-        <th scope="row">1</th>
-        <td>Mark</td>
-        <td>Otto</td>
-        <td>@mdo</td>
-      </tr>
-      <tr>
-        <th scope="row">2</th>
-        <td>Jacob</td>
-        <td>Thornton</td>
-        <td>@fat</td>
-      </tr>
-      <tr>
-        <th scope="row">3</th>
-        <td>Larry</td>
-        <td>the Bird</td>
-        <td>@twitter</td>
-      </tr>
-      <tr>
-        <th scope="row">1</th>
-        <td>Mark</td>
-        <td>Otto</td>
-        <td>@mdo</td>
-      </tr>
-      <tr>
-        <th scope="row">2</th>
-        <td>Jacob</td>
-        <td>Thornton</td>
-        <td>@fat</td>
-      </tr>
-      <tr>
-        <th scope="row">3</th>
-        <td>Larry</td>
-        <td>the Bird</td>
-        <td>@twitter</td>
-      </tr>
+      <tr v-for="item in viewList" :key="item.id">
+        <th scope="row">{{ item.id }}</th>
+        <td>{{ item.first_name }}</td>
+        <td>{{ item.last_name }}</td>
+      </tr>      
     </tbody>
   </table> 
-  <Pagination v-bind:itemCount="items.length"/>
+  <Pagination v-bind:itemCount="items.length" v-on:setViewList="setViewList" />
 </template>
 
 <script lang="ts">
@@ -119,6 +33,8 @@
     name: 'mainContent',
     components: {
       Pagination
+    },
+    props: {
     },
     data() {
       return {
@@ -143,11 +59,59 @@
           { id: 18, first_name: 'wqewq', last_name: 'qe' },
           { id: 19, first_name: 'sad', last_name: 'asd' },
           { id: 20, first_name: 'feg', last_name: 'wewq' },
-          { id: 21, first_name: 'yrty', last_name: 'qwewa' }
-        ] as Array<item>
+          { id: 21, first_name: 'yrty', last_name: 'qwewa' },
+          { id: 22, first_name: 'hghgf', last_name: 'gdf' },
+          { id: 23, first_name: 'zxcx', last_name: 'AFFG' },
+          { id: 24, first_name: 'rtyr', last_name: 'asAZ' },
+          { id: 25, first_name: 'jjff', last_name: 'cxxv' },
+          { id: 26, first_name: 'ertew', last_name: 'ertewr' },
+          { id: 27, first_name: 'wqc', last_name: 'hfh' },
+          { id: 28, first_name: 'wqewq', last_name: 'qe' },
+          { id: 29, first_name: 'sad', last_name: 'asd' },
+          { id: 30, first_name: 'feg', last_name: 'wewq' },
+          { id: 31, first_name: 'asdf', last_name: 'ewtt' },
+          { id: 32, first_name: 'hghgf', last_name: 'gdf' },
+          { id: 33, first_name: 'zxcx', last_name: 'AFFG' },
+          { id: 34, first_name: 'rtyr', last_name: 'asAZ' },
+          { id: 35, first_name: 'jjff', last_name: 'cxxv' },
+          { id: 36, first_name: 'ertew', last_name: 'ertewr' },
+          { id: 37, first_name: 'wqc', last_name: 'hfh' },
+          { id: 38, first_name: 'wqewq', last_name: 'qe' },
+          { id: 39, first_name: 'sad', last_name: 'asd' },
+          { id: 40, first_name: 'feg', last_name: 'wewq' },
+          { id: 41, first_name: 'yrty', last_name: 'qwewa' },
+          { id: 42, first_name: 'yrty', last_name: 'qwewa' }
+        ] as Array<item>,
+        viewList: [] as Array<item>
       }      
+    },
+    methods: {
+      setViewList(selectedPage: number) {
+        this.viewList.splice(0)
+
+        let lastPage = Math.ceil(this.items.length/10)
+        
+        if(selectedPage == lastPage) { // 마지막 페이지
+          let index = Math.floor(this.items.length/10)*10
+          let endArr = this.items.length
+
+          for(index; index < endArr; index++) {
+            this.viewList.push(this.items[index])
+          }
+        } else {
+          for(let i = 10; i > 0; i--) {
+          this.viewList.push(this.items[(selectedPage*10) - i])
+          }    
+        }
+
+        return this.viewList
+      }
+    },
+    mounted() {
+      this.setViewList(1)
     }
   })
+
     // import { ref } from 'vue'
     
     // const upperMenuCode = ref('ROOT')

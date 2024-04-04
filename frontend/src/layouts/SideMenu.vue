@@ -84,6 +84,7 @@
   import { defineComponent } from 'vue';
   import { useStore } from '@/store';
   import axios from '@/plugins/axios'
+import { AxiosResponse } from 'axios';
   
   interface menu {
     menuInfoPk: number,
@@ -136,7 +137,7 @@
         }
     },
     mounted() {
-        axios.get("/main/menuList/menuInfo", { params: { type: 2 } }).then((res) => {
+        axios.get("/main/menuList/menuInfo", { params: { type: 2 } }).then((res: AxiosResponse) => {
             this.menuList = res.data
             this.setMenuCode('T01')
         })

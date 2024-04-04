@@ -24,22 +24,24 @@
     name: 'Pagination',
     props: {
       itemCount: Number
+    },
+    setup(props) {      
+      const totalPage: number = Math.ceil(props.itemCount/10)
+      const splicePage: number = totalPage < 10 ? totalPage : 10
+      const preDisabled: boolean = true
+      const nextDisabled: boolean = totalPage < 10 ? true : false
+      return { totalPage, splicePage,  preDisabled, nextDisabled }
     },    
     data() {
       return {
         startPage: 1 as number,
-        currentPage: 1 as number,
-        splicePage: 10 as number,
-        totalPage: this.itemCount as number,
-        active: 1 as number,
-        preDisabled: true as boolean,
-        nextDisabled: false as boolean,
+        active: 1 as number
       }
     },
     methods: {
-      goPage(currentPage: number, active: number) {
-        this.currentPage = currentPage
+      goPage(selectedPage: number, active: number) {
         this.active = active
+        this.$emit('setViewList', selectedPage);
       },
       goPre() {
         if(this.startPage == 1) {
@@ -69,6 +71,7 @@
       },
     },
     mounted() {
+      
     }
   })
 </script>
