@@ -1,5 +1,4 @@
 <template>
-  <h1 v-show="startPage == 11">1111</h1>
   <nav aria-label="Page navigation example">
     <ul class="pagination justify-content-center">
       <li :class="{'page-item': true, 'disabled': preDisabled}">
@@ -8,8 +7,8 @@
         </a>
       </li>
       
-      <li v-for="(startPage, index) in 10" :key="startPage" :class="{ 'page-item': true, 'active': active == index }"><a class="page-link" @click="goPage(startPage)" href="#">{{ startPage }}</a></li>
-
+      <li v-for="(paging, index) in splicePage" :key="index" :class="{ 'page-item': true, 'active': active == paging }"><a class="page-link" @click="goPage(startPage + index, paging)" href="#">{{ startPage + index }}</a></li>
+      
       <li :class="{'page-item': true, 'disabled': nextDisabled}">
         <a class="page-link" @click="goNext()" href="#" aria-label="Next">
           <span aria-hidden="true">&raquo;</span>
@@ -19,106 +18,116 @@
   </nav>
 </template>
 
-<script setup lang="ts">
-  import { Ref, ref, defineProps, watch } from 'vue'
-  // import { defineComponent } from 'vue'; 
-  
-  // export default defineComponent({
-  //   name: 'Pagination',
-  //   props: {
-  //     itemCount: Number
-  //   },    
-  //   data() {
-  //     return {
-  //       startPage: 1 as number,
-  //       currentPage: 1 as number,
-  //       splitPage: 10 as number,
-  //       totalPage: this.itemCount as number,
-  //       endPage: 10 as number,
-  //       active: 1 as number,
-  //       preDisabled: false as boolean,
-  //       nextDisabled: true as boolean
-  //     }
-  //   },
-  //   methods: {
-  //     goPage(currentPage: number) {
-  //       this.currentPage = currentPage
-  //     },
-  //     goPre() {
-  //       this.startPage = this.startPage - 10
-  //       this.endPage = this.endPage - 10
-  //       console.log("startPage : ",this.startPage)
-  //       console.log("endPage : ",this.endPage)
+<script lang="ts">
+  import { defineComponent } from 'vue'; 
+  export default defineComponent({
+    name: 'Pagination',
+    props: {
+      itemCount: Number
+    },    
+    data() {
+      return {
+        startPage: 1 as number,
+        currentPage: 1 as number,
+        splicePage: 10 as number,
+        totalPage: this.itemCount as number,
+        active: 1 as number,
+        preDisabled: true as boolean,
+        nextDisabled: false as boolean,
+      }
+    },
+    methods: {
+      goPage(currentPage: number, active: number) {
+        this.currentPage = currentPage
+        this.active = active
+      },
+      goPre() {
+        if(this.startPage == 1) {
+          this.preDisabled = true 
+          return
+        } 
+
+        this.nextDisabled = false
+
+        if(this.splicePage != 10) this.splicePage = 10
+
+        this.startPage = this.startPage - 10  
+
+        this.goPage(this.startPage, 1)
+      },
+      goNext() {
+        this.preDisabled = false
+
+        this.startPage = this.startPage + 10
+
+        if(this.totalPage - this.startPage < 10 ) {
+          this.splicePage = this.totalPage - this.startPage + 1
+          this.nextDisabled = true
+        }
         
-  //       if(this.startPage == 1) !this.preDisabled
-  //     },
-  //     goNext() {
-  //       !this.preDisabled
+        this.goPage(this.startPage, 1)
+      },
+    },
+    mounted() {
+    }
+  })
+</script>
 
-  //       this.startPage = this.startPage + 10
 
-  //       if(this.totalPage - this.endPage > 10 ) {
-  //         this.endPage = this.endPage + 10
-  //       } else {
-  //         this.endPage = this.totalPage
-  //         !this.nextDisabled
-  //       }
-  //       console.log("startPage : ",this.startPage)
-  //       console.log("endPage : ",this.endPage)        
-  //     }
-  //   },
-  //   computed: {
-  //     startPage: 1
-  //   },
-  //   mounted() {
-  //     console.log(this.itemCount)
-  //   }
-  // })
+<!-- script setup sample -->
+<!-- <script setup lang="ts">
+  import { defineProps, onMounted } from 'vue'  
 
   const props = defineProps({
     itemCount: Number,
   })
+
+  interface page {
+    startPage: number,
+    pageArr: Array<number>,
+    currentPage: number,
+    totalPage: number,
+    splicePage: number,
+    active: boolean,
+    preDisabled: boolean,
+    nextDisabled: boolean
+  }
   
-  const startPage: Ref<number> = ref(11)
-  const currentPage: Ref<number> = ref(1)
-  const splitPage: Ref<number> = ref(10)
-  const totalPage: Ref<number> = ref(props.itemCount)
-  const endPage: Ref<number> = ref(10)
-  const active: Ref<number> = ref(1)
-  const preDisabled: Ref<boolean> = ref(true)
-  const nextDisabled: Ref<boolean> = ref(false)
+  const pageData: page = {
+    startPage: 1,
+    pageArr: [],
+    currentPage: 1,
+    totalPage: props.itemCount,
+    splicePage: 10,
+    active: false,
+    preDisabled: false,
+    nextDisabled: true
+  }
+
+  function goPage(selectedPage: number) {
+    pageData.currentPage = selectedPage
+  }
+
+  function goPre() {
+    pageData.startPage = pageData.startPage - 10
     
-  // function goPage(selectedPage: number) {
-  //   currentPage.value = selectedPage
-  // }
+    if(pageData.startPage == 1) pageData.preDisabled = !pageData.preDisabled
+  }
 
-  // function goPre() {
-  //   startPage.value = startPage.value - 10
-  //   endPage.value = endPage.value - 10
-  //   console.log("startPage : ",startPage.value)
-  //   console.log("endPage : ",endPage.value)
-    
-  //   if(startPage.value == 1) preDisabled.value = !preDisabled.value
-  // }
+  function goNext() {
+    if(pageData.preDisabled) pageData.preDisabled = !pageData.preDisabled
+    if(pageData.startPage == 1) !pageData.nextDisabled
+  }
 
-  // function goNext() {
-  //   console.log("preDisabled : ",preDisabled.value)
-  //   if(preDisabled.value) preDisabled.value = !preDisabled.value
-  //   console.log("preDisabled1 : ",preDisabled.value)
-  //   //startPage.value = startPage.value + 10
-  //   //endPage.value = (totalPage.value - endPage.value > 10 ? endPage.value = endPage.value + 10 : totalPage.value)
-  //   startPage.value = 11
-  //   endPage.value = 20
-  //   if(startPage.value == 1) !nextDisabled.value
-  //   console.log("nextDisabled : ",nextDisabled.value)
-  //   console.log("startPage : ",startPage.value)
-  //   console.log("endPage : ",endPage.value)        
-  // }
+  const setPage = function(k: number) {
+    for(let i = 0; i < 10; i++) {
+      pageData.pageArr.push(i + k)
+      console.log(pageData.pageArr[i]);
+      
+    }
+  }
 
-  // watch(startPage, () => {    
-  //   currentPage.value = startPage.value
-  //   console.log("currentPage : ", currentPage.value)
-  // })
-
-
-</script>
+  onMounted(() => {
+    setPage(11)
+  }) 
+</script> -->
