@@ -71,7 +71,7 @@
           { id: 42, first_name: 'yrty', last_name: 'qwewa' }
         ] as Array<item>,
         viewList: [] as Array<item>,
-        header: ["번호", "이름", "성"] as Array<string>,
+        header: ["번호", "이름"] as Array<string>,
         tableKey: 0 as number // 테이블 컴포넌트 리렌더링을 위한 키값 선언
       }      
     },

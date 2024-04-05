@@ -8,9 +8,7 @@
     </thead>
     <tbody>
       <tr v-for="item in items" :key="item.id">
-        <th scope="row">{{ item.id }}</th>
-        <td>{{ item.first_name }}</td>
-        <td>{{ item.last_name }}</td>
+        <td v-for="(value, key) in item" :key="key">{{ value }}</td>
       </tr>      
     </tbody>
   </table> 
@@ -38,9 +36,10 @@
       const items:Array<item> = []
         
       for(let i = 0; i < props.viewList.length; i++) {
-        items.push(props.viewList[i])
+        items.push(props.viewList[i]) // 여기서 안보여줄 컬럼 빼기 or v-show 이용해서 어떻게 안보이게 해보기
       }
       
+      console.log(items)
       return { items }
     },
     mounted() {
