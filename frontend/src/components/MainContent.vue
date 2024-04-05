@@ -1,27 +1,12 @@
-<template>   
-  <table class="table caption-top">
-    <caption>List of users</caption>
-    <thead>
-      <tr>
-        <th scope="col">id</th>
-        <th scope="col">First</th>
-        <th scope="col">Last</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr v-for="item in viewList" :key="item.id">
-        <th scope="row">{{ item.id }}</th>
-        <td>{{ item.first_name }}</td>
-        <td>{{ item.last_name }}</td>
-      </tr>      
-    </tbody>
-  </table> 
+<template>
+  <Table v-bind:viewList="viewList" v-bind:header="header" :key="tableKey" />
   <Pagination v-bind:items="items" v-on:setViewList="setViewList" />
 </template>
 
 <script lang="ts">
   import { defineComponent } from 'vue';
-  import Pagination from '@/layouts/Pagination.vue'
+  import Pagination from '@/components/common/Pagination.vue';
+  import Table from '@/components/common/Table.vue'
 
   interface item {
     id: number,
@@ -32,9 +17,12 @@
   export default defineComponent({
     name: 'mainContent',
     components: {
-      Pagination
+      Pagination,
+      Table
     },
     props: {
+    },
+    setup() {
     },
     data() {
       return {
@@ -82,25 +70,18 @@
           { id: 41, first_name: 'yrty', last_name: 'qwewa' },
           { id: 42, first_name: 'yrty', last_name: 'qwewa' }
         ] as Array<item>,
-        viewList: [] as Array<item>
+        viewList: [] as Array<item>,
+        header: ["번호", "이름", "성"] as Array<string>,
+        tableKey: 0 as number // 테이블 컴포넌트 리렌더링을 위한 키값 선언
       }      
     },
     methods: {
       setViewList(viewList: Array<item>) {
         this.viewList = viewList
+        this.tableKey = this.tableKey + 1 // 키값을 변화시킴으로서 Table 컴포넌트 리렌더링
       }
     },
     mounted() {
     }
   })
-
-    // import { ref } from 'vue'
-    
-    // const upperMenuCode = ref('ROOT')
-
-    // function setSideMenu(menuCode: string) { // eslint-disable-line no-unused-vars
-    //     console.log(upperMenuCode.value)
-    //     upperMenuCode.value = menuCode
-    // }
-
 </script>

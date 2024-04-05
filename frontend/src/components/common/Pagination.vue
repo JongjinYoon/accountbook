@@ -30,7 +30,7 @@
       const splicePage: number = totalPage < 10 ? totalPage : 10 // 페이징 버튼 개수
       const preDisabled: boolean = true
       const nextDisabled: boolean = totalPage < 10 ? true : false     
-
+      
       return { totalPage, splicePage,  preDisabled, nextDisabled }
     },    
     data() {
@@ -42,7 +42,7 @@
     },
     methods: {
       goPage(selectedPage: number, active: number) {
-        this.active = active
+        this.active = active // 버튼 색칠
 
         this.viewList.splice(0)
 

@@ -84,7 +84,7 @@
   import { defineComponent } from 'vue';
   import { useStore } from '@/store';
   import axios from '@/plugins/axios'
-import { AxiosResponse } from 'axios';
+  import { AxiosResponse } from 'axios';
   
   interface menu {
     menuInfoPk: number,
