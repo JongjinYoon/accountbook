@@ -44,7 +44,6 @@
             svgIcon
         },
         props: {
-            resData: Object //axios data 전달 테스트용
         },
         data() {
             return {
@@ -53,8 +52,7 @@
             }
         },
         methods: {
-            setMenuCode(menuCode: String) {                
-                console.log(" Top : ", this.resData)//axios data 전달 테스트용
+            setMenuCode(menuCode: String) {
                 this.$emit('setMenuCode', menuCode); 
             },
             setSelected(index: number) {

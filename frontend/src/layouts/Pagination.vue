@@ -1,5 +1,5 @@
 <template>
-  <nav aria-label="Page navigation example">
+  <nav aria-label="Page navigation example" class="fixed">
     <ul class="pagination justify-content-center">
       <li :class="{'page-item': true, 'disabled': preDisabled}">
         <a class="page-link" @click="goPre()" href="#" aria-label="Previous">
@@ -23,25 +23,45 @@
   export default defineComponent({
     name: 'Pagination',
     props: {
-      itemCount: Number
+      items: Object
     },
     setup(props) {      
-      const totalPage: number = Math.ceil(props.itemCount/10)
-      const splicePage: number = totalPage < 10 ? totalPage : 10
+      const totalPage: number = Math.ceil(props.items.length/10)
+      const splicePage: number = totalPage < 10 ? totalPage : 10 // 페이징 버튼 개수
       const preDisabled: boolean = true
-      const nextDisabled: boolean = totalPage < 10 ? true : false
+      const nextDisabled: boolean = totalPage < 10 ? true : false     
+
       return { totalPage, splicePage,  preDisabled, nextDisabled }
     },    
     data() {
       return {
         startPage: 1 as number,
-        active: 1 as number
+        active: 1 as number,
+        viewList: [] as Array<Object>
       }
     },
     methods: {
       goPage(selectedPage: number, active: number) {
         this.active = active
-        this.$emit('setViewList', selectedPage);
+
+        this.viewList.splice(0)
+
+        let lastPage = Math.ceil(this.items.length/10)
+        
+        if(selectedPage == lastPage) { // 마지막 페이지
+          let index = Math.floor(this.items.length/10)*10
+          let endArr = this.items.length
+
+          for(index; index < endArr; index++) {
+            this.viewList.push(this.items[index])
+          }
+        } else {
+          for(let i = 10; i > 0; i--) {
+          this.viewList.push(this.items[(selectedPage*10) - i])
+          }    
+        }
+
+        this.$emit('setViewList', this.viewList);
       },
       goPre() {
         if(this.startPage == 1) {
@@ -68,10 +88,10 @@
         }
         
         this.goPage(this.startPage, 1)
-      },
+      }
     },
     mounted() {
-      
+      this.goPage(1, 1)
     }
   })
 </script>

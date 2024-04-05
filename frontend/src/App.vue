@@ -7,7 +7,7 @@
     <router-view name="login"></router-view>
   </div> -->
   <div v-else>
-    <TopMenu v-bind:resData="resData" v-on:setMenuCode="setMenuCode"/>
+    <TopMenu v-on:setMenuCode="setMenuCode"/>
     <div class="container-fluid">
       <div class="row">
         <SideMenu v-bind:upperMenuCode="upperMenuCode" v-on:setMenuCode="setMenuCode"/>      
@@ -25,7 +25,7 @@
   import { useRoute } from 'vue-router';
   import TopMenu from './layouts/TopMenu.vue'
   import SideMenu from './layouts/SideMenu.vue'
-  import axios, { AxiosResponse } from 'axios';
+  import axios from 'axios';
 
   export default defineComponent({
     name: 'App',
@@ -53,21 +53,15 @@
     },
     data() {
       return {
-        upperMenuCode: 'ROOT' as string,
-        resData: {} as AxiosResponse //axios data 전달 테스트용
+        upperMenuCode: 'ROOT' as string
        }
     },
     methods: {
-      setMenuCode(menuCode: string) { // eslint-disable-line no-unused-vars
+      setMenuCode(menuCode: string) {
         this.upperMenuCode = menuCode
       }
     },
     mounted() {
-      axios.get("/main/menuList/menuInfo", { params: { type: 2 } }).then((res: AxiosResponse) => {
-            this.resData = res.data
-            console.log(" App : ", this.resData)
-            this.setMenuCode('T01')
-        })//axios data 전달 테스트용
     }
   });
   //const upperMenuCode = ref('ROOT')

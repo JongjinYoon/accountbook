@@ -16,7 +16,7 @@
       </tr>      
     </tbody>
   </table> 
-  <Pagination v-bind:itemCount="items.length" v-on:setViewList="setViewList" />
+  <Pagination v-bind:items="items" v-on:setViewList="setViewList" />
 </template>
 
 <script lang="ts">
@@ -86,29 +86,11 @@
       }      
     },
     methods: {
-      setViewList(selectedPage: number) {
-        this.viewList.splice(0)
-
-        let lastPage = Math.ceil(this.items.length/10)
-        
-        if(selectedPage == lastPage) { // 마지막 페이지
-          let index = Math.floor(this.items.length/10)*10
-          let endArr = this.items.length
-
-          for(index; index < endArr; index++) {
-            this.viewList.push(this.items[index])
-          }
-        } else {
-          for(let i = 10; i > 0; i--) {
-          this.viewList.push(this.items[(selectedPage*10) - i])
-          }    
-        }
-
-        return this.viewList
+      setViewList(viewList: Array<item>) {
+        this.viewList = viewList
       }
     },
     mounted() {
-      this.setViewList(1)
     }
   })
 
