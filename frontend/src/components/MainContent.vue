@@ -14,6 +14,11 @@
     last_name: string
   }
 
+  interface header {
+    key: string,
+    value: string
+  }
+
   export default defineComponent({
     name: 'mainContent',
     components: {
@@ -71,7 +76,10 @@
           { id: 42, first_name: 'yrty', last_name: 'qwewa' }
         ] as Array<item>,
         viewList: [] as Array<item>,
-        header: ["번호", "이름"] as Array<string>,
+        header: [
+          {key: "id", value: "번호"},
+          {key: "first_name", value: "이름"}
+        ] as Array<header>,
         tableKey: 0 as number // 테이블 컴포넌트 리렌더링을 위한 키값 선언
       }      
     },
