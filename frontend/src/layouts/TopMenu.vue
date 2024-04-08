@@ -43,8 +43,6 @@
         components: {
             svgIcon
         },
-        props: {
-        },
         data() {
             return {
                 items: [] as Array<menu>,
@@ -52,11 +50,11 @@
             }
         },
         methods: {
-            setMenuCode(menuCode: String) {
-                this.$emit('setMenuCode', menuCode); 
-            },
             setSelected(index: number) {
                 this.selected = index
+            },
+            setMenuCode(menuCode: String) {
+                this.$emit('setMenuCode', menuCode); 
             }
         },
         mounted() {

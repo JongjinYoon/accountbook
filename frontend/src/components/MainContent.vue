@@ -6,7 +6,7 @@
 <script lang="ts">
   import { defineComponent } from 'vue';
   import Pagination from '@/components/common/Pagination.vue';
-  import Table from '@/components/common/Table.vue'
+  import Table from '@/components/common/Table.vue';
 
   interface item {
     id: number,

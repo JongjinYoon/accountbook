@@ -23,8 +23,8 @@
   import { defineComponent, watch } from 'vue';
   import { useStore } from "@/store";
   import { useRoute } from 'vue-router';
-  import TopMenu from './layouts/TopMenu.vue'
-  import SideMenu from './layouts/SideMenu.vue'
+  import TopMenu from '@/layouts/TopMenu.vue';
+  import SideMenu from './layouts/SideMenu.vue';
   import axios from 'axios';
 
   export default defineComponent({
