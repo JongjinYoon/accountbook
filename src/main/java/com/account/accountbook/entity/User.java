@@ -13,8 +13,8 @@ import lombok.ToString;
 @Getter
 @Setter
 @Entity
-@Table(name = "user_tb")
 @ToString
+@Table(name = "user_tb")
 public class User {
   
   @Id

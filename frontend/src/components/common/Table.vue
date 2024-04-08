@@ -1,6 +1,6 @@
 <template>
-    <table class="table caption-top table-hover">
-    <thead>
+    <table class="table caption-top table-hover table-bordered">
+    <thead class="table-light">
       <tr>
         <th scope="col" v-for="(item, index) in header" :key="index">{{ item.value }}</th>
       </tr>

@@ -13,8 +13,8 @@ import lombok.ToString;
 @Getter
 @Setter
 @Entity
-@Table(name = "menu_info")
 @ToString
+@Table(name = "menu_info")
 public class MenuInfo {
   
   @Id

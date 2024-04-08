@@ -13,7 +13,8 @@ const router = createRouter({
             components: { 
                 login: LoginView
             }    
-        },{      
+        },
+        {      
             path: "/home",      
             name: "home",      
             components: { 

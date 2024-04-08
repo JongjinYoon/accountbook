@@ -137,7 +137,7 @@
         }
     },
     mounted() {
-        axios.get("/main/menuList/menuInfo", { params: { type: 2 } }).then((res: AxiosResponse) => {
+        axios.get("/main/menuList/menuInfo", { params: { type: 2 } }).then((res: AxiosResponse) => {          
             this.menuList = res.data
             this.setMenuCode('T01')
         })

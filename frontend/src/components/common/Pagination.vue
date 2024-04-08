@@ -23,13 +23,14 @@
   export default defineComponent({
     name: 'Pagination',
     props: {
-      items: Object
+      items: Object,
+      tableKey: Number // 부모 컴포넌트에서 넘어온 key
     },
     setup(props) {      
       const totalPage: number = Math.ceil(props.items.length/10)
       const splicePage: number = totalPage < 10 ? totalPage : 10 // 페이징 버튼 개수
       const preDisabled: boolean = true
-      const nextDisabled: boolean = totalPage < 10 ? true : false     
+      const nextDisabled: boolean = totalPage < 10 ? true : false
       
       return { totalPage, splicePage,  preDisabled, nextDisabled }
     },    
@@ -43,7 +44,7 @@
     methods: {
       goPage(selectedPage: number, active: number) {
         this.active = active // 버튼 색칠
-
+        console.log("items : ", this.items)
         this.viewList.splice(0)
 
         let lastPage = Math.ceil(this.items.length/10)
@@ -60,7 +61,7 @@
           this.viewList.push(this.items[(selectedPage*10) - i])
           }    
         }
-
+        
         this.$emit('setViewList', this.viewList);
       },
       goPre() {
