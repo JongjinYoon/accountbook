@@ -5,6 +5,7 @@ build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 src/main/resources/static/
+frontend/vue.config.js
 
 ### STS ###
 .apt_generated
@@ -36,3 +37,4 @@ out/
 
 ### VS Code ###
 .vscode/
+frontend/vue.config.js
