@@ -82,8 +82,8 @@
 
 <script lang="ts">
   import { defineComponent } from 'vue';
-  import { useStore } from '@/ts/store';
-  import axios from '@/ts/plugins/axios'
+  import { useStore } from '@/assets/ts/store';
+  import axios from '@/assets/ts/plugins/axios'
   import { AxiosResponse } from 'axios';
   
   interface menu {

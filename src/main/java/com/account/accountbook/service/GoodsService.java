@@ -44,6 +44,10 @@ public class GoodsService {
             String barcode = Double.toString((int)Math.round(Math.random() * 1000000) + 1000000);
             String calPri = Double.toString((int)Math.round(Math.random() * 100) + 100);
             String salePri = Double.toString((int)Math.round(Math.random() * 1000) + 1000);
+            parts = parts.substring(0, parts.length()-2);
+            barcode = barcode.substring(0, barcode.length()-2);
+            calPri = calPri.substring(0, calPri.length()-2);
+            salePri = salePri.substring(0, salePri.length()-2);
             Goods goods = new Goods("상품" + i, "202404", "대한민국", arr[arrIndex], parts, barcode, calPri, per + "%", salePri, "admin", "admin");          
             goodsRepository.save(goods);
         }

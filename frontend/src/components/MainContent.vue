@@ -1,7 +1,8 @@
 <template>
   <Table v-bind:viewList="viewList" v-bind:header="header" :key="tableKey" />
-  <button @click="getData()"> sss </button>
+  <button @click="postData()"> sss </button>
   <Pagination v-bind:items="items" v-on:setViewList="setViewList" v-bind:key="pageKey" />
+  <test />
 </template>
 
 <script lang="ts">
@@ -9,6 +10,7 @@
   import Pagination from '@/components/common/Pagination.vue';
   import Table from '@/components/common/Table.vue';
   import axios from 'axios';
+  import test from './test.vue';
 
   interface item {
     goodsName: string,
@@ -31,7 +33,8 @@
     name: 'mainContent',
     components: {
       Pagination,
-      Table
+      Table,
+      test
     },
     data() {
       return {
@@ -68,7 +71,7 @@
           for(let i = 0; i < res.data.length; i++) {
             this.items.push(res.data[i])
           }
-        this.pageKey = this.pageKey + 1 // 데이터 조회 후 키값을 변화시킴으로서 pagination.vue 컴포넌트 리렌더링(프로미스 콜백으로 데이터를 온전히 받아오면 리렌더링 해줘야 제대로 뜸 )
+          this.pageKey = this.pageKey + 1 // 데이터 조회 후 키값을 변화시킴으로서 pagination.vue 컴포넌트 리렌더링(프로미스 콜백으로 데이터를 온전히 받아오면 리렌더링 해줘야 제대로 뜸 )
         })
       }
     },
@@ -77,3 +80,4 @@
     }
   })
 </script>
+

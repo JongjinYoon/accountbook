@@ -21,7 +21,7 @@
 
 <script lang="ts">
   import { defineComponent, watch } from 'vue';
-  import { useStore } from "@/ts/store";
+  import { useStore } from "@/assets/ts/store";
   import { useRoute } from 'vue-router';
   import TopMenu from '@/layouts/TopMenu.vue';
   import SideMenu from './layouts/SideMenu.vue';
@@ -31,7 +31,7 @@
     name: 'App',
     setup() {
       const store = useStore()
-
+      
       const loginCheck = () => {
         axios.get("/user/check").then(({data}) => {
           store.commit("setUserId", data || 0)

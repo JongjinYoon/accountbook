@@ -92,7 +92,6 @@
           this.splicePage = this.totalPage - this.startPage + 1
           this.nextDisabled = true
         }
-        
         this.goPage(this.startPage, 1)
       }
     },
@@ -105,7 +104,7 @@
 
 <!-- script setup sample -->
 <!-- <script setup lang="ts">
-  import { defineProps, onMounted } from 'vue'  
+  import { defineProps, inject, onMounted } from 'vue' 
 
   const props = defineProps({
     itemCount: Number,
