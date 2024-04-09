@@ -2,7 +2,7 @@
   <Table v-bind:viewList="viewList" v-bind:header="header" :key="tableKey" />
   <button @click="postData()"> sss </button>
   <Pagination v-bind:items="items" v-on:setViewList="setViewList" v-bind:key="pageKey" />
-  <test />
+  <!-- <test /> -->
 </template>
 
 <script lang="ts">

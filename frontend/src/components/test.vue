@@ -10,7 +10,7 @@ import { inject, onMounted } from 'vue';
 
    function get() {
     axios.get("/goods/getList").then((res: AxiosResponse) => {
-        //console.log(res.data)
+        console.log(res.data)
     })
    }
    onMounted(() => {

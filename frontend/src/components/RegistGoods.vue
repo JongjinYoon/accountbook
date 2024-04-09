@@ -209,6 +209,9 @@
     </div>
 </template>
 
+<script setup lang="ts">
+</script>
+
 <style>
   .container {
     max-width: 800px;
