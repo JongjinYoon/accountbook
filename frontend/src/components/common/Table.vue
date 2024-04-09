@@ -25,8 +25,7 @@
     name: 'Table',    
     props: {
       viewList: Object,
-      header: Object,
-      tableKey: Number // 부모 컴포넌트에서 넘어온 key
+      header: Object
     },
     data() {
       return {

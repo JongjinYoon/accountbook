@@ -1,9 +1,9 @@
 import { createApp } from 'vue'
 import App from '@/App.vue'
-import router from '@/router'
+import router from '@/ts/router'
 import BootstrapVue3 from 'bootstrap-vue-3'
-import axios from '@/plugins/axios' // eslint-disable-line no-unused-vars
-import store, { key } from "@/store";
+import axios from '@/ts/plugins/axios' // eslint-disable-line no-unused-vars
+import store, { key } from "@/ts/store";
 
 // Optional, since every component import their Bootstrap functionality
 // the following line is not necessary

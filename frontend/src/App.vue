@@ -21,7 +21,7 @@
 
 <script lang="ts">
   import { defineComponent, watch } from 'vue';
-  import { useStore } from "@/store";
+  import { useStore } from "@/ts/store";
   import { useRoute } from 'vue-router';
   import TopMenu from '@/layouts/TopMenu.vue';
   import SideMenu from './layouts/SideMenu.vue';

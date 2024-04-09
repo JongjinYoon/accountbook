@@ -19,49 +19,54 @@
 </template>
 
 <script lang="ts">
-  import { defineComponent } from 'vue'; 
+  import { defineComponent } from 'vue';
+
+  interface item {
+    [key: string]: any
+  }
+
   export default defineComponent({
     name: 'Pagination',
     props: {
-      items: Object,
-      tableKey: Number // 부모 컴포넌트에서 넘어온 key
+      items:Object,
     },
-    setup(props) {      
-      const totalPage: number = Math.ceil(props.items.length/10)
+    setup(props) {
+      const listCount: number = 10 // 한 페이지에 보일 데이터 개수(나중에 부모컴포넌트에서 전달받아서 페이지 뷰 세팅)
+      const totalPage: number = Math.ceil(props.items.length/listCount) // 총 페이지 개수
       const splicePage: number = totalPage < 10 ? totalPage : 10 // 페이징 버튼 개수
-      const preDisabled: boolean = true
-      const nextDisabled: boolean = totalPage < 10 ? true : false
+      const preDisabled: boolean = true // 앞으로 버튼 활성화 여부(true: 비활성화, false: 활성화)
+      const nextDisabled: boolean = totalPage < 11 ? true : false // 뒤로 버튼 활성화 여부 (true: 비활성화, false: 활성화)
       
-      return { totalPage, splicePage,  preDisabled, nextDisabled }
+      return { totalPage, splicePage,  preDisabled, nextDisabled, listCount }
     },    
     data() {
       return {
-        startPage: 1 as number,
-        active: 1 as number,
-        viewList: [] as Array<Object>
+        startPage: 1 as number, // 시작페이지
+        active: 1 as number, // 활성화 페이지
+        viewList: [] as Array<item> // 한 페이지에 보일 데이터 배열
       }
     },
     methods: {
       goPage(selectedPage: number, active: number) {
         this.active = active // 버튼 색칠
-        console.log("items : ", this.items)
+        
         this.viewList.splice(0)
 
         let lastPage = Math.ceil(this.items.length/10)
         
         if(selectedPage == lastPage) { // 마지막 페이지
-          let index = Math.floor(this.items.length/10)*10
+          let index = this.items.length%this.listCount == 0 ? this.items.length - this.listCount : Math.floor(this.items.length/this.listCount)*this.listCount // 데이터 개수 10의 배수 처리
           let endArr = this.items.length
-
+          
           for(index; index < endArr; index++) {
             this.viewList.push(this.items[index])
           }
         } else {
-          for(let i = 10; i > 0; i--) {
-          this.viewList.push(this.items[(selectedPage*10) - i])
+          for(let i = this.listCount; i > 0; i--) {
+            this.viewList.push(this.items[(selectedPage*this.listCount) - i])
           }    
         }
-        
+
         this.$emit('setViewList', this.viewList);
       },
       goPre() {

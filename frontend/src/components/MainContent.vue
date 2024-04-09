@@ -1,25 +1,25 @@
 <template>
   <Table v-bind:viewList="viewList" v-bind:header="header" :key="tableKey" />
   <button @click="getData()"> sss </button>
-  <Pagination v-bind:items="items" v-on:setViewList="setViewList" :key="pageKey" />
+  <Pagination v-bind:items="items" v-on:setViewList="setViewList" v-bind:key="pageKey" />
 </template>
 
 <script lang="ts">
   import { defineComponent } from 'vue';
   import Pagination from '@/components/common/Pagination.vue';
   import Table from '@/components/common/Table.vue';
-  import axios, { AxiosResponse } from 'axios';
+  import axios from 'axios';
 
   interface item {
-    goods_name: string,
-    manufacture_date: string,
-    manufacture_country: string,
+    goodsName: string,
+    manufactureDate: string,
+    manufactureCountry: string,
     texture: string,
     parts: string,
     barcode: string,
-    calculate_price: string,
-    business_commission: string,
-    sales_price: string
+    calculatePrice: string,
+    businessCommission: string,
+    salesPrice: string
   }
 
   interface header {
@@ -32,8 +32,6 @@
     components: {
       Pagination,
       Table
-    },
-    setup() {     
     },
     data() {
       return {
@@ -65,17 +63,13 @@
         })
       },
       getData() {
-        axios.get("/goods/getList").then((res) => {   
+        axios.get("/goods/getList").then((res) => {
           this.items.splice(0)
-          this.items = res.data
-           console.log("this.items : ", this.items)  
-          // console.log("res.data : ", res.data)
-          // for(let i in res.data) {
-          //   this.items.push(res.data[i])
-          // }     
-          //console.log("res.data : ", res.data)    
-        })             
-        this.pageKey = this.pageKey + 1 // 키값을 변화시킴으로서 Table 컴포넌트 리렌더링
+          for(let i = 0; i < res.data.length; i++) {
+            this.items.push(res.data[i])
+          }
+        this.pageKey = this.pageKey + 1 // 데이터 조회 후 키값을 변화시킴으로서 pagination.vue 컴포넌트 리렌더링(프로미스 콜백으로 데이터를 온전히 받아오면 리렌더링 해줘야 제대로 뜸 )
+        })
       }
     },
     mounted() {
