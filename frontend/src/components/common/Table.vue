@@ -14,6 +14,42 @@
 </template>
 
 <script lang="ts">
+  export default { name: 'Table' }
+</script>
+
+<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+import _ from 'lodash'
+
+  interface item {
+    [key: string]: number | string
+  }
+
+  const props = defineProps({
+    list: Object,
+    header: Object
+  })
+
+  const items = ref<item[]>([])
+  const keys = ref<string[]>([])
+  console.log("table : ", props.list)
+  function setViewList() {
+    for(let i = 0; i < props.header.length; i++) {
+      keys.value[i] = props.header[i].key 
+    }
+    
+    for(let j = 0; j < props.list.length; j++) {
+      items.value.push(_.pick(props.list[j], keys.value)) 
+    }
+    console.log("table items : ", items.value)
+  }
+
+  onMounted(() => {
+    setViewList()
+  })
+</script>
+
+<!-- <script lang="ts">
   import { defineComponent } from 'vue'; 
   import _ from 'lodash'
 
@@ -49,4 +85,4 @@
     mounted() {
     }
   })
-</script>
+</script> -->

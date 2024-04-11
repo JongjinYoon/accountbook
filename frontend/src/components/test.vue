@@ -6,15 +6,16 @@ import { AxiosResponse } from 'axios';
 import { inject, onMounted } from 'vue';
 
    const axios: any = inject('$axios')
-   const common: any = inject('$common')
+   //const common: any = inject('$common')
 
    function get() {
     axios.get("/goods/getList").then((res: AxiosResponse) => {
-        console.log(res.data)
+      res
+        //console.log(res.data)
     })
    }
    onMounted(() => {
-    console.log(common)
+     //common.fn_test()
     get()
   }) 
 </script>

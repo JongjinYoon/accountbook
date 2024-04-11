@@ -1,15 +1,19 @@
 <template>
   <nav aria-label="Page navigation example" class="fixed">
     <ul class="pagination justify-content-center">
-      <li :class="{'page-item': true, 'disabled': preDisabled}">
+      <li :class="{'page-item': true, 'disabled': isPreDisabled}">
         <a class="page-link" @click="goPre()" href="#" aria-label="Previous">
           <span aria-hidden="true">&laquo;</span>
         </a>
       </li>
       
-      <li v-for="(paging, index) in splicePage" :key="index" :class="{ 'page-item': true, 'active': active == paging }"><a class="page-link" @click="goPage(startPage + index, paging)" href="#">{{ startPage + index }}</a></li>
+      <li v-for="(paging, index) in splicePage" :key="index" :class="{ 'page-item': true, 'active': active == paging }">
+        <a class="page-link" @click="goPage(startPage + index, paging)" href="#">
+          {{ startPage + index }}
+        </a>
+      </li>
       
-      <li :class="{'page-item': true, 'disabled': nextDisabled}">
+      <li :class="{'page-item': true, 'disabled': isNextDisabled}">
         <a class="page-link" @click="goNext()" href="#" aria-label="Next">
           <span aria-hidden="true">&raquo;</span>
         </a>
@@ -19,6 +23,90 @@
 </template>
 
 <script lang="ts">
+  export default { name : 'pagination'}
+</script>
+
+<script setup lang="ts">
+  import { defineProps, onMounted, ref } from 'vue' 
+
+  const props = defineProps({
+    items: Object,
+  })
+
+  const emit = defineEmits([
+    'setViewList'
+  ])
+
+  interface item {
+    [key: string]: any
+  }
+
+  const listCount       = ref(10)                                            // 한 페이지에 보일 데이터 개수(나중에 부모컴포넌트에서 전달받아서 페이지 뷰 세팅)
+  const totalPage       = ref(Math.ceil(props.items.length/listCount.value)) // 총 페이지 개수
+  const splicePage      = ref(totalPage.value < 10 ? totalPage : 10)         // 페이징 버튼 개수
+  const isPreDisabled   = ref(true)                                          // 앞으로 버튼 활성화 여부(true: 비활성화, false: 활성화)
+  const isNextDisabled  = ref(totalPage.value < 11 ? true : false)           // 뒤로 버튼 활성화 여부 (true: 비활성화, false: 활성화)
+  const startPage       = ref(1)                                             // 시작페이지
+  const active          = ref(1)                                             // 활성화 페이지
+  const viewList        = ref<item[]>([])                                    // 한 페이지에 보일 데이터 배열
+
+  function goPage(selectedPage: number, activePage: number) {
+    active.value = activePage // 버튼 활성화
+    
+    viewList.value.splice(0)
+
+    let lastPage = Math.ceil(props.items.length/10)
+    
+    if(selectedPage == lastPage) { // 마지막 페이지
+      let index = props.items.length%listCount.value == 0 ? props.items.length - listCount.value : Math.floor(props.items.length/listCount.value)*listCount.value // 이전페이지까지의 데이터 개수
+      let endArr = props.items.length
+      
+      for(index; index < endArr; index++) {
+        viewList.value.push(props.items[index])
+      }
+    } else {
+      for(let i = listCount.value; i > 0; i--) {
+        viewList.value.push(props.items[(selectedPage*listCount.value) - i])
+      }    
+    }
+
+    emit('setViewList', viewList.value, selectedPage)
+  }
+
+  function goPre() {
+    if(startPage.value == 1) {
+      isPreDisabled.value = true 
+      return
+    } 
+
+    isNextDisabled.value = false
+
+    if(splicePage.value != 10) splicePage.value = 10
+
+    startPage.value = startPage.value - 10  
+
+    goPage(startPage.value, 1)
+  }
+
+  function goNext() {
+    isPreDisabled.value = false
+
+    startPage.value = startPage.value + 10
+
+    if(totalPage.value - startPage.value < 10 ) {
+      splicePage.value = totalPage.value - startPage.value + 1
+      isNextDisabled.value = true
+    }
+    goPage(startPage.value, 1)
+  }
+
+  onMounted(() => {
+    goPage(1, 1)
+  }) 
+</script>
+
+<!-- options API sample -->
+<!-- <script lang="ts">
   import { defineComponent } from 'vue';
 
   interface item {
@@ -49,7 +137,7 @@
     methods: {
       goPage(selectedPage: number, active: number) {
         this.active = active // 버튼 색칠
-        
+        console.log(this.items)
         this.viewList.splice(0)
 
         let lastPage = Math.ceil(this.items.length/10)
@@ -99,63 +187,4 @@
       this.goPage(1, 1)
     }
   })
-</script>
-
-
-<!-- script setup sample -->
-<!-- <script setup lang="ts">
-  import { defineProps, inject, onMounted } from 'vue' 
-
-  const props = defineProps({
-    itemCount: Number,
-  })
-
-  interface page {
-    startPage: number,
-    pageArr: Array<number>,
-    currentPage: number,
-    totalPage: number,
-    splicePage: number,
-    active: boolean,
-    preDisabled: boolean,
-    nextDisabled: boolean
-  }
-  
-  const pageData: page = {
-    startPage: 1,
-    pageArr: [],
-    currentPage: 1,
-    totalPage: props.itemCount,
-    splicePage: 10,
-    active: false,
-    preDisabled: false,
-    nextDisabled: true
-  }
-
-  function goPage(selectedPage: number) {
-    pageData.currentPage = selectedPage
-  }
-
-  function goPre() {
-    pageData.startPage = pageData.startPage - 10
-    
-    if(pageData.startPage == 1) pageData.preDisabled = !pageData.preDisabled
-  }
-
-  function goNext() {
-    if(pageData.preDisabled) pageData.preDisabled = !pageData.preDisabled
-    if(pageData.startPage == 1) !pageData.nextDisabled
-  }
-
-  const setPage = function(k: number) {
-    for(let i = 0; i < 10; i++) {
-      pageData.pageArr.push(i + k)
-      console.log(pageData.pageArr[i]);
-      
-    }
-  }
-
-  onMounted(() => {
-    setPage(11)
-  }) 
 </script> -->

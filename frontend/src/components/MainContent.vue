@@ -1,12 +1,81 @@
 <template>
-  <Table v-bind:viewList="viewList" v-bind:header="header" :key="tableKey" />
-  <button @click="postData()"> sss </button>
-  <Pagination v-bind:items="items" v-on:setViewList="setViewList" v-bind:key="pageKey" />
-  <!-- <test /> -->
+  <Table v-bind:list="list" v-bind:header="header" :key="currentPage" />
+  <button @click="getData()"> sss </button>
+  <Pagination v-if="isLoaded" :items="items" v-on:setViewList="setViewList" />
 </template>
 
 <script lang="ts">
-  import { defineComponent } from 'vue';
+  export default {name: 'mainContent'}
+</script>
+
+<script setup lang="ts">
+  import { onMounted, ref } from 'vue';
+  import Pagination from '@/components/common/Pagination.vue';
+  import Table from '@/components/common/Table.vue';
+  import { getApi } from '@/assets/ts/axios';
+
+  interface item {
+    goodsName: string,
+    manufactureDate: string,
+    manufactureCountry: string,
+    texture: string,
+    parts: string,
+    barcode: string,
+    calculatePrice: string,
+    businessCommission: string,
+    salesPrice: string
+  }
+
+  interface header1 {
+    key: string,
+    value: string,
+    colspan?:number
+  }
+  
+  const items = ref<item[]>([])
+  const list = ref<item[]>([])
+  const header = ref<header1[]>([
+    {key: "goodsName", value: "상품명"},
+    {key: "manufactureDate", value: "제조일자"},
+    {key: "manufactureCountry", value: "제조국"},
+    {key: "texture", value: "재질"},
+    {key: "parts", value: "구성(pcs)"},
+    {key: "barcode", value: "바코드"},
+    {key: "calculatePrice", value: "계산가"},
+    {key: "businessCommission", value: "수수료"},
+    {key: "salesPrice", value: "판매가"}
+  ])
+  const isLoaded = ref<boolean>(false)
+  const currentPage = ref(0)
+
+  function setViewList(viewList: Array<item>, selectedPage: number) {
+    list.value = viewList
+    currentPage.value = selectedPage
+  }  
+
+  // function postData() {
+  //   axios.post("/goods/regist").then((res) => {
+  //     res.data
+  //   })
+  // }
+  
+  function getData() {
+    getApi("/goods/getList").then((res) => {
+      items.value.slice(0)
+      items.value = res.data
+      isLoaded.value = true
+    })
+  }
+
+  onMounted(() => {
+    getData()
+  })
+
+</script>
+
+<!--option API-->
+<!-- <script lang="ts">
+  import { defineComponent, inject } from 'vue';
   import Pagination from '@/components/common/Pagination.vue';
   import Table from '@/components/common/Table.vue';
   import axios from 'axios';
@@ -28,7 +97,7 @@
     key: string,
     value: string
   }
-
+  
   export default defineComponent({
     name: 'mainContent',
     components: {
@@ -79,5 +148,5 @@
       this.getData()
     }
   })
-</script>
+</script> -->
 

@@ -1,8 +1,15 @@
+import axiosInstance from "../axios"
+
+interface item {
+  [key: string]: number | string
+}
 
 export default {
     install(app: any) {
-        app.config.globalProperties.test = (): any => {
-          return "test!!!"
-        }
+    },
+    
+
+    fn_getTest() {
+      return "getTest"
     }
 }
