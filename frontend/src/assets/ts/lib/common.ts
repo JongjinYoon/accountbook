@@ -1,4 +1,4 @@
-import axiosInstance from "../axios"
+import axiosInstance from "../plugins/axios"
 
 interface item {
   [key: string]: number | string

@@ -2,12 +2,12 @@
     <table class="table caption-top table-hover table-bordered">
     <thead class="table-light">
       <tr>
-        <th scope="col" v-for="(item, index) in header" :key="index">{{ item.value }}</th>
+        <th scope="col" v-for="(item, index) in header" :key="index" :colspan="colspanArr[Number(index)]">{{ item.value }}</th>
       </tr>
     </thead>
     <tbody>
       <tr v-for="item in items" :key="item.id">
-        <td v-for="(value, key) in item" :key="key">{{ value }}</td>
+        <td v-for="(value, key) in item" :key="key" >{{ value }}</td>
       </tr>      
     </tbody>
   </table> 
@@ -18,8 +18,8 @@
 </script>
 
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
-import _ from 'lodash'
+  import { computed, onMounted, ref } from 'vue';
+  import _ from 'lodash'
 
   interface item {
     [key: string]: number | string
@@ -32,7 +32,7 @@ import _ from 'lodash'
 
   const items = ref<item[]>([])
   const keys = ref<string[]>([])
-  console.log("table : ", props.list)
+  
   function setViewList() {
     for(let i = 0; i < props.header.length; i++) {
       keys.value[i] = props.header[i].key 
@@ -41,9 +41,18 @@ import _ from 'lodash'
     for(let j = 0; j < props.list.length; j++) {
       items.value.push(_.pick(props.list[j], keys.value)) 
     }
-    console.log("table items : ", items.value)
   }
 
+  const colspanArr = computed(() => {
+    const Arr = ref<string[]>([])
+    for(let i in props.header) {
+      //console.log(props.header[i].colspan)
+      Arr.value[Number(i)] = props.header[i].colspan == undefined ? 1 : props.header[i].colspan
+    }
+    console.log(Arr.value)
+    return Arr.value
+  })
+  
   onMounted(() => {
     setViewList()
   })

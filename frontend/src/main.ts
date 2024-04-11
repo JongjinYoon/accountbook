@@ -1,8 +1,8 @@
 import { createApp } from 'vue'
 import App from '@/App.vue'
-import router from '@/assets/ts/router'
+import router from '@/assets/ts/plugins/router'
 import BootstrapVue3 from 'bootstrap-vue-3'
-import store, { key } from "@/assets/ts/store";
+import store, { key } from "@/assets/ts/plugins/store";
 import common from './assets/ts/lib/common'
 
 // Optional, since every component import their Bootstrap functionality

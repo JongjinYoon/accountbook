@@ -5,16 +5,16 @@
 </template>
 
 <script lang="ts">
-  export default {name: 'mainContent'}
+  export default { name: 'mainContent' }
 </script>
 
 <script setup lang="ts">
   import { onMounted, ref } from 'vue';
   import Pagination from '@/components/common/Pagination.vue';
   import Table from '@/components/common/Table.vue';
-  import { getApi } from '@/assets/ts/axios';
+  import { getApi } from '@/assets/ts/plugins/axios';
 
-  interface item {
+  interface Item {
     goodsName: string,
     manufactureDate: string,
     manufactureCountry: string,
@@ -26,17 +26,17 @@
     salesPrice: string
   }
 
-  interface header1 {
+  interface Header {
     key: string,
     value: string,
     colspan?:number
   }
   
-  const items = ref<item[]>([])
-  const list = ref<item[]>([])
-  const header = ref<header1[]>([
+  const items = ref<Item[]>([])
+  const list = ref<Item[]>([])
+  const header = ref<Header[]>([
     {key: "goodsName", value: "상품명"},
-    {key: "manufactureDate", value: "제조일자"},
+    {key: "manufactureDate", value: "제조연월"},
     {key: "manufactureCountry", value: "제조국"},
     {key: "texture", value: "재질"},
     {key: "parts", value: "구성(pcs)"},
@@ -48,7 +48,7 @@
   const isLoaded = ref<boolean>(false)
   const currentPage = ref(0)
 
-  function setViewList(viewList: Array<item>, selectedPage: number) {
+  function setViewList(viewList: Array<Item>, selectedPage: number) {
     list.value = viewList
     currentPage.value = selectedPage
   }  

@@ -35,7 +35,12 @@ axiosInstance.interceptors.request.use(function (config) {
     return axiosInstance.get(url)
   }
 
+  function postApi(url:string, param: Object | Array<any> | string | number) {
+    return axiosInstance.post(url, param)
+  }
+
 export default axiosInstance
 export {
-  getApi
+  getApi,
+  postApi
 }

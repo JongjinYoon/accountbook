@@ -18,8 +18,8 @@
 </template>
 
 <script lang="ts">
-    import router from '@/assets/ts/router';
-    import store from '@/assets/ts/store';
+    import router from '@/assets/ts/plugins/router';
+    import store from '@/assets/ts/plugins/store';
     import axios from 'axios';
     import { defineComponent, reactive } from 'vue';
 

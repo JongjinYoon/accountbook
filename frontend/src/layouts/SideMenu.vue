@@ -82,7 +82,7 @@
 
 <script lang="ts">
   import { defineComponent } from 'vue';
-  import { useStore } from '@/assets/ts/store';
+  import { useStore } from '@/assets/ts/plugins/store';
   import axios from 'axios'
   import { AxiosResponse } from 'axios';
   
