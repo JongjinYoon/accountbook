@@ -27,7 +27,7 @@
 </script>
 
 <script setup lang="ts">
-  import { defineProps, onMounted, ref } from 'vue' 
+  import { defineProps, onMounted, ref, watch } from 'vue' 
 
   const props = defineProps({
     items: Object,
@@ -52,7 +52,6 @@
 
   function goPage(selectedPage: number, activePage: number) {
     active.value = activePage // 버튼 활성화
-    
     viewList.value.splice(0)
 
     let lastPage = Math.ceil(props.items.length/10)
@@ -70,7 +69,7 @@
       }    
     }
 
-    emit('setViewList', viewList.value, selectedPage)
+    emit('setViewList', viewList.value)
   }
 
   function goPre() {
@@ -99,6 +98,16 @@
     }
     goPage(startPage.value, 1)
   }
+
+  watch (
+    () => props.items,
+    (items) => {
+      if (items) { 
+        goPage(1, 1)
+      }
+    },
+    { immediate: true }
+  )
 
   onMounted(() => {
     goPage(1, 1)

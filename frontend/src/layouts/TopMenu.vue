@@ -12,13 +12,6 @@
                             <a :class="{ 'nav-link': true, 'active': selected == index}" @click="setMenuCode(item.menuCode)" href="#">{{ item.menuName }}</a>
                         </li>
                     </ul>
-                    <form class="d-flex" role="search">
-                        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-                        <button class="btn btn-outline-success" type="submit">Search</button>
-                    </form>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
                 </div>
             </div>
         </nav>
@@ -82,5 +75,9 @@
         height: 45px;
         object-fit: scale-down;
         object-position: center;
+    }
+
+    .navbar-dark .navbar-nav .nav-link {
+        color: black;
     }
 </style>

@@ -13,7 +13,6 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -33,7 +32,7 @@ public class Goods {
   private int goodsTbPk;
 
   @Column(name = "goods_name", length = 100)
-  private String goodsName;
+  public String goodsName;
 
   @Column(name = "manufacture_date", length = 100)
   private String manufactureDate;

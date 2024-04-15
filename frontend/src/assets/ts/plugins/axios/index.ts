@@ -1,5 +1,6 @@
 import axios, { AxiosInstance } from 'axios';
 import lodash from '@/assets/ts/plugins/lodash';
+import qs from "qs";
 
 const axiosInstance = axios.create({
     baseURL: 'http://localhost:8080/',
@@ -31,8 +32,12 @@ axiosInstance.interceptors.request.use(function (config) {
     return Promise.reject(error);
   });
 
-  function getApi(url:string) {
-    return axiosInstance.get(url)
+  function getApi(url:string, params:Object) {
+    return axiosInstance.get(url, {
+      params: params,
+      paramsSerializer: params => {
+      return qs.stringify(params, { arrayFormat : 'brackets' })
+    }})
   }
 
   function postApi(url:string, param: Object | Array<any> | string | number) {

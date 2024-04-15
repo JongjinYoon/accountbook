@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from "vue-router"; 
 import LoginView from '@/components/LoginView.vue';
 import MainContent from '@/components/MainContent.vue';
+import GoodsList from '@/components/GoodsList.vue';
 import RegistGoods from '@/components/RegistGoods.vue';
 import NotFoundView from '@/exception/NotFoundView.vue';
 
@@ -18,7 +19,7 @@ const router = createRouter({
             path: "/home",      
             name: "home",      
             components: { 
-                default: MainContent
+                default: GoodsList
             },    
         },
         {      
@@ -30,9 +31,9 @@ const router = createRouter({
         },
         {      
             path: "/",      // 로그인 페이지 활성화 하면 삭제
-            name: "rainContent",      
+            name: "GoodsList",      
             components: { 
-                default: MainContent
+                default: GoodsList
             },    
         },
         {      

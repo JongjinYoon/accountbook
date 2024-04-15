@@ -1,6 +1,29 @@
 <template>
-  <Table v-bind:list="list" v-bind:header="header" :key="currentPage" />
-  <button @click="getData()"> sss </button>
+  <br>  
+  <form class="d-flex" role="search" @submit.prevent>
+    <div class="row g-3 align-items-center">
+      <div class="col-auto me-2">
+        <label for="goodsName" class="col-form-label">상품명</label>
+      </div>
+      <div class="col-auto me-2">
+        <input type="text" id="goodsName" class="form-control" v-model="state.form.goodsName">
+      </div>
+      <div class="col-auto me-2">
+        <label for="manufactureDate" class="col-form-label">제조연월</label>
+      </div>
+      <div class="col-auto me-2">
+        <input type="text" id="manufactureDate" class="form-control me-2" v-model="state.form.manufactureDate">
+      </div>
+      <div class="col-auto me-2">
+        <label for="texture" class="col-form-label">재질</label>
+      </div>
+      <div class="col-auto me-2">
+        <input type="text" id="texture" class="form-control me-2" v-model="state.form.texture">
+      </div>
+    </div>
+    <button class="btn btn-outline-success" @click="getData()">Search</button>
+  </form>
+  <Table :list="list" :header="header" :key="currentPage" />
   <Pagination v-if="isLoaded" :items="items" v-on:setViewList="setViewList" />
 </template>
 
@@ -9,7 +32,7 @@
 </script>
 
 <script setup lang="ts">
-  import { onMounted, ref } from 'vue';
+  import { onMounted, reactive, ref } from 'vue';
   import Pagination from '@/components/common/Pagination.vue';
   import Table from '@/components/common/Table.vue';
   import { getApi } from '@/assets/ts/plugins/axios';
@@ -31,6 +54,14 @@
     value: string,
     colspan?:number
   }
+
+  const state = reactive({
+    form: {
+      goodsName:"",
+      manufactureDate:"",
+      texture:""
+    }
+  })
   
   const items = ref<Item[]>([])
   const list = ref<Item[]>([])
@@ -49,7 +80,9 @@
   const currentPage = ref(0)
 
   function setViewList(viewList: Array<Item>, selectedPage: number) {
+    list.value.slice(0)
     list.value = viewList
+    console.log("main : ", list.value)
     currentPage.value = selectedPage
   }  
 
@@ -60,7 +93,7 @@
   // }
   
   function getData() {
-    getApi("/goods/getList").then((res) => {
+    getApi("/goods/getList", state.form).then((res) => {
       items.value.slice(0)
       items.value = res.data
       isLoaded.value = true
@@ -72,6 +105,9 @@
   })
 
 </script>
+
+<style scoped>
+</style>
 
 <!--option API-->
 <!-- <script lang="ts">

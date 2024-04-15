@@ -1,8 +1,7 @@
 package com.account.accountbook.service;
 
-import java.sql.Timestamp;
 import java.util.ArrayList;
-import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,6 +27,20 @@ public class GoodsService {
         List<Goods> goodsList = goodsRepository.findAll();
         List<GoodsDto> goodsDtoList = new ArrayList<GoodsDto>();
         for(Goods temp: goodsList) {
+            GoodsDto goodsDto = GoodsDto.of(temp);
+            goodsDtoList.add(goodsDto);
+        }
+
+        return goodsDtoList;
+    }
+
+    public List<GoodsDto> getListParam(HashMap<String, String> params) {
+
+        List<Goods> goodsList = goodsRepository.findByTest(params);
+        System.out.println("goodsList : " + goodsList);
+        List<GoodsDto> goodsDtoList = new ArrayList<GoodsDto>();
+        for(Goods temp: goodsList) {
+            System.out.println("temp : " + temp);
             GoodsDto goodsDto = GoodsDto.of(temp);
             goodsDtoList.add(goodsDto);
         }

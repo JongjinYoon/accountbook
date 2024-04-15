@@ -56,5 +56,19 @@ public class JwtService {
         }
         return null;
     }
+
+    public boolean isValid(String token) {
+        return this.getClaims(token) != null;
+    }
+
+    public int getId(String token) {
+        Claims claims = this.getClaims(token);
+
+        if (claims != null) {
+            return Integer.parseInt(claims.get("id").toString());
+        }
+
+        return 0;
+    }
     
 }

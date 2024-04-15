@@ -4,12 +4,12 @@
             <h1 class="h3 mb-3 fw-normal">Please sign in</h1>
 
             <div class="form-floating">
-            <input type="id" class="form-control" id="floatingInput" placeholder="" v-model="state.form.userId">
-            <label for="floatingInput">ID</label>
+                <input type="id" class="form-control" id="floatingInput" placeholder="" v-model="state.form.userId">
+                <label for="floatingInput">ID</label>
             </div>
             <div class="form-floating">
-            <input type="password" class="form-control" id="floatingPassword" placeholder="Password" v-model="state.form.userPwd">
-            <label for="floatingPassword">Password</label>
+                <input type="password" class="form-control" id="floatingPassword" placeholder="Password" v-model="state.form.userPwd">
+                <label for="floatingPassword">Password</label>
             </div>
             <br>
             <button class="w-100 btn btn-lg btn-primary" @click="submit()">Sign in</button>

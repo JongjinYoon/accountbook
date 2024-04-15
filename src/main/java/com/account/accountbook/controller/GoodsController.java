@@ -1,18 +1,24 @@
 package com.account.accountbook.controller;
 
+import java.util.HashMap;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CookieValue;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.account.accountbook.dto.GoodsDto;
-import com.account.accountbook.dto.MenuInfoDto;
 import com.account.accountbook.entity.Goods;
 import com.account.accountbook.service.GoodsService;
+import com.account.accountbook.service.JwtService;
 
 @RestController
 @RequestMapping(value = "/goods")
@@ -21,10 +27,29 @@ public class GoodsController {
     @Autowired
     GoodsService goodsService;
 
+    @Autowired
+    JwtService jwtService;
+
+    // @SuppressWarnings("rawtypes")
+    // @GetMapping("/getList")
+    // public ResponseEntity getList(@RequestBody Goods goods, @CookieValue(value = "token", required = false) String token) {
+    //     System.out.println(goods.getGoodsName());
+    //     if (!jwtService.isValid(token)) {
+    //         throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
+    //     }
+    //     List<GoodsDto> goodsList = goodsService.getList();
+    //     return new ResponseEntity<>(goodsList, HttpStatus.OK);
+    // } //로그인 풀면 그때 이 코드 쓰면됨
+
+    @SuppressWarnings("rawtypes")
     @GetMapping("/getList")
-    public List<GoodsDto> getList() {
-        return goodsService.getList();
+    public ResponseEntity getList(@RequestParam HashMap<String, String> params) {
+        System.out.println(params.get("goodsName"));        
+        List<GoodsDto> goodsList = goodsService.getList();
+        List<GoodsDto> goodsListTest = goodsService.getListParam(params);
+        return new ResponseEntity<>(goodsListTest, HttpStatus.OK);
     }
+    
 
     @PostMapping("/regist")
     public int save() {        
