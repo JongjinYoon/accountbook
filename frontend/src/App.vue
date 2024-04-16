@@ -93,4 +93,18 @@
     vertical-align: text-bottom;
   }
 
+  .main-container {
+        background-color: #f5f8ff; /* 최상단 div 태그에 배경색 설정 */
+        padding-top: 20px; /* 상단 여백 추가 */
+        padding-bottom: 20px; /* 하단 여백 추가 */
+    }
+
+  .search-form {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #f5f8ff; /* 검색 폼 배경색 */
+      border-radius: 8px;
+  }
+
 </style>

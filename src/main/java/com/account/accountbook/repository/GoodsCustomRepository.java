@@ -7,5 +7,5 @@ import com.account.accountbook.entity.Goods;
 
 public interface GoodsCustomRepository {    
 
-    public List<Goods> findByTest(HashMap<String, String> params); 
+    public List<Goods> findByParams(HashMap<String, String> params); 
 }

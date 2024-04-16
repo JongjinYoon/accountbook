@@ -44,10 +44,8 @@ public class GoodsController {
     @SuppressWarnings("rawtypes")
     @GetMapping("/getList")
     public ResponseEntity getList(@RequestParam HashMap<String, String> params) {
-        System.out.println(params.get("goodsName"));        
-        List<GoodsDto> goodsList = goodsService.getList();
-        List<GoodsDto> goodsListTest = goodsService.getListParam(params);
-        return new ResponseEntity<>(goodsListTest, HttpStatus.OK);
+        List<GoodsDto> goodsList = goodsService.getList(params);
+        return new ResponseEntity<>(goodsList, HttpStatus.OK);
     }
     
 

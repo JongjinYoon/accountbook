@@ -20,26 +20,14 @@ import lombok.RequiredArgsConstructor;
 public class GoodsService {
     
     @Autowired
-    GoodsRepository goodsRepository;
+    GoodsRepository goodsRepository;    
 
-    public List<GoodsDto> getList() {
+    public List<GoodsDto> getList(HashMap<String, String> params) {
 
-        List<Goods> goodsList = goodsRepository.findAll();
+        List<Goods> goodsList = goodsRepository.findByParams(params);
         List<GoodsDto> goodsDtoList = new ArrayList<GoodsDto>();
         for(Goods temp: goodsList) {
-            GoodsDto goodsDto = GoodsDto.of(temp);
-            goodsDtoList.add(goodsDto);
-        }
-
-        return goodsDtoList;
-    }
-
-    public List<GoodsDto> getListParam(HashMap<String, String> params) {
-
-        List<Goods> goodsList = goodsRepository.findByTest(params);
-        System.out.println("goodsList : " + goodsList);
-        List<GoodsDto> goodsDtoList = new ArrayList<GoodsDto>();
-        for(Goods temp: goodsList) {
+            System.out.println(temp);
             GoodsDto goodsDto = GoodsDto.of(temp);
             goodsDtoList.add(goodsDto);
         }

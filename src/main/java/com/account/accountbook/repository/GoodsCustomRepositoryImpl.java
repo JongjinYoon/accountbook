@@ -22,7 +22,7 @@ public class GoodsCustomRepositoryImpl implements GoodsCustomRepository {
     private final JPAQueryFactory jpaQueryFactory;
 
     @Override
-    public List<Goods> findByTest(HashMap<String, String> params) {
+    public List<Goods> findByParams(HashMap<String, String> params) {
         QGoods goods = QGoods.goods;
         Predicate goodsNamePredicate = QUtils.contains(QGoods.goods.goodsName, params.get("goodsName"));
         Predicate manufactureDatePredicate = QUtils.contains(QGoods.goods.manufactureDate, params.get("manufactureDate"));
