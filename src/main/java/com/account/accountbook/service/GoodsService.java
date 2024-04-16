@@ -40,7 +40,6 @@ public class GoodsService {
         System.out.println("goodsList : " + goodsList);
         List<GoodsDto> goodsDtoList = new ArrayList<GoodsDto>();
         for(Goods temp: goodsList) {
-            System.out.println("temp : " + temp);
             GoodsDto goodsDto = GoodsDto.of(temp);
             goodsDtoList.add(goodsDto);
         }

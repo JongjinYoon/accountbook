@@ -14,7 +14,7 @@ export default {
     },
     
 
-    setTable(header: Array<Header>, list: Array<item>) {
+    setTable(header: Array<Header>, list: Array<item>): any {
       const items: Array<item> = []
       const keys: string[] = []
 

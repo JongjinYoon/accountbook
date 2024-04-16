@@ -20,6 +20,12 @@
         <div class="col-auto me-2">
           <input type="text" id="texture" class="form-control me-2" v-model="state.form.texture">
         </div>
+        <div class="col-auto me-2">
+          <label for="texture" class="col-form-label">재질</label>
+        </div>
+        <div class="col-auto me-2">
+          <input type="text" id="texture" class="form-control me-2" v-model="state.form.texture">
+        </div>        
       </div>
       <button class="btn btn-outline-success" @click="getData()">Search</button>
     </form>
@@ -92,8 +98,7 @@
     function setViewList(viewList: Array<Item>) {
       list.value.slice(0)
       list.value = viewList
-      const aa: Array<Item> = common.setTable(header.value, list.value)
-      console.log(aa)
+      list.value = common.setTable(header.value, list.value)
     }  
   
     // function postData() {

@@ -42,18 +42,28 @@
   }
 
   const listCount       = ref(10)                                            // 한 페이지에 보일 데이터 개수(나중에 부모컴포넌트에서 전달받아서 페이지 뷰 세팅)
-  const totalPage       = ref(Math.ceil(props.items.length/listCount.value)) // 총 페이지 개수
-  const splicePage      = ref(totalPage.value < 10 ? totalPage : 10)         // 페이징 버튼 개수
+  const totalPage       = ref(Math.ceil(props.items.length/listCount.value) == 0 ? 1 : Math.ceil(props.items.length/listCount.value)) // 총 페이지 개수
+  const splicePage      = ref(totalPage.value < 10 ? totalPage.value : 10)         // 페이징 버튼 개수
   const isPreDisabled   = ref(true)                                          // 앞으로 버튼 활성화 여부(true: 비활성화, false: 활성화)
   const isNextDisabled  = ref(totalPage.value < 11 ? true : false)           // 뒤로 버튼 활성화 여부 (true: 비활성화, false: 활성화)
   const startPage       = ref(1)                                             // 시작페이지
   const active          = ref(1)                                             // 활성화 페이지
   const viewList        = ref<item[]>([])                                    // 한 페이지에 보일 데이터 배열
 
+  function setPage() {
+    listCount.value = 10
+    totalPage.value = Math.ceil(props.items.length/listCount.value) == 0 ? 1 : Math.ceil(props.items.length/listCount.value)
+    splicePage.value = totalPage.value < 10 ? totalPage.value : 10
+    isPreDisabled.value = true
+    isNextDisabled.value = totalPage.value < 11 ? true : false
+    startPage.value = 1
+    active.value = 1    
+  }
+
   function goPage(selectedPage: number, activePage: number) {
     active.value = activePage // 버튼 활성화
     viewList.value.splice(0)
-
+    
     let lastPage = Math.ceil(props.items.length/10)
     
     if(selectedPage == lastPage) { // 마지막 페이지
@@ -103,6 +113,7 @@
     () => props.items,
     (items) => {
       if (items) { 
+        setPage()
         goPage(1, 1)
       }
     },

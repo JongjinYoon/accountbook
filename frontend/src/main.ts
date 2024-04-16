@@ -9,8 +9,12 @@ import common from './assets/ts/lib/common'
 // the following line is not necessary
 // import 'bootstrap'
 
-import 'bootstrap/dist/css/bootstrap.css'
-import 'bootstrap-vue-3/dist/bootstrap-vue-3.css'
+// import 'bootstrap/dist/css/bootstrap.css'
+// import 'bootstrap-vue-3/dist/bootstrap-vue-3.css'
+import '@/assets/bootstrap/bootstrap.css'
+import '@/assets/bootstrap/bootstrap.min.css'
+// import '@/assets/scss/_bootswatch.scss'
+// import '@/assets/scss/_variables.scss'
 
 const app = createApp(App)
 
