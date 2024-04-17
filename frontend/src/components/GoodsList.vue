@@ -4,19 +4,9 @@
       <div class="row justify-content-start">
         <form class="search-form" @submit.prevent @keydown.enter="getData"><!-- form 내부 input에서 enter누르면 검색 가능-->
           <div class="row mb-3 align-items-start">
-            <div class="col-md-3">
-              <label for="goodsName" class="form-label">상품명</label>
-              <input type="text" class="form-control" id="goodsName" v-model="state.form.goodsName">
-            </div>
-            <div class="col-md-3">
-              <label for="manufactureDate" class="form-label">제조연월</label>
-              <input type="text" class="form-control" id="manufactureDate" v-model="state.form.manufactureDate">
-            </div>
-            <div class="col-md-3">
-              <label for="texture" class="form-label">재질</label>
-              <input type="text" class="form-control" id="texture" v-model="state.form.texture">
-            </div>
-            <SearchInput v-model="state" />
+            <Input v-model="state.form.goodsName" :label="'상품명'" :type="'text'" :id="'goodsName'" />
+            <Input v-model="state.form.manufactureDate" :label="'제조연월'"/>
+            <Input v-model="state.form.texture" :label="'재질'"/>
             <!-- <div class="col-md-3">
                 <label for="category" class="form-label">카테고리</label>
                 <select class="form-select" id="category">
@@ -60,7 +50,7 @@
     import { getApi } from '@/assets/ts/plugins/axios';
     import common from '@/assets/ts/lib/common';
     import Table from '@/components/common/Table.vue';
-    import SearchInput from './common/SearchInput.vue';
+    import Input from './common/Input.vue';
   
     interface Item {
       goodsName: string,
@@ -84,11 +74,6 @@
         goodsName:"",
         manufactureDate:"",
         texture:""
-      },
-      componentId: {
-        goodsName:"goodsName",
-        manufactureDate:"manufactureDate",
-        texture:"texture"
       }
     })
     

@@ -27,7 +27,6 @@ public class GoodsService {
         List<Goods> goodsList = goodsRepository.findByParams(params);
         List<GoodsDto> goodsDtoList = new ArrayList<GoodsDto>();
         for(Goods temp: goodsList) {
-            System.out.println(temp);
             GoodsDto goodsDto = GoodsDto.of(temp);
             goodsDtoList.add(goodsDto);
         }
