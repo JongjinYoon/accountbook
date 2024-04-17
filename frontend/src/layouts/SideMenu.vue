@@ -5,7 +5,7 @@
       <hr class="my-3">
       <ul class="nav flex-column">
         <li v-for = "(item, index) in selectedMenu" :key="item.menuInfoPk" class="nav-item" @click="setSelected(index)">
-          <router-link :aria-current="{'page': active == index}" :class="{ 'nav-link': true, 'active': active == index}" to="/registGoods">
+          <router-link :to="item.link" :aria-current="{'page': item.menuCode == store.state.currentMenu}" :class="{ 'nav-link': true, 'active': active == index}" @click="storeMenuCode(item.upperMenuCode ,item.menuCode)">
             <svg class="bi"><use xlink:href="#file-earmark"/></svg>
             <span data-feather="{{ item.menuName }}"></span>
             {{ item.menuName }} 
@@ -91,7 +91,8 @@
     type: number,
     menuName: String,
     upperMenuCode: String,
-    menuCode: String,      
+    menuCode: String,  
+    link:string    
   }
 
   export default defineComponent({
@@ -129,6 +130,10 @@
         setSelected(index: number) {
           this.active = index
         },
+        storeMenuCode(upperMenuCode: String, currentMenuCode: String) {
+          this.store.commit('setUpperMenuCode', upperMenuCode)
+          this.store.commit('setCurrentMenu', currentMenuCode)
+        },
         logout() {
           // 추후 로그아웃 여부 alert 추가
           axios.post("/user/logout").then(() => {
@@ -139,7 +144,7 @@
     mounted() {
         axios.get("/main/menuList/menuInfo", { params: { type: 2 } }).then((res: AxiosResponse) => {          
             this.menuList = res.data
-            this.setMenuCode('T01')
+            this.setMenuCode(this.store.state.upperMenuCode)
         })
     }
   })

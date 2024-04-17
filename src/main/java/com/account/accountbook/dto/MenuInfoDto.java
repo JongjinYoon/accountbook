@@ -20,6 +20,12 @@ public class MenuInfoDto {
     private String upperMenuCode;
 
     private String menuCode;
+    
+    private String link;
+
+    private String userId;
+
+    private String userName;
 
     private static ModelMapper modelMapper = new ModelMapper();
 

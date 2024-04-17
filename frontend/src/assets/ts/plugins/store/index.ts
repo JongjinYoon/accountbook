@@ -1,9 +1,12 @@
 import type { InjectionKey } from "vue";
 import { createStore, useStore as baseUseStore, Store } from "vuex";
+import createPersistedState from 'vuex-persistedstate';
 
 export interface State {
     userId: number;
     routeName: string;
+    upperMenuCode: string;
+    currentMenu: string;
 }
 
 export const key: InjectionKey<Store<State>> = Symbol();
@@ -13,7 +16,9 @@ export default createStore<State>({
   state() {
     return {
       userId: 0,
-      routeName: 's'
+      routeName: 's',
+      upperMenuCode: 'T01',
+      currentMenu:'L11'
     };
   },
   mutations: {
@@ -22,10 +27,27 @@ export default createStore<State>({
     },
     setRouteName(state, routeName: any){
       state.routeName = routeName
-    }
+    },
+    setUpperMenuCode(state, upperMenuCode: any){
+      state.upperMenuCode = upperMenuCode
+    },
+    setCurrentMenu(state, currentMenu: any){
+      state.currentMenu = currentMenu
+    }    
   },
+  plugins: [
+    createPersistedState({
+      paths: ['userId', 'currentMenu', 'upperMenuCode']
+    })
+  ]
 });
 
 export const useStore = () => {
   return baseUseStore(key);
 };
+
+
+
+ 
+
+  

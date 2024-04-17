@@ -1,0 +1,118 @@
+<template>
+    <div class="main-container">
+      <div class="container">
+        <div class="row justify-content-start">
+          <form class="search-form" @submit.prevent @keydown.enter="getData"><!-- form 내부 input에서 enter누르면 검색 가능-->
+            <div class="row mb-3 align-items-start">                
+              <div class="col-md-3">
+                <Select :label="'코드명'" :id="'codeName'" />
+              </div>
+              <div class="col-md-6">
+                <Input v-model="state.form.codeName" :label="'코드명'" :type="'text'" :id="'codeName'" />
+              </div>
+            </div>
+            <div class="row justify-content-end">
+              <div class="col-auto">
+                <RouterButton :link="'/registCode'" :buttonName="'신규등록'" />
+              </div>
+              <div class="col-auto">
+                <button class="btn btn-outline-success" @click="reset()">초기화</button>
+              </div>
+              <div class="col-auto">
+                <button class="btn btn-outline-success" @click="getData()">검색</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="vh-75 w-100 p-3">
+      <Table :list="list" :header="header" :key="tableKey" />
+      <Pagination :items="items" v-on:setViewList="setViewList" :key="pageKey"/>
+    </div>
+    </template>
+    
+    <script lang="ts">
+      export default { name: 'CodeList' }
+    </script>
+    
+    <script setup lang="ts">
+      import { onMounted, reactive, ref } from 'vue';
+      import Pagination from '@/components/common/Pagination.vue';
+      import { getApi } from '@/assets/ts/plugins/axios';
+      import common from '@/assets/ts/lib/common';
+      import Table from '@/components/common/Table.vue';
+      import Input from './common/Input.vue';
+      import RouterButton from './common/RouterButton.vue';
+      import Select from './common/Select.vue';
+    
+      interface Item {
+        upperCodeName: string,
+        lowerCodeName: string,
+        code: string,
+        codeName: string,
+        owner: string,
+        useYn: string
+      }
+    
+      interface Header {
+        key: string,
+        value: string
+      }
+    
+      const state = reactive({
+        form: {
+          upperCodeName:"",
+          codeName:""
+        }
+      })
+      
+      const items = ref<Item[]>([])
+      const list = ref<Item[]>([])
+      const header = ref<Header[]>([
+        {key: "upperCodeName", value: "상위코드명"},
+        {key: "lowerCodeName", value: "하위코드명"},
+        {key: "code", value: "코드"},
+        {key: "codeName", value: "코드명"},
+        {key: "owner", value: "사용자"},
+        {key: "useYn", value: "사용여부"}
+      ])
+      const tableKey = ref(0)
+      const pageKey = ref(0)
+    
+      function setViewList(viewList: Array<Item>) {
+        list.value.slice(0)
+        list.value = viewList
+        list.value = common.setTable(header.value, list.value)
+        tableKey.value = tableKey.value++
+      }  
+    
+      // function postData() {
+      //   axios.post("/goods/regist").then((res) => {
+      //     res.data
+      //   })
+      // }
+      
+      function getData() {
+        getApi("/code/getList", state.form).then((res) => {
+          items.value.slice(0)
+          items.value = res.data
+          pageKey.value = pageKey.value++
+        })
+      }
+  
+      function reset() {
+        state.form.upperCodeName = ""
+        state.form.codeName = ""
+        getData()
+      }
+    
+      onMounted(() => {
+        getData()
+      })
+    
+    </script>
+    
+    <style scoped>    
+    </style>
+    

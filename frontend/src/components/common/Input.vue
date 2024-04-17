@@ -1,8 +1,6 @@
 <template>
-  <div class="col-md-3">
     <label class="form-label">{{ props.label }}</label>
     <input :type="props.type" :id="props.id" class="form-control" v-model="data">
-  </div>
 </template>
 
 <script lang="ts">

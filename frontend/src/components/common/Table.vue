@@ -44,14 +44,12 @@
     for(let j = 0; j < props.list.length; j++) {
       items.value.push(_.pick(props.list[j], keys.value)) 
     }
-    console.log("setViewList : ", props.list.length)
   }
 
   const colspanArr = computed(() => {
     const Arr = ref<string[]>([])
 
     for(let i in props.header) {
-      //console.log(props.header[i].colspan)
       Arr.value[Number(i)] = props.header[i].colspan == undefined ? 1 : props.header[i].colspan
     }
 
@@ -62,7 +60,6 @@
     () => props.list,
     (list) => {
       if (list) { 
-    console.log("table : ", list)
         setViewList()
       }
     },

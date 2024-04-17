@@ -4,9 +4,15 @@
       <div class="row justify-content-start">
         <form class="search-form" @submit.prevent @keydown.enter="getData"><!-- form 내부 input에서 enter누르면 검색 가능-->
           <div class="row mb-3 align-items-start">
-            <Input v-model="state.form.goodsName" :label="'상품명'" :type="'text'" :id="'goodsName'" />
-            <Input v-model="state.form.manufactureDate" :label="'제조연월'"/>
-            <Input v-model="state.form.texture" :label="'재질'"/>
+            <div class="col-md-3">
+              <Input v-model="state.form.goodsName" :label="'상품명'" :type="'text'" :id="'goodsName'" />
+            </div>
+            <div class="col-md-3">
+              <Input v-model="state.form.manufactureDate" :label="'제조연월'"/>
+            </div>
+            <div class="col-md-3">
+              <Input v-model="state.form.texture" :label="'재질'"/>
+            </div>
             <!-- <div class="col-md-3">
                 <label for="category" class="form-label">카테고리</label>
                 <select class="form-select" id="category">
@@ -19,9 +25,7 @@
           </div>
           <div class="row justify-content-end">
             <div class="col-auto">
-              <button class="btn btn-outline-success">
-                <router-link to="/registGoods">신규등록</router-link>
-              </button>
+              <RouterButton :link="'/registGoods'" :buttonName="'신규등록'" />
             </div>
             <div class="col-auto">
               <button class="btn btn-outline-success" @click="reset()">초기화</button>
@@ -51,6 +55,7 @@
     import common from '@/assets/ts/lib/common';
     import Table from '@/components/common/Table.vue';
     import Input from './common/Input.vue';
+    import RouterButton from './common/RouterButton.vue';
   
     interface Item {
       goodsName: string,

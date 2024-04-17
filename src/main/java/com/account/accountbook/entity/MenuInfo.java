@@ -34,4 +34,13 @@ public class MenuInfo {
   @Column(name = "menu_code", length = 100)
   private String menuCode;
 
+  @Column(name = "link", length = 100)
+  private String link;
+
+  @Column(name = "user_id", length = 100)
+  private String userId;
+
+  @Column(name = "user_name", length = 100)
+  private String userName;
+
 }
