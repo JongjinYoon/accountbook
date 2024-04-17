@@ -13,7 +13,7 @@
             </div>
             <div class="row justify-content-end">
               <div class="col-auto">
-                <RouterButton :link="'/registCode'" :buttonName="'신규등록'" />
+                <RouterButton :link="'/etc/registCode'" :buttonName="'신규등록'" />
               </div>
               <div class="col-auto">
                 <button class="btn btn-outline-success" @click="reset()">초기화</button>

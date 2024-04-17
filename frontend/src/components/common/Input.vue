@@ -1,6 +1,6 @@
 <template>
     <label class="form-label">{{ props.label }}</label>
-    <input :type="props.type" :id="props.id" class="form-control" v-model="data">
+    <input :type="props.type" :id="props.id" class="form-control" v-model="data" :placeholder="props.placeholder" :required="props.required">
 </template>
 
 <script lang="ts">
@@ -13,6 +13,8 @@
   const props = defineProps({
     label:String,
     type:String,
-    id:String
+    id:String,
+    placeholder:String,
+    required:Boolean,
   })
 </script>

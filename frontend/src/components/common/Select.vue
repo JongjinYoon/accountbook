@@ -2,7 +2,7 @@
     <label for="category" class="form-label">{{ props.label }}</label>
     <select class="form-select" :id="props.id">
         <option value="">전체</option>
-        <option value="1">카테고리 1</option>
+        <option value="ROOT">ROOT</option>
     </select>
 </template>
 
