@@ -1,9 +1,9 @@
 <template>
-    <label for="category" class="form-label">{{ props.label }}</label>
-    <select class="form-select" :id="props.id">
-        <option value="">전체</option>
-        <option value="ROOT">ROOT</option>
-    </select>
+  <label :for="props.id" class="form-label">{{ props.label }}</label>
+  <select v-model="data" class="form-select" :id="props.id" :required="props.required">
+      <option v-if="props.isAll" value="ALL">전체</option>
+      <option value="ROOT">ROOT</option>
+  </select>
 </template>
 
 <script lang="ts">
@@ -11,10 +11,21 @@
 </script>
 
 <script setup lang="ts">
-  //import { defineModel } from 'vue';
-  //const data = defineModel()
+  import { defineModel } from 'vue';
+
+  const data = defineModel()
+
   const props = defineProps({
     label:String,
-    id:String
+    id:String,
+    name:String,
+    required:{
+      type: Boolean,
+      default: false
+    },
+    isAll: {
+      type: Boolean,
+      default: true
+    }
   })
 </script>

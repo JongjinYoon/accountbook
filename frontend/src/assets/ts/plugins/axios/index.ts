@@ -12,10 +12,17 @@ const axiosInstance = axios.create({
 // Add a request interceptor
 axiosInstance.interceptors.request.use(function (config) {
     // Do something before request is sent
-    console.log('request interceptor!!!!')
     return config;
   }, function (error) {
-    // Do something with request error
+    if (error.response && error.response.status === 401) {
+      alert("401")
+    } else if (error.response && error.response.status === 404) {
+      alert("404")
+    } else if (error.response && error.response.status === 500) {
+      alert("500")
+    } else {
+      alert("유감..")
+    }
     return Promise.reject(error);
   });
   
@@ -24,11 +31,18 @@ axiosInstance.interceptors.request.use(function (config) {
     // Any status code that lie within the range of 2xx cause this function to trigger
     // Do something with response data
     response.data = lodash.methods.snakeToCamel(response.data)
-    console.log('response interceptor!!!!')
+    if(response.config.method == "post" && response.status == 200) alert("저장되었습니다.")
     return response;
   }, function (error) {
-    // Any status codes that falls outside the range of 2xx cause this function to trigger
-    // Do something with response error
+    if (error.response && error.response.status === 401) {
+      alert("401")
+    } else if (error.response && error.response.status === 404) {
+      alert("404")
+    } else if (error.response && error.response.status === 500) {
+      alert("500")
+    } else {
+      alert("유감..")
+    }
     return Promise.reject(error);
   });
 

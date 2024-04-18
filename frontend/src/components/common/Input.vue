@@ -1,6 +1,6 @@
 <template>
-    <label class="form-label">{{ props.label }}</label>
-    <input :type="props.type" :id="props.id" class="form-control" v-model="data" :placeholder="props.placeholder" :required="props.required">
+    <label :class="props.labelClass" :for="props.id">{{ props.label }}</label>
+    <input :type="props.type" :id="props.id" :name="props.name" :class="props.inputClass" v-model="data" :placeholder="props.placeholder" :required="props.required">
 </template>
 
 <script lang="ts">
@@ -11,10 +11,37 @@
   import { defineModel } from 'vue';
   const data = defineModel()
   const props = defineProps({
-    label:String,
-    type:String,
-    id:String,
-    placeholder:String,
-    required:Boolean,
+    label: { 
+      type: String, 
+      default: ""
+    },
+    type: {
+      type: String,
+      default: "text"
+    },
+    id:{
+      type: String,
+      default: ""
+    },
+    name:{
+      type: String,
+      default: ""
+    },
+    placeholder:{
+      type: String,
+      default: ""
+    },
+    required:{
+      type: Boolean,
+      default: false
+    },
+    inputClass: {
+      type: String,
+      default: "form-control"
+    },
+    labelClass: {
+      type: String,
+      default: "form-label"
+    }
   })
 </script>
