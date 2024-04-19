@@ -21,7 +21,7 @@ axiosInstance.interceptors.request.use(function (config) {
     } else if (error.response && error.response.status === 500) {
       alert("500")
     } else {
-      alert("유감..")
+      alert("알 수 없는 오류")
     }
     return Promise.reject(error);
   });
@@ -41,7 +41,7 @@ axiosInstance.interceptors.request.use(function (config) {
     } else if (error.response && error.response.status === 500) {
       alert("500")
     } else {
-      alert("유감..")
+      alert("알 수 없는 오류")
     }
     return Promise.reject(error);
   });

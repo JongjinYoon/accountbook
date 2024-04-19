@@ -94,11 +94,11 @@
       // }
       
       function getData() {
-        getApi("/code/getList", state.form).then((res) => {
-          items.value.slice(0)
-          items.value = res.data
-          pageKey.value = pageKey.value++
-        })
+        // getApi("/code/getList", state.form).then((res) => {
+        //   items.value.slice(0)
+        //   items.value = res.data
+        //   pageKey.value = pageKey.value++
+        // })
       }
   
       function reset() {
