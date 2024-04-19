@@ -9,6 +9,7 @@ import org.springframework.dao.DataAccessException;
 import org.springframework.orm.jpa.JpaSystemException;
 import org.springframework.stereotype.Service;
 
+import com.account.accountbook.dto.CodeDto;
 import com.account.accountbook.dto.GoodsDto;
 import com.account.accountbook.entity.Code;
 import com.account.accountbook.entity.Goods;
@@ -25,22 +26,35 @@ import lombok.RequiredArgsConstructor;
 public class CommonService {
     
     @Autowired
-    CodeRepository codeRepository;    
+    CodeRepository codeRepository;  
+    
+    public List<CodeDto> getCode(HashMap<String, String> params) {
 
-    // public List<GoodsDto> getList(HashMap<String, String> params) {
+        List<Code> upperCodeList = codeRepository.findByParams(params);
+        List<CodeDto> upperCodeDtoList = new ArrayList<CodeDto>();
+        for(Code temp: upperCodeList) {
+            CodeDto upperCodeDto = CodeDto.of(temp);
+            upperCodeDtoList.add(upperCodeDto);
+        }
 
-    //     List<Goods> goodsList = goodsRepository.findByParams(params);
-    //     List<GoodsDto> goodsDtoList = new ArrayList<GoodsDto>();
-    //     for(Goods temp: goodsList) {
-    //         GoodsDto goodsDto = GoodsDto.of(temp);
-    //         goodsDtoList.add(goodsDto);
-    //     }
+        return upperCodeDtoList;
+    }
 
-    //     return goodsDtoList;
-    // }
+    public List<CodeDto> getUpperCode() {
+
+        List<Code> upperCodeList = codeRepository.findByUpperCodeOrderBySort("ROOT");
+        List<CodeDto> upperCodeDtoList = new ArrayList<CodeDto>();
+        for(Code temp: upperCodeList) {
+            CodeDto upperCodeDto = CodeDto.of(temp);
+            upperCodeDtoList.add(upperCodeDto);
+        }
+
+        return upperCodeDtoList;
+    }
 
     public int save(Code code) {
         int result = 0;
+        code.setOwner("owner01");
         try {
             codeRepository.save(code);
             result = 1;

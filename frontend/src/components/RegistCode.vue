@@ -6,7 +6,7 @@
       <form class="needs-validation" novalidate @submit.prevent>
         <div class="row g-3">
           <div class="col-sm-6">
-            <Select v-model="state.form.upperCode" :label="'코드분류'" :id="'upperCode'" :isAll="false" :required="true"/>
+            <Select v-model="state.form.upperCode" :items="upperCodeList" :label="'코드분류'" :id="'upperCode'" :isAll="false" :required="true" :key="selectKey"/>
           </div>
           <div class="col-sm-6">
             <Input v-model="state.form.code" :label="'코드'" :id="'code'" :placeholder="'ex) T01'" :required="true"/>
@@ -17,10 +17,15 @@
             <Input v-model="state.form.codeName" :label="'코드명'" :id="'codeName'" :placeholder="'ex) 메모지'" :required="true"/>
           </div>
           <div class="col-sm-6">  
-            <div class="my-5">   
-              <TwoRadio v-model="radioValue" :name="'useYn'" :label1="'사용'" :label2="'미사용'" />
-            </div>   
+            <Input v-model="state.form.sort" :label="'정렬순서'" :id="'sort'" :placeholder="'ex) 1'" :required="true" :type="'number'"/>               
           </div>  
+        </div>        
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <div class="my-5">   
+              <TwoRadio v-model="state.form.useYn" :name="'useYn'" :label1="'사용'" :label2="'미사용'" />
+            </div>
+          </div>
         </div>
         <button class="w-10 btn btn-primary btn-lg" type="submit" @click="save()">저장</button>
       </form>
@@ -33,29 +38,52 @@
 </script>
 
 <script setup lang="ts">
-  import { postApi } from '@/assets/ts/plugins/axios';
+  import { getApi, postApi } from '@/assets/ts/plugins/axios';
   import Input from './common/Input.vue';
   import Select from './common/Select.vue';
   import TwoRadio from './common/TwoRadio.vue';
-  import { reactive, ref } from 'vue';
+  import { onMounted, reactive, ref } from 'vue';
 
   const state = reactive({
     form: {
       upperCode:"ROOT",
       codeName:"",
       code:"",
-      useYn:""
+      useYn:"Y",
+      sort: 0
     }
   })
 
-  const radioValue = ref('Y')
+  interface selectItem {
+    label: string,
+    value: string
+  }
 
-  function save() {
-    state.form.useYn = radioValue.value
-    console.log(state.form)
-    postApi("/common/registCode", state.form).then((res) => {
+  const upperCodeList = ref<selectItem[]>([])
+  const selectKey = ref(0)
+
+  function getUpperCode() {
+    getApi("/common/getUpperCode").then((res) => {
+      for(let i = 0; i < res.data.length; i++) {
+        const obj: selectItem = {
+          label:"",
+          value:""
+        }
+        obj.label = res.data[i].codeName
+        obj.value = res.data[i].code
+        upperCodeList.value.push(obj)
+      }
+      selectKey.value++
     })
   }
+
+  function save() {
+    postApi("/common/registCode", state.form)
+  }
+
+  onMounted(() => {
+    getUpperCode()
+  })
 </script>
 
 <style>

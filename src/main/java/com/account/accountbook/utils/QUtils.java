@@ -10,6 +10,10 @@ import com.querydsl.core.types.dsl.StringPath;
 
 public class QUtils {    
 
+    public static Predicate eq(StringPath stringPath, String column) {
+        return StringUtils.hasText(column) ? stringPath.eq(column) : null;
+    }
+
     public static Predicate contains(StringPath stringPath, String column) {
         return StringUtils.hasText(column) ? stringPath.contains(column) : null;
     }

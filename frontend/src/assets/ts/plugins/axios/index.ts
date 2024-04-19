@@ -46,7 +46,7 @@ axiosInstance.interceptors.request.use(function (config) {
     return Promise.reject(error);
   });
 
-  function getApi(url:string, params:Object) {
+  function getApi(url:string, params?:Object) {
     return axiosInstance.get(url, {
       params: params,
       paramsSerializer: params => {
@@ -54,7 +54,7 @@ axiosInstance.interceptors.request.use(function (config) {
     }})
   }
 
-  function postApi(url:string, param: Object | Array<any> | string | number) {
+  function postApi(url:string, param?: Object | Array<any> | string | number) {
     return axiosInstance.post(url, param)
   }
 

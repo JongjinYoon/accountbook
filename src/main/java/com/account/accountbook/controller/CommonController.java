@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.account.accountbook.dto.CodeDto;
 import com.account.accountbook.dto.GoodsDto;
 import com.account.accountbook.entity.Code;
 import com.account.accountbook.entity.Goods;
@@ -50,6 +51,20 @@ public class CommonController {
     //     List<GoodsDto> goodsList = goodsService.getList(params);
     //     return new ResponseEntity<>(goodsList, HttpStatus.OK);
     // }
+
+    @SuppressWarnings("rawtypes")
+    @GetMapping("/getCode")
+    public ResponseEntity getCode(@RequestParam HashMap<String, String> params) {
+        List<CodeDto> upperCodeList = commonService.getCode(params);
+        return new ResponseEntity<>(upperCodeList, HttpStatus.OK);
+    }
+
+    @SuppressWarnings("rawtypes")
+    @GetMapping("/getUpperCode")
+    public ResponseEntity getUpperCode() {
+        List<CodeDto> upperCodeList = commonService.getUpperCode();
+        return new ResponseEntity<>(upperCodeList, HttpStatus.OK);
+    }
     
 
     @PostMapping("/registCode")

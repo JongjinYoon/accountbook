@@ -35,5 +35,8 @@ public class Code extends BaseEntity{
   @Column(name = "use_yn", length = 100)
   private String useYn;
 
+  @Column(name = "sort", length = 10)
+  private int sort;
+
 
 }

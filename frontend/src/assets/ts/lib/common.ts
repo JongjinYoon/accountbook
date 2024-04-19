@@ -29,6 +29,19 @@ export default {
       }
 
       return items
+    },
+
+    reset(param: Object) {
+
+      const obj: any = {}
+
+      Object.keys(param).forEach((key) => {
+        if(typeof(key) == 'string') obj[key] = ""
+        else if(typeof(key) == 'number') obj[key] = 0
+        else if(typeof(key) == 'boolean') obj[key] = false
+      })
+      
+      return obj;
     }
 
     

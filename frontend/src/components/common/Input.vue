@@ -5,6 +5,7 @@
 
 <script lang="ts">
   export default { name: 'Input' }
+  /* 한글 끝글자 잘리면 키보드 설정의 Microsoft IME 활성화 하면 됨 */
 </script>
 
 <script setup lang="ts">
@@ -37,7 +38,7 @@
     },
     inputClass: {
       type: String,
-      default: "form-control"
+      default: "form-control input-style"
     },
     labelClass: {
       type: String,

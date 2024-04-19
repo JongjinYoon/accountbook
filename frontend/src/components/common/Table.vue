@@ -8,7 +8,7 @@
     </thead>
     <tbody class="table-group-divider">
       <tr v-for="item in items" :key="item.id">
-        <td v-for="(value, key) in item" :key="key" >{{ value }}</td>
+        <td v-for="(value, key) in item" :key="key">{{ value }}</td>
       </tr>      
     </tbody>
   </table> 

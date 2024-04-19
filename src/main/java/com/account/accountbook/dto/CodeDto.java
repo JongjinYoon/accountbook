@@ -21,7 +21,9 @@ public class CodeDto {
 
   private String owner;
   
-  private String useYn;  
+  private String useYn; 
+  
+  private int sort;
   
   private Timestamp createDate;
   

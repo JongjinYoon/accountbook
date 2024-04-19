@@ -2,7 +2,7 @@
   <div class="main-container">
     <div class="container">
       <div class="row justify-content-start">
-        <form class="search-form" @submit.prevent @keydown.enter="getData"><!-- form 내부 input에서 enter누르면 검색 가능-->
+        <form class="search-form" @submit.prevent @keydown.enter="search"><!-- form 내부 input에서 enter누르면 검색 가능-->
           <div class="row mb-3 align-items-start">
             <div class="col-md-3">
               <Input v-model="state.form.goodsName" :label="'상품명'" :type="'text'" :id="'goodsName'" />
@@ -31,7 +31,7 @@
               <button class="btn btn-outline-success" @click="reset()">초기화</button>
             </div>
             <div class="col-auto">
-              <button class="btn btn-outline-success" @click="getData()">검색</button>
+              <button class="btn btn-outline-success" @click="search()">검색</button>
             </div>
           </div>
         </form>
@@ -111,7 +111,7 @@
     //   })
     // }
     
-    function getData() {
+    function search() {
       getApi("/goods/getList", state.form).then((res) => {
         items.value.slice(0)
         items.value = res.data
@@ -120,14 +120,12 @@
     }
 
     function reset() {
-      state.form.goodsName = ""
-      state.form.manufactureDate = ""
-      state.form.texture = ""
-      getData()
+      common.reset(state.form)
+      search()
     }
   
     onMounted(() => {
-      getData()
+      search()
     })
   
   </script>
