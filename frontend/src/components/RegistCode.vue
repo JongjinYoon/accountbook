@@ -27,6 +27,7 @@
             </div>
           </div>
         </div>
+        <button class="w-10 btn btn-primary btn-lg" @click="back()">뒤로가기</button>
         <button class="w-10 btn btn-primary btn-lg" type="submit" @click="save()">저장</button>
       </form>
     </div>
@@ -43,6 +44,8 @@
   import Select from './common/Select.vue';
   import TwoRadio from './common/TwoRadio.vue';
   import { onMounted, reactive, ref } from 'vue';
+  import { useRouter } from 'vue-router';
+  import { useStore } from '@/assets/ts/plugins/store';
 
   const data = JSON.parse(history.state.searchParams)
 
@@ -63,6 +66,9 @@
 
   const upperCodeList = ref<selectItem[]>([])
   const selectKey = ref(0)
+
+  const router = useRouter()
+  const store = useStore()
 
   function getUpperCode() {
     getApi("/common/getUpperCode").then((res) => {
@@ -91,6 +97,10 @@
 
   function save() {
     postApi("/common/registCode", state.form)
+  }
+
+  function back() {
+    router.back()
   }
 
   onMounted(() => {

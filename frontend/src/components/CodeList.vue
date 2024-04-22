@@ -1,143 +1,144 @@
 <template>
-    <div class="main-container">
-      <div class="container">
-        <div class="row justify-content-start">
-          <form class="search-form" @submit.prevent @keydown.enter="search"><!-- form 내부 input에서 enter누르면 검색 가능-->
-            <div class="row mb-3 align-items-start">                
-              <div class="col-md-3">
-                <Select v-model="state.form.upperCode" :items="upperCodeList" :label="'코드분류'" :id="'upperCode'" :isAll="false" :required="true" :key="selectKey" @change="search"/>
-              </div>
-              <div class="col-md-6">
-                <Input v-model="state.form.codeName" :label="'코드명'" :type="'text'" :id="'codeName'" />
-              </div>
+  <div class="main-container">
+    <div class="container">
+      <div class="row justify-content-start">
+        <form class="search-form" @submit.prevent @keydown.enter="search"><!-- form 내부 input에서 enter누르면 검색 가능-->
+          <div class="row mb-3 align-items-start">                
+            <div class="col-md-3">
+              <Select v-model="state.form.upperCode" :items="upperCodeList" :label="'코드분류'" :id="'upperCode'" :isAll="false" :required="true" :key="selectKey" @change="search"/>
             </div>
-            <div class="row justify-content-end">
-              <div class="col-auto">
-                <RouterButton :link="'/etc/registCode'" :buttonName="'신규등록'" />
-              </div>
-              <div class="col-auto">
-                <button class="btn btn-outline-success" @click="reset()">초기화</button>
-              </div>
-              <div class="col-auto">
-                <button class="btn btn-outline-success" @click="search()">검색</button>
-              </div>
+            <div class="col-md-6">
+              <Input v-model="state.form.codeName" :label="'코드명'" :type="'text'" :id="'codeName'" />
             </div>
-          </form>
-        </div>
+          </div>
+          <div class="row justify-content-end">
+            <div class="col-auto">
+              <RouterButton :link="'/etc/registCode'" :buttonName="'신규등록'" />
+            </div>
+            <div class="col-auto">
+              <button class="btn btn-outline-success" @click="reset()">초기화</button>
+            </div>
+            <div class="col-auto">
+              <button class="btn btn-outline-success" @click="search()">검색</button>
+            </div>
+          </div>
+        </form>
       </div>
     </div>
-    <div class="vh-75 w-100 p-3">
-      <ParamTable :list="list" :link="'/etc/registCode'" :searchParams="searchParams" :header="header" :key="tableKey" />
-      <Pagination :items="items" v-on:setViewList="setViewList" :key="pageKey"/>
-    </div>
-    </template>
+  </div>
+  <div class="vh-75 w-100 p-3">
+    <ParamTable :list="list" :link="'/etc/registCode'" :searchParams="searchParams" :header="header" :key="tableKey" />
+    <Pagination :items="items" v-on:setViewList="setViewList" :key="pageKey"/>
+  </div>
+</template>
     
-    <script lang="ts">
-      export default { name: 'CodeList' }
-    </script>
-    
-    <script setup lang="ts">
-      import { onMounted, reactive, ref } from 'vue';
-      import Pagination from '@/components/common/Pagination.vue';
-      import { getApi } from '@/assets/ts/plugins/axios';
-      import common from '@/assets/ts/lib/common';
-      import ParamTable from '@/components/common/ParamTable.vue';
-      import Input from './common/Input.vue';
-      import RouterButton from './common/RouterButton.vue';
-      import Select from './common/Select.vue';
-    
-      interface Item {
-        upperCodeName: string,
-        lowerCodeName: string,
-        code: string,
-        codeName: string,
-        owner: string,
-        useYn: string
-      }
+<script lang="ts">
+  export default { name: 'CodeList' }
+</script>
 
-      interface selectItem {
-        label: string,
-        value: string
-      }
-    
-      interface Header {
-        key: string,
-        value: string
-      }
-    
-      const state = reactive({
-        form: {
-          upperCode:"ROOT",
-          codeName:"",
-          code:""
-        }
-      })
-      
-      const items = ref<Item[]>([])
-      const list = ref<Item[]>([])
-      const header = ref<Header[]>([
-        {key: "upperCode", value: "상위코드명"},
-        {key: "code", value: "코드"},
-        {key: "codeName", value: "코드명"},
-        {key: "owner", value: "사용자"},
-        {key: "useYn", value: "사용여부"}
-      ])
-      const tableKey = ref(0)
-      const pageKey = ref(0)      
+<script setup lang="ts">
+  import { onMounted, reactive, ref } from 'vue';
+  import Pagination from '@/components/common/Pagination.vue';
+  import { getApi } from '@/assets/ts/plugins/axios';
+  import common from '@/assets/ts/lib/common';
+  import ParamTable from '@/components/common/ParamTable.vue';
+  import Input from './common/Input.vue';
+  import RouterButton from './common/RouterButton.vue';
+  import Select from './common/Select.vue';
+  import { useStore } from '@/assets/ts/plugins/store';
 
-      const upperCodeList = ref<selectItem[]>([])
-      const selectKey = ref(0)
-      const searchParams: Array<string> = ['upperCode', 'code']
+  interface Item {
+    upperCodeName: string,
+    lowerCodeName: string,
+    code: string,
+    codeName: string,
+    owner: string,
+    useYn: string
+  }
 
-      function getUpperCode() {
-        getApi("/common/getUpperCode").then((res) => {
-          for(let i = 0; i < res.data.length; i++) {
-            const obj: selectItem = {
-              label:"",
-              value:""
-            }
-            obj.label = res.data[i].codeName
-            obj.value = res.data[i].code
-            upperCodeList.value.push(obj)
-          }
-          selectKey.value++
-        })
-      }
-    
-      function setViewList(viewList: Array<Item>) {
-        list.value.slice(0)
-        list.value = viewList
-        list.value = common.setTable(header.value, list.value)
-        tableKey.value = tableKey.value++
-      }  
-    
-      // function postData() {
-      //   axios.post("/goods/regist").then((res) => {
-      //     res.data
-      //   })
-      // }
-      
-      function search() {
-        getApi("/common/getCode", state.form).then((res) => {
-          items.value.slice(0)
-          items.value = res.data
-          pageKey.value = pageKey.value++
-        })
-      }
+  interface selectItem {
+    label: string,
+    value: string
+  }
+
+  interface Header {
+    key: string,
+    value: string
+  }
+
+  const store = useStore()
+
+  const state = reactive({
+    form: {
+      upperCode: "ROOT",
+      codeName: "",
+      code: ""
+    }
+  })
   
-      function reset() {
-        state.form.upperCode = ""
-        state.form.codeName = ""
-        search()
+  const items = ref<Item[]>([])
+  const list = ref<Item[]>([])
+  const header = ref<Header[]>([
+    {key: "upperCode", value: "상위코드명"},
+    {key: "code", value: "코드"},
+    {key: "codeName", value: "코드명"},
+    {key: "owner", value: "사용자"},
+    {key: "useYn", value: "사용여부"}
+  ])
+  const tableKey = ref(0)
+  const pageKey = ref(0)      
+
+  const upperCodeList = ref<selectItem[]>([])
+  const selectKey = ref(0)
+  const searchParams: Array<string> = ['upperCode', 'code']
+
+  function getUpperCode() {
+    getApi("/common/getUpperCode").then((res) => {
+      for(let i = 0; i < res.data.length; i++) {
+        const obj: selectItem = {
+          label:"",
+          value:""
+        }
+        obj.label = res.data[i].codeName
+        obj.value = res.data[i].code
+        upperCodeList.value.push(obj)
       }
-    
-      onMounted(() => {
-        getUpperCode()
-        search()
-      })
-    
-    </script>
-    
-    <style scoped>    
-    </style>
+      selectKey.value++
+    })
+  }
+
+  function setViewList(viewList: Array<Item>) {
+    list.value.slice(0)
+    list.value = viewList
+    list.value = common.setTable(header.value, list.value)
+    tableKey.value = tableKey.value++
+  }  
+
+  function search() {
+    //객체 빈값체크해서 로직 다시 짜보기
+    if(store.getters.form.upperCode == null || store.getters.form.upperCode == 'undefined') store.commit('setForm', state.form)
+    else state.form = store.getters.form
+
+    getApi("/common/getCode", store.state.form).then((res) => {
+      items.value.slice(0)
+      items.value = res.data
+      pageKey.value = pageKey.value++
+      store.commit('setForm', state.form)
+    })
+  }
+
+  function reset() {
+    state.form.codeName = ""
+    search()
+  }
+
+  onMounted(() => {
+    getUpperCode()
+    search()
+  })
+
+</script>
+
+<style scoped>    
+</style>
     
