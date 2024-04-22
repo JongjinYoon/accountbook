@@ -45,5 +45,5 @@
   const handleChange = (event: Event) => {
     const target = event.target as HTMLInputElement
     choiceValue.value = target.value
-  };
+  }
 </script>

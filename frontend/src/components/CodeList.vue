@@ -5,7 +5,7 @@
           <form class="search-form" @submit.prevent @keydown.enter="search"><!-- form 내부 input에서 enter누르면 검색 가능-->
             <div class="row mb-3 align-items-start">                
               <div class="col-md-3">
-                <Select v-model="state.form.upperCode" :items="upperCodeList" :label="'코드분류'" :id="'upperCode'" :isAll="false" :required="true" :key="selectKey" />
+                <Select v-model="state.form.upperCode" :items="upperCodeList" :label="'코드분류'" :id="'upperCode'" :isAll="false" :required="true" :key="selectKey" @change="search"/>
               </div>
               <div class="col-md-6">
                 <Input v-model="state.form.codeName" :label="'코드명'" :type="'text'" :id="'codeName'" />
