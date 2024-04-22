@@ -30,14 +30,24 @@ public class CommonService {
     
     public List<CodeDto> getCode(HashMap<String, String> params) {
 
-        List<Code> upperCodeList = codeRepository.findByParams(params);
-        List<CodeDto> upperCodeDtoList = new ArrayList<CodeDto>();
-        for(Code temp: upperCodeList) {
-            CodeDto upperCodeDto = CodeDto.of(temp);
-            upperCodeDtoList.add(upperCodeDto);
+        List<Code> codeList = codeRepository.findByParams(params);
+        List<CodeDto> codeDtoList = new ArrayList<CodeDto>();
+        for(Code temp: codeList) {
+            CodeDto codeDto = CodeDto.of(temp);
+            codeDtoList.add(codeDto);
         }
 
-        return upperCodeDtoList;
+        return codeDtoList;
+    }
+
+    public CodeDto getCodeDetail(HashMap<String, String> params) {
+
+        String code = params.get("code");
+        String upperCode = params.get("upperCode");
+        System.out.println(codeRepository.findByUpperCodeAndCode(upperCode, code));
+        CodeDto codeDto = CodeDto.of(codeRepository.findByUpperCodeAndCode(upperCode, code));
+
+        return codeDto;
     }
 
     public List<CodeDto> getUpperCode() {

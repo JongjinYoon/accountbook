@@ -27,7 +27,7 @@
       </div>
     </div>
     <div class="vh-75 w-100 p-3">
-      <ParamTable :list="list" :link="'/etc/registCode'" :searchValue="['code', 'upperCode']" :header="header" :key="tableKey" />
+      <ParamTable :list="list" :link="'/etc/registCode'" :searchParams="searchParams" :header="header" :key="tableKey" />
       <Pagination :items="items" v-on:setViewList="setViewList" :key="pageKey"/>
     </div>
     </template>
@@ -87,6 +87,7 @@
 
       const upperCodeList = ref<selectItem[]>([])
       const selectKey = ref(0)
+      const searchParams: Array<string> = ['upperCode', 'code']
 
       function getUpperCode() {
         getApi("/common/getUpperCode").then((res) => {

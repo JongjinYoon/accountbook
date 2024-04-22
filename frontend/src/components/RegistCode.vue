@@ -44,6 +44,8 @@
   import TwoRadio from './common/TwoRadio.vue';
   import { onMounted, reactive, ref } from 'vue';
 
+  const data = JSON.parse(history.state.searchParams)
+
   const state = reactive({
     form: {
       upperCode:"ROOT",
@@ -77,11 +79,22 @@
     })
   }
 
+  function search() {
+    getApi("/common/getCodeDetail", data).then((res) => {
+      state.form.upperCode = res.data.upperCode
+      state.form.codeName = res.data.codeName
+      state.form.code = res.data.code
+      state.form.useYn = res.data.useYn
+      state.form.sort = res.data.sort
+    })
+  }
+
   function save() {
     postApi("/common/registCode", state.form)
   }
 
   onMounted(() => {
+    search()
     getUpperCode()
   })
 </script>

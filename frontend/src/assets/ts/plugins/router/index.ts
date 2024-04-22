@@ -57,7 +57,8 @@ const router = createRouter({
             name: 'registCode',
             components: { 
                 default: RegistCode
-            } 
+            },
+            props: true
         },
         {
             path: '/etc/codeList',

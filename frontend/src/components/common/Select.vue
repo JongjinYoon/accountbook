@@ -29,5 +29,4 @@
     },
     items: Object
   })
-
 </script>

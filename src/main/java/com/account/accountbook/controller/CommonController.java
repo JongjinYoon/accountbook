@@ -55,8 +55,17 @@ public class CommonController {
     @SuppressWarnings("rawtypes")
     @GetMapping("/getCode")
     public ResponseEntity getCode(@RequestParam HashMap<String, String> params) {
-        List<CodeDto> upperCodeList = commonService.getCode(params);
-        return new ResponseEntity<>(upperCodeList, HttpStatus.OK);
+        List<CodeDto> codeList = commonService.getCode(params);
+        return new ResponseEntity<>(codeList, HttpStatus.OK);
+    }
+
+    @SuppressWarnings("rawtypes")
+    @GetMapping("/getCodeDetail")
+    public ResponseEntity getCodeDetail(@RequestParam HashMap<String, String> params) {
+        System.out.println(params.get("upperCode"));
+        System.out.println(params.get("code"));
+        CodeDto code = commonService.getCodeDetail(params);
+        return new ResponseEntity<>(code, HttpStatus.OK);
     }
 
     @SuppressWarnings("rawtypes")
