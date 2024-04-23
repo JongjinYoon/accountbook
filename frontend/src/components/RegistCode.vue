@@ -27,8 +27,17 @@
             </div>
           </div>
         </div>
-        <button class="w-10 btn btn-primary btn-lg" @click="back()">뒤로가기</button>
-        <button class="w-10 btn btn-primary btn-lg" type="submit" @click="save()">저장</button>
+          <div class="row justify-content-end">
+            <div class="col-auto">
+              <button class="w-10 btn btn-primary btn-lg" type="submit" @click="save()">저장</button>
+            </div>
+            <div class="col-auto">
+              <button class="w-10 btn btn-primary btn-lg" type="submit" @click="remove()">삭제</button>
+            </div>
+            <div class="col-auto">
+              <button class="w-10 btn btn-primary btn-lg" @click="back()">뒤로가기</button>
+            </div>
+          </div>
       </form>
     </div>
   </div>
@@ -47,7 +56,9 @@
   import { useRouter } from 'vue-router';
   import { useStore } from '@/assets/ts/plugins/store';
 
-  const data = JSON.parse(history.state.searchParams)
+  const data = ref({})
+
+  
 
   const state = reactive({
     form: {
@@ -86,7 +97,7 @@
   }
 
   function search() {
-    getApi("/common/getCodeDetail", data).then((res) => {
+    getApi("/common/getCodeDetail", data.value).then((res) => {
       state.form.upperCode = res.data.upperCode
       state.form.codeName = res.data.codeName
       state.form.code = res.data.code
@@ -99,13 +110,22 @@
     postApi("/common/registCode", state.form)
   }
 
+  function remove() {
+    postApi("/common/deleteCode", state.form).then(() => {
+      back()
+    })    
+  }
+
   function back() {
     store.commit('setIsRouteBack', true)
     router.back()
   }
 
   onMounted(() => {
-    search()
+    if(history.state.searchParams != null && history.state.searchParams != 'undefined') {    
+      data.value = JSON.parse(history.state.searchParams)      
+      search()
+    }
     getUpperCode()
   })
 </script>

@@ -74,4 +74,16 @@ public class CommonService {
         
         return result;
     }
+
+    public int delete(Code code) {
+        int result = 0;
+        try {
+            codeRepository.delete(code);
+            result = 2;
+        } catch (DataAccessException e) {
+            e.printStackTrace();
+        }
+        
+        return result;
+    }
 }

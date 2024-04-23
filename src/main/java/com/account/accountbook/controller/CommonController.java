@@ -79,8 +79,16 @@ public class CommonController {
     @PostMapping("/registCode")
     public ResponseEntity save(@RequestBody Code code) { 
         int result = commonService.save(code); 
-        if(result > 0) return new ResponseEntity<>(HttpStatus.OK);
+        if(result > 0) return new ResponseEntity<>(result, HttpStatus.OK);
 
         return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+    }
+
+    @PostMapping("/deleteCode")
+    public ResponseEntity delete(@RequestBody Code code) { 
+        int result = commonService.delete(code); 
+        if(result > 0) return new ResponseEntity<>(result, HttpStatus.OK);
+
+        return new ResponseEntity<>(result, HttpStatus.BAD_REQUEST);
     }
 }
