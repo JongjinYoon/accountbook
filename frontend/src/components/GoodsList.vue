@@ -112,6 +112,7 @@
     // }
     
     function search() {
+      state.form = common.sessionStorageInit(state.form)
       getApi("/goods/getList", state.form).then((res) => {
         items.value.slice(0)
         items.value = res.data

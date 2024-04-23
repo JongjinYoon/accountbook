@@ -100,6 +100,7 @@
   }
 
   function back() {
+    store.commit('setIsRouteBack', true)
     router.back()
   }
 

@@ -45,7 +45,6 @@
   import Input from './common/Input.vue';
   import RouterButton from './common/RouterButton.vue';
   import Select from './common/Select.vue';
-  import { useStore } from '@/assets/ts/plugins/store';
 
   interface Item {
     upperCodeName: string,
@@ -65,8 +64,6 @@
     key: string,
     value: string
   }
-
-  const store = useStore()
 
   const state = reactive({
     form: {
@@ -112,22 +109,19 @@
     list.value = viewList
     list.value = common.setTable(header.value, list.value)
     tableKey.value = tableKey.value++
-  }  
-
+  }
+  
   function search() {
-    //객체 빈값체크해서 로직 다시 짜보기
-    if(store.getters.form.upperCode == null || store.getters.form.upperCode == 'undefined') store.commit('setForm', state.form)
-    else state.form = store.getters.form
-
-    getApi("/common/getCode", store.state.form).then((res) => {
+    state.form = common.sessionStorageInit(state.form)
+    getApi("/common/getCode", state.form).then((res) => {
       items.value.slice(0)
       items.value = res.data
       pageKey.value = pageKey.value++
-      store.commit('setForm', state.form)
     })
   }
 
   function reset() {
+    state.form.upperCode = "ROOT"
     state.form.codeName = ""
     search()
   }

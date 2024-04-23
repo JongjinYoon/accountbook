@@ -44,7 +44,7 @@ public class CommonService {
 
         String code = params.get("code");
         String upperCode = params.get("upperCode");
-        System.out.println(codeRepository.findByUpperCodeAndCode(upperCode, code));
+        
         CodeDto codeDto = CodeDto.of(codeRepository.findByUpperCodeAndCode(upperCode, code));
 
         return codeDto;

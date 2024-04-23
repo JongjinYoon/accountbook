@@ -7,7 +7,7 @@ export interface State {
     routeName: string
     upperMenuCode: string
     currentMenu: string
-    form: Object
+    isRouteBack: boolean
 }
 
 export const key: InjectionKey<Store<State>> = Symbol();
@@ -20,7 +20,7 @@ export default createStore<State>({
       routeName: 's',
       upperMenuCode: 'T01',
       currentMenu:'L11',
-      form: {}
+      isRouteBack: false
     };
   },
   mutations: {
@@ -36,19 +36,15 @@ export default createStore<State>({
     setCurrentMenu(state, currentMenu: any) {
       state.currentMenu = currentMenu
     },
-    setForm(state, form: Object): any {
-      state.form = form
-      return state.form
-    }   
+    setIsRouteBack(state, isRouteBack: boolean): any {
+      state.isRouteBack = isRouteBack
+    }       
   },
   getters: {
-    form: state => {
-      return state.form
-    }
   },
   plugins: [
     createPersistedState({
-      paths: ['userId', 'currentMenu', 'upperMenuCode', 'form']
+      paths: ['userId', 'currentMenu', 'upperMenuCode']
     })
   ]
 });

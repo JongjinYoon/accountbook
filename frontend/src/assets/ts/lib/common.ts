@@ -1,4 +1,5 @@
 import _ from "lodash"
+import store from "../plugins/store"
 
 interface item {
   [key: string]: number | string
@@ -9,11 +10,11 @@ interface Header {
   value: string
 }
 
+
 export default {
     install(app: any) {
-    },
+    },    
     
-
     setTable(header: Array<Header>, list: Array<item>): any {
       const items: Array<item> = []
       const keys: string[] = []
@@ -42,7 +43,26 @@ export default {
       })
       
       return obj;
-    }
+    },
 
+    sessionStorageInit(param: Object) {
+      
+      const form = JSON.parse(sessionStorage.getItem("form"))
+      const initForm = JSON.parse(sessionStorage.getItem("initForm"))
+      const isRouteBack = store.state.isRouteBack
+
+      if(_.isEmpty(initForm) || JSON.stringify(Object.keys(param)) !== JSON.stringify(Object.keys(initForm))) {
+        sessionStorage.setItem("form", JSON.stringify(param))
+        sessionStorage.setItem("initForm", JSON.stringify(param))
+      } else if(isRouteBack) {
+        sessionStorage.setItem("form", JSON.stringify(param))
+        store.commit('setIsRouteBack', false)
+        return form
+      } else {
+        sessionStorage.setItem("form", JSON.stringify(param))
+      }
+      
+      return JSON.parse(sessionStorage.getItem("form"))
+    }
     
 }

@@ -24,7 +24,7 @@ public class CodeCustomRepositoryImpl implements CodeCustomRepository {
     @Override
     public List<Code> findByParams(HashMap<String, String> params) {
         QCode code = QCode.code1;
-        Predicate CodeNamePredicate = QUtils.contains(QCode.code1.codeName, params.get("CodeName"));
+        Predicate CodeNamePredicate = QUtils.contains(QCode.code1.codeName, params.get("codeName"));
         Predicate codePredicate = QUtils.eq(QCode.code1.code, params.get("code"));
         Predicate upperCodePredicate = QUtils.eq(QCode.code1.upperCode, params.get("upperCode"));
 
