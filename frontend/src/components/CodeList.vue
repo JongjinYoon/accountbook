@@ -5,18 +5,35 @@
         <form class="search-form" @submit.prevent @keydown.enter="search"><!-- form 내부 input에서 enter누르면 검색 가능-->
           <div class="row mb-3 align-items-start">                
             <div class="col-md-3">
-              <Select v-model="state.form.upperCode" :items="upperCodeList" :label="'코드분류'" :id="'upperCode'" :isAll="false" :required="true" :key="selectKey" @change="search"/>
+              <Select v-model="state.form.upperCode" 
+                      :items="upperCodeList" 
+                      :label="'코드분류'" 
+                      :id="'upperCode'" 
+                      :isAll="false" 
+                      :required="true" 
+                      :key="selectKey" 
+                      @change="search"
+              />
             </div>
             <div class="col-md-6">
-              <Input v-model="state.form.codeName" :label="'코드명'" :type="'text'" :id="'codeName'" />
+              <Input v-model="state.form.codeName" 
+                     :label="'코드명'" 
+                     :type="'text'" 
+                     :id="'codeName'" 
+              />
             </div>
           </div>
           <div class="row justify-content-end">
             <div class="col-auto">
-              <RouterButton :link="'/etc/registCode'" :buttonName="'신규등록'" />
+              <RouterButton :link="'/etc/registCode'" 
+                            :buttonName="'신규등록'" 
+              />
             </div>
             <div class="col-auto">
               <button class="btn btn-outline-success" @click="reset()">초기화</button>
+            </div>
+            <div class="col-auto">
+              <button class="btn btn-outline-success" @click="deleteAll()">선택삭제</button>
             </div>
             <div class="col-auto">
               <button class="btn btn-outline-success" @click="search()">검색</button>
@@ -27,8 +44,18 @@
     </div>
   </div>
   <div class="vh-75 w-100 p-3">
-    <ParamTable :list="list" :link="'/etc/registCode'" :searchParams="searchParams" :header="header" :key="tableKey" />
-    <Pagination :items="items" v-on:setViewList="setViewList" :key="pageKey"/>
+    <ParamTable :list="list"
+                :link="'/etc/registCode'" 
+                :searchParams="searchParams" 
+                :header="header" 
+                :rowCount="rowCount" 
+                :key="tableKey"                
+                v-on:setCheckBox="setCheckBox"
+    />
+    <Pagination :items="items" 
+                :key="pageKey"
+                v-on:setViewList="setViewList" 
+    />
   </div>
 </template>
     
@@ -39,7 +66,7 @@
 <script setup lang="ts">
   import { onMounted, reactive, ref } from 'vue';
   import Pagination from '@/components/common/Pagination.vue';
-  import { getApi } from '@/assets/ts/plugins/axios';
+  import { getApi, postApi } from '@/assets/ts/plugins/axios';
   import common from '@/assets/ts/lib/common';
   import ParamTable from '@/components/common/ParamTable.vue';
   import Input from './common/Input.vue';
@@ -75,6 +102,7 @@
   
   const items = ref<Item[]>([])
   const list = ref<Item[]>([])
+  const checkedlist = ref<Item[]>([])
   const header = ref<Header[]>([
     {key: "upperCode", value: "상위코드명"},
     {key: "code", value: "코드"},
@@ -83,10 +111,10 @@
     {key: "useYn", value: "사용여부"}
   ])
   const tableKey = ref(0)
-  const pageKey = ref(0)      
-
-  const upperCodeList = ref<selectItem[]>([])
+  const pageKey = ref(0)  
   const selectKey = ref(0)
+  const rowCount = ref(0)
+  const upperCodeList = ref<selectItem[]>([])
   const searchParams: Array<string> = ['upperCode', 'code']
 
   function getUpperCode() {
@@ -96,38 +124,64 @@
           label:"",
           value:""
         }
+
         obj.label = res.data[i].codeName
+
         obj.value = res.data[i].code
+
         upperCodeList.value.push(obj)
       }
+
       selectKey.value++
     })
   }
 
   function setViewList(viewList: Array<Item>) {
-    list.value.slice(0)
+    list.value.splice(0)
+
     list.value = viewList
+
     list.value = common.setTable(header.value, list.value)
+
     tableKey.value = tableKey.value++
+  }
+  
+  function setCheckBox(param: Array<Item>) {
+    checkedlist.value = param
   }
   
   function search() {
     state.form = common.sessionStorageInit(state.form)
+
     getApi("/common/getCode", state.form).then((res) => {
-      items.value.slice(0)
+      items.value.splice(0)
+
       items.value = res.data
+
+      rowCount.value = items.value.length
+
       pageKey.value = pageKey.value++
+    })
+  }
+
+  function deleteAll() {
+    console.log(checkedlist.value)
+    postApi("/common/deleteAll", checkedlist.value).then(() => {
+      search()
     })
   }
 
   function reset() {
     state.form.upperCode = "ROOT"
+
     state.form.codeName = ""
+
     search()
   }
 
   onMounted(() => {
     getUpperCode()
+
     search()
   })
 

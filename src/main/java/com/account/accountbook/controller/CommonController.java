@@ -91,4 +91,13 @@ public class CommonController {
 
         return new ResponseEntity<>(result, HttpStatus.BAD_REQUEST);
     }
+
+    @PostMapping("/deleteAll")
+    public ResponseEntity deleteAll(@RequestBody List<Code> codeList) { 
+        int result = commonService.deleteAll(codeList); 
+
+        if(result > 0) return new ResponseEntity<>(result, HttpStatus.OK);
+ 
+        return new ResponseEntity<>(result, HttpStatus.BAD_REQUEST);        
+    }
 }

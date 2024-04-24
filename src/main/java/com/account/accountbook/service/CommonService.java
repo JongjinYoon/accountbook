@@ -86,4 +86,18 @@ public class CommonService {
         
         return result;
     }
+
+    public int deleteAll(List<Code> code) {
+        int result = 0;
+        try {
+            for(Code temp: code) {
+                if(temp != null) codeRepository.deleteByUpperCodeAndCode(temp);
+            }
+            result = 2;
+        } catch (DataAccessException e) {
+            e.printStackTrace();
+        }
+        
+        return result;
+    }
 }

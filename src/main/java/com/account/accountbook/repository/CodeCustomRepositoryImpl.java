@@ -20,16 +20,31 @@ import lombok.RequiredArgsConstructor;
 public class CodeCustomRepositoryImpl implements CodeCustomRepository {
     
     private final JPAQueryFactory jpaQueryFactory;
+    
+    QCode code = QCode.code1;
 
     @Override
     public List<Code> findByParams(HashMap<String, String> params) {
-        QCode code = QCode.code1;
-        Predicate CodeNamePredicate = QUtils.contains(QCode.code1.codeName, params.get("codeName"));
-        Predicate codePredicate = QUtils.eq(QCode.code1.code, params.get("code"));
-        Predicate upperCodePredicate = QUtils.eq(QCode.code1.upperCode, params.get("upperCode"));
+        Predicate CodeNamePredicate = QUtils.contains(code.codeName, params.get("codeName"));
+
+        Predicate codePredicate = QUtils.eq(code.code, params.get("code"));
+        
+        Predicate upperCodePredicate = QUtils.eq(code.upperCode, params.get("upperCode"));
 
         return jpaQueryFactory.selectFrom(code)
             .where(CodeNamePredicate, codePredicate, upperCodePredicate)
+            .orderBy(code.sort.asc())
             .fetch();
+    }    
+
+    @Override
+    public void deleteByUpperCodeAndCode(Code params) {
+        Predicate codePredicate = QUtils.eq(code.code, params.getCode());
+
+        Predicate upperCodePredicate = QUtils.eq(code.upperCode, params.getUpperCode());
+
+        jpaQueryFactory.delete(code)
+            .where(codePredicate, upperCodePredicate)
+            .execute();
     }
 }

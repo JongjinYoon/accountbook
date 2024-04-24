@@ -99,7 +99,7 @@
     const pkey = ref(0)
   
     function setViewList(viewList: Array<Item>) {
-      list.value.slice(0)
+      list.value.splice(0)
       list.value = viewList
       list.value = common.setTable(header.value, list.value)
       tkey.value = tkey.value++
@@ -114,7 +114,7 @@
     function search() {
       state.form = common.sessionStorageInit(state.form)
       getApi("/goods/getList", state.form).then((res) => {
-        items.value.slice(0)
+        items.value.splice(0)
         items.value = res.data
         pkey.value = pkey.value++
       })

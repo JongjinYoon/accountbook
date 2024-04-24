@@ -29,13 +29,13 @@
         </div>
           <div class="row justify-content-end">
             <div class="col-auto">
-              <button class="w-10 btn btn-primary btn-lg" type="submit" @click="save()">저장</button>
+              <button class="w-10 btn btn-outline-primary" type="submit" @click="save()">저장</button>
             </div>
             <div class="col-auto">
-              <button class="w-10 btn btn-primary btn-lg" type="submit" @click="remove()">삭제</button>
+              <button class="w-10 btn btn-outline-primary" type="submit" @click="deleteData()">삭제</button>
             </div>
             <div class="col-auto">
-              <button class="w-10 btn btn-primary btn-lg" @click="back()">뒤로가기</button>
+              <button class="w-10 btn btn-outline-primary" @click="back()">뒤로가기</button>
             </div>
           </div>
       </form>
@@ -56,10 +56,15 @@
   import { useRouter } from 'vue-router';
   import { useStore } from '@/assets/ts/plugins/store';
 
+  interface selectItem {
+    label: string,
+    value: string
+  }
+
+  const router = useRouter()
+  const store = useStore()
+
   const data = ref({})
-
-  
-
   const state = reactive({
     form: {
       upperCode:"ROOT",
@@ -70,16 +75,8 @@
     }
   })
 
-  interface selectItem {
-    label: string,
-    value: string
-  }
-
   const upperCodeList = ref<selectItem[]>([])
   const selectKey = ref(0)
-
-  const router = useRouter()
-  const store = useStore()
 
   function getUpperCode() {
     getApi("/common/getUpperCode").then((res) => {
@@ -88,10 +85,14 @@
           label:"",
           value:""
         }
+
         obj.label = res.data[i].codeName
+
         obj.value = res.data[i].code
+
         upperCodeList.value.push(obj)
       }
+
       selectKey.value++
     })
   }
@@ -99,9 +100,13 @@
   function search() {
     getApi("/common/getCodeDetail", data.value).then((res) => {
       state.form.upperCode = res.data.upperCode
+
       state.form.codeName = res.data.codeName
+
       state.form.code = res.data.code
+
       state.form.useYn = res.data.useYn
+
       state.form.sort = res.data.sort
     })
   }
@@ -110,7 +115,7 @@
     postApi("/common/registCode", state.form)
   }
 
-  function remove() {
+  function deleteData() {
     postApi("/common/deleteCode", state.form).then(() => {
       back()
     })    
@@ -118,14 +123,17 @@
 
   function back() {
     store.commit('setIsRouteBack', true)
+
     router.back()
   }
 
   onMounted(() => {
     if(history.state.searchParams != null && history.state.searchParams != 'undefined') {    
-      data.value = JSON.parse(history.state.searchParams)      
+      data.value = JSON.parse(history.state.searchParams)
+
       search()
     }
+    
     getUpperCode()
   })
 </script>

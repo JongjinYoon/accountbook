@@ -11,7 +11,7 @@
 </script>
 
 <script setup lang="ts">
-  import { defineModel} from 'vue';
+  import { defineModel } from 'vue';
 
   const data = defineModel()
   const emit = defineEmits(["change"])

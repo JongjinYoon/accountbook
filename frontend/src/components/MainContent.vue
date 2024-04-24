@@ -80,9 +80,8 @@
   const currentPage = ref(0)
 
   function setViewList(viewList: Array<Item>, selectedPage: number) {
-    list.value.slice(0)
+    list.value.splice(0)
     list.value = viewList
-    console.log("main : ", list.value)
     currentPage.value = selectedPage
   }  
 
@@ -94,7 +93,7 @@
   
   function getData() {
     getApi("/goods/getList", state.form).then((res) => {
-      items.value.slice(0)
+      items.value.splice(0)
       items.value = res.data
       isLoaded.value = true
     })
