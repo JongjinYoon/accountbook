@@ -1,29 +1,56 @@
 <template>
-  <div class="row g-5 mt-2">
-    
+  <div class="row g-5 mt-2">    
     <div class="col-md-7 col-lg-8">
       <h4 class="mb-3">코드등록</h4>
       <form class="needs-validation" novalidate @submit.prevent>
         <div class="row g-3">
           <div class="col-sm-6">
-            <Select v-model="state.form.upperCode" :items="upperCodeList" :label="'코드분류'" :id="'upperCode'" :isAll="false" :required="true" :key="selectKey"/>
+            <Select v-model="state.form.upperCode" 
+                    :items="upperCodeList" 
+                    :label="'코드분류'" 
+                    :id="'upperCode'" 
+                    :isAll="false" 
+                    :required="true"
+                    :key="selectKey"
+            />
           </div>
           <div class="col-sm-6">
-            <Input v-model="state.form.code" :label="'코드'" :id="'code'" :placeholder="'ex) T01'" :required="true"/>
+            <Input v-model="state.form.code" 
+                   :label="'코드'" 
+                   :id="'code'" 
+                   :placeholder="'ex) T01'" 
+                   :required="true"
+                   :readonly="readonly"
+            />
           </div>
         </div>
         <div class="my-3 row g-3">
           <div class="col-sm-6">
-            <Input v-model="state.form.codeName" :label="'코드명'" :id="'codeName'" :placeholder="'ex) 메모지'" :required="true"/>
+            <Input v-model="state.form.codeName" 
+                   :label="'코드명'" 
+                   :id="'codeName'" 
+                   :placeholder="'ex) 메모지'" 
+                   :required="true"
+            />
           </div>
           <div class="col-sm-6">  
-            <Input v-model="state.form.sort" :label="'정렬순서'" :id="'sort'" :placeholder="'ex) 1'" :required="true" :type="'number'"/>               
+            <Input v-model="state.form.sort" 
+                   :label="'정렬순서'" 
+                   :id="'sort'" 
+                   :placeholder="'ex) 1'" 
+                   :required="true" 
+                   :type="'number'"
+            />               
           </div>  
         </div>        
         <div class="row g-3">
           <div class="col-sm-6">
             <div class="my-5">   
-              <TwoRadio v-model="state.form.useYn" :name="'useYn'" :label1="'사용'" :label2="'미사용'" />
+              <TwoRadio v-model="state.form.useYn" 
+                        :name="'useYn'" 
+                        :label1="'사용'" 
+                        :label2="'미사용'" 
+              />
             </div>
           </div>
         </div>
@@ -77,6 +104,7 @@
 
   const upperCodeList = ref<selectItem[]>([])
   const selectKey = ref(0)
+  const readonly = ref(false)
 
   function getUpperCode() {
     getApi("/common/getUpperCode").then((res) => {
@@ -131,6 +159,8 @@
     if(history.state.searchParams != null && history.state.searchParams != 'undefined') {    
       data.value = JSON.parse(history.state.searchParams)
 
+      readonly.value = true
+
       search()
     }
     
@@ -139,7 +169,5 @@
 </script>
 
 <style>
-.container {
-  max-width: 800px;
-}
+
 </style>

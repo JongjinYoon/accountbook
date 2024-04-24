@@ -1,6 +1,17 @@
 <template>
-    <label :class="props.labelClass" :for="props.id">{{ props.label }}</label>
-    <input :type="props.type" :id="props.id" :name="props.name" :class="props.inputClass" v-model="data" :placeholder="props.placeholder" :required="props.required">
+    <label :class="props.labelClass" 
+           :for="props.id">
+           {{ props.label }}
+    </label>
+    <input :type="props.type" 
+           :id="props.id" 
+           :name="props.name" 
+           :class="props.inputClass"
+           :placeholder="props.placeholder" 
+           :required="props.required"
+           :readonly="props.readonly"
+           v-model="data" 
+    >
 </template>
 
 <script lang="ts">
@@ -18,7 +29,7 @@
     },
     type: {
       type: String,
-      default: "text"
+      default: "text"      
     },
     id:{
       type: String,
@@ -33,6 +44,10 @@
       default: ""
     },
     required:{
+      type: Boolean,
+      default: false
+    },
+    readonly:{
       type: Boolean,
       default: false
     },

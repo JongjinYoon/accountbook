@@ -13,15 +13,6 @@
             <div class="col-md-3">
               <Input v-model="state.form.texture" :label="'재질'"/>
             </div>
-            <!-- <div class="col-md-3">
-                <label for="category" class="form-label">카테고리</label>
-                <select class="form-select" id="category">
-                    <option value="">전체</option>
-                    <option value="1">카테고리 1</option>
-                    <option value="2">카테고리 2</option>
-                    <option value="3">카테고리 3</option>
-                </select>
-            </div> -->
           </div>
           <div class="row justify-content-end">
             <div class="col-auto">
@@ -39,7 +30,7 @@
     </div>
   </div>
   <div class="vh-75 w-100 p-3">
-    <Table :list="list" :header="header" :key="tkey" />
+    <Table :list="list" :header="header" :key="tkey" :rowCount="rowCount" />
     <Pagination :items="items" v-on:setViewList="setViewList" :key="tkey"/>
   </div>
   </template>
@@ -95,6 +86,7 @@
       {key: "businessCommission", value: "수수료"},
       {key: "salesPrice", value: "판매가"}
     ])
+    const rowCount = ref(0)
     const tkey = ref(0)
     const pkey = ref(0)
   
@@ -104,24 +96,24 @@
       list.value = common.setTable(header.value, list.value)
       tkey.value = tkey.value++
     }  
-  
-    // function postData() {
-    //   axios.post("/goods/regist").then((res) => {
-    //     res.data
-    //   })
-    // }
     
     function search() {
       state.form = common.sessionStorageInit(state.form)
+
       getApi("/goods/getList", state.form).then((res) => {
         items.value.splice(0)
+
         items.value = res.data
+
+        rowCount.value = items.value.length
+
         pkey.value = pkey.value++
       })
     }
 
     function reset() {
       common.reset(state.form)
+      
       search()
     }
   

@@ -12,6 +12,9 @@
       <div class="row">
         <SideMenu v-bind:upperMenuCode="upperMenuCode" v-on:setMenuCode="setMenuCode"/>      
         <main class="col-md-9 ms-sm-auto col-lg-10 px-md-5">
+          <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom px-md-2">
+            <h1 class="h3"></h1>
+          </div>
           <router-view></router-view>
         </main>
       </div>
@@ -109,6 +112,10 @@
 
   .input-style {
     font-family: 'Nanum Gothic', sans-serif !important;  /* 한글 끝글자 잘리면 키보드 설정의 Microsoft IME 활성화 하면 됨 */
+  }
+
+  .container {
+    max-width: 800px;
   }
 
 </style>

@@ -48,7 +48,7 @@
                 :link="'/etc/registCode'" 
                 :searchParams="searchParams" 
                 :header="header" 
-                :rowCount="rowCount" 
+                :rowCount="rowCount"
                 :key="tableKey"                
                 v-on:setCheckBox="setCheckBox"
     />
@@ -115,26 +115,7 @@
   const selectKey = ref(0)
   const rowCount = ref(0)
   const upperCodeList = ref<selectItem[]>([])
-  const searchParams: Array<string> = ['upperCode', 'code']
-
-  function getUpperCode() {
-    getApi("/common/getUpperCode").then((res) => {
-      for(let i = 0; i < res.data.length; i++) {
-        const obj: selectItem = {
-          label:"",
-          value:""
-        }
-
-        obj.label = res.data[i].codeName
-
-        obj.value = res.data[i].code
-
-        upperCodeList.value.push(obj)
-      }
-
-      selectKey.value++
-    })
-  }
+  const searchParams: Array<string> = ['upperCode', 'code']  
 
   function setViewList(viewList: Array<Item>) {
     list.value.splice(0)
@@ -164,9 +145,29 @@
     })
   }
 
+  function getUpperCode() {
+    getApi("/common/getUpperCode").then((res) => {
+      for(let i = 0; i < res.data.length; i++) {
+        const obj: selectItem = {
+          label:"",
+          value:""
+        }
+
+        obj.label = res.data[i].codeName
+
+        obj.value = res.data[i].code
+
+        upperCodeList.value.push(obj)
+      }
+
+      selectKey.value++
+    })
+  }
+
   function deleteAll() {
     console.log(checkedlist.value)
     postApi("/common/deleteAll", checkedlist.value).then(() => {
+      getUpperCode()
       search()
     })
   }

@@ -9,10 +9,12 @@
         <th scope="col" v-for="(item, index) in header" :key="index" :colspan="colspanArr[Number(index)]">{{ item.value }}</th>
       </tr>
     </thead>
-    <tbody class="table-group-divider">
+    <tbody v-if="props.rowCount == 0" class="table-group-divider">
       <tr>
         <td colspan="12" class="align-middle text-center">조회 된 데이터가 없습니다.</td>
       </tr>
+    </tbody>
+    <tbody v-else class="table-group-divider">      
       <tr v-for="(item, index) in items" :key="index">
         <td class="align-middle text-center" >
           <input class="form-check-input" 
@@ -42,7 +44,8 @@
 
   const props = defineProps({
     list: Array as PropType<item[]>,
-    header: Object
+    header: Object,
+    rowCount: Number
   })
 
   const emit = defineEmits([
