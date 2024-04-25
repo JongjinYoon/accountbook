@@ -1,9 +1,9 @@
 <template>
   <div class="row g-5 mt-2">    
-    <div class="col-md-7 col-lg-8">
+    <div class="col-md-7 col-lg-12">
       <form class="needs-validation" novalidate @submit.prevent>
-        <div class="row g-3">
-          <h4 class="mb-3">제품 정보</h4>
+        <div class="mb-3 row g-3 col-lg-8">
+          <h4 class="mb-1">제품 정보</h4>
           <div class="col-sm-6">
             <Input v-model="state.masterForm.goodsName" 
                    :label="'제품명'" 
@@ -38,8 +38,9 @@
             />
           </div>
         </div>
-        <div class="my-3 row g-3">
-          <h4 class="mb-3">제작 업체 정보</h4> 
+        <hr class="my-3">
+        <div class="my-3 row g-3 col-lg-8">
+          <h4 class="mb-1">제작 업체 정보</h4> 
           <div class="col-sm-4">
             <Select v-model="state.masterForm.companyCode" 
                     :items="companyCodeList" 
@@ -91,68 +92,71 @@
             />
           </div>
         </div>
-        <div class="row g-3 my-3">
+        <hr class="my-3">
+        <div class="my-3 row g-3">
           <h4 class="mb-3">세부 디자인 항목</h4> 
           <div class="col-sm-12">
-            <GridHeader :colCount="8" :colLabel="['번호', '사이즈', '재질', '수량', '개별단가', '구성수량', '제작업체', '제작사양']" />
-            <div v-for="(item, index) in rowCount" class="row-grid row-cols-8">
-              <div class="col text-center border border-secondary">
+            <GridHeader :colCount="8" :gridHeader="gridHeader" />
+            <div v-for="(item, index) in rowCount" :key="index" class="row-grid row-cols-8">
+              <div class="col-1 text-center border border-secondary">
                 {{ index + 1 }}
               </div>
               <div class="col text-center border border-secondary">
-                <GridInput v-model="state.detailForm.size" 
+                <GridInput v-model="state.detailForm[index].size" 
                    :id="'size'" 
                    :required="true"
                 />
               </div>
               <div class="col text-center border border-secondary">
-                <GridSelect v-model="state.detailForm.texture" 
-                        :items="textureList" 
-                        :id="'texture'" 
+                <GridSelect v-model="state.detailForm[index].textureCode" 
+                        :items="textureCodeList" 
+                        :id="'textureCode'" 
                         :isAll="false" 
                         :required="true"
                         :key="selectKey"
                 />
               </div>
               <div class="col text-center border border-secondary">
-                <GridInput v-model="state.detailForm.detailCnt"
+                <GridInput v-model="state.detailForm[index].detailCnt"
                    :id="'detailCnt'" 
                    :required="true"
                    :type="'number'"
                 />
               </div>
               <div class="col text-center border border-secondary">
-                <GridInput v-model="state.detailForm.eachPrice" 
+                <GridInput v-model="state.detailForm[index].eachPrice" 
                    :id="'eachPrice'" 
                    :required="true"
                 />
               </div>
               <div class="col text-center border border-secondary">
-                <GridInput v-model="state.detailForm.configCnt" 
+                <GridInput v-model="state.detailForm[index].configCnt" 
                    :id="'configCnt'" 
                    :required="true"
                    :type="'number'"
                 />
               </div>
               <div class="col text-center border border-secondary">
-                <GridSelect v-model="state.detailForm.prodCompany" 
-                        :items="prodCompanyList" 
-                        :id="'prodCompany'" 
+                <GridSelect v-model="state.detailForm[index].prodCompanyCode" 
+                        :items="companyCodeList" 
+                        :id="'prodCompanyCode'" 
                         :isAll="false" 
                         :required="true"
                         :key="selectKey"
                 />
               </div>
               <div class="col text-center border border-secondary">
-                <GridInput v-model="state.detailForm.prodSpec" 
-                   :id="'prodSpec'" 
+                <DropdownInput v-model="state.detailForm[index].specCode" 
+                   :label="'제품사양'" 
+                   :id="'specCode'"
+                   :items="specCodeList" 
                    :required="true"
                 />
               </div>
             </div>
           </div>
         </div>
-        <div class="row justify-content-end">
+        <div class="row mb-6 justify-content-end">
           <div class="col-auto">
             <button class="w-10 btn btn-outline-primary" type="submit" @click="save()">저장</button>
           </div>
@@ -175,19 +179,25 @@
 
 <script setup lang="ts">
   import { getApi, postApi } from '@/assets/ts/plugins/axios';
+  import { computed, onMounted, reactive, ref } from 'vue';
+  import { useRouter } from 'vue-router';
+  import { useStore } from '@/assets/ts/plugins/store';
   import Input from './common/Input.vue';
   import Select from './common/Select.vue';
   import GridHeader from './common/GridHeader.vue';
   import GridInput from './common/GridInput.vue';
   import GridSelect from './common/GridSelect.vue';
-  import { computed, onMounted, reactive, ref } from 'vue';
-  import { useRouter } from 'vue-router';
-  import { useStore } from '@/assets/ts/plugins/store';
-import common from '@/assets/ts/lib/common';
+  import DropdownInput from './common/DropdownInput.vue';
+  import common from '@/assets/ts/lib/common';
 
   interface selectItem {
     label: string,
     value: string
+  }
+
+  interface gridHeaderItf {
+    label: string,
+    col?: string
   }
 
   const router = useRouter()
@@ -200,7 +210,7 @@ import common from '@/assets/ts/lib/common';
       manufactureDate: "",
       barcode: "",
       itemCode: "I01",
-      companyCode: "",
+      companyCode: "C01",
       designCnt: 0,
       goodsCnt: 0,
       totalProdCnt: computed(() => {
@@ -209,25 +219,89 @@ import common from '@/assets/ts/lib/common';
       totalProdPrice: 0, 
       goodsPrice: 0,
     },
-    detailForm: {
-      size: "",
-      texture: "",
-      detailCnt: 0,
-      eachPrice: "",
-      configCnt: 0,
-      prodCompany: "",
-      prodSpec: ""
-    }
-  })
+    detailForm: computed(() => {
+      const objArr = [
+                        {
+                          size: "",
+                          textureCode: "T01",
+                          detailCnt: 0,
+                          eachPrice: "",
+                          configCnt: 0,
+                          prodCompanyCode: "C01",
+                          specCode: "aaa"
+                        }
+                      ]
 
+      for(let i = 0; i < rowCount.value; i++) {
+        objArr[i] = objArr[0]
+      }
+
+      return objArr
+    })
+  })
+  const gridHeader = ref<gridHeaderItf[]>([
+    { label: '번호', col: "1" }, 
+    { label: '사이즈'}, 
+    { label: '재질'}, 
+    { label: '수량'}, 
+    { label: '개별단가'},
+    { label: '구성수량'}, 
+    { label: '제작업체'}, 
+    { label: '제작사양'}
+  ])
   const itemCodeList = ref<selectItem[]>([])
+  const companyCodeList = ref<selectItem[]>([])
+  const textureCodeList = ref<selectItem[]>([])
+  const specCodeList = ref<selectItem[]>([])
   const selectKey = ref(0)
   const readonly = ref(false)
   const rowCount = ref(5)
 
+  function initComponent() {
+    if(history.state.searchParams != null && history.state.searchParams != 'undefined') {    
+      data.value = JSON.parse(history.state.searchParams)
+
+      readonly.value = true
+
+      search()
+    }
+    
+    getItemCode()
+
+    getCompanyCode()
+
+    getTextureCode()
+
+    getSpecCode()
+  }
+
   function getItemCode() {
-    getApi("/common/getItemCode").then((res) => {     
+    getApi("/common/getUpperCode", { upperCode: "ITEM" }).then((res) => {     
       itemCodeList.value = common.setSelectItems(res.data)
+
+      selectKey.value++
+    })
+  }
+
+  function getCompanyCode() {
+    getApi("/common/getUpperCode", { upperCode: "COMPANY" }).then((res) => {     
+      companyCodeList.value = common.setSelectItems(res.data)
+
+      selectKey.value++
+    })
+  }
+
+  function getTextureCode() {
+    getApi("/common/getUpperCode", { upperCode: "TEXTURE" }).then((res) => {     
+      textureCodeList.value = common.setSelectItems(res.data)
+
+      selectKey.value++
+    })
+  }
+
+  function getSpecCode() {
+    getApi("/common/getUpperCode", { upperCode: "SPEC" }).then((res) => {     
+      specCodeList.value = common.setSelectItems(res.data)
 
       selectKey.value++
     })
@@ -235,24 +309,24 @@ import common from '@/assets/ts/lib/common';
 
   function search() {
     getApi("/common/getCodeDetail", data.value).then((res) => {
-      state.form.upperCode = res.data.upperCode
+      // state.form.upperCode = res.data.upperCode
 
-      state.form.codeName = res.data.codeName
+      // state.form.codeName = res.data.codeName
 
-      state.form.code = res.data.code
+      // state.form.code = res.data.code
 
-      state.form.useYn = res.data.useYn
+      // state.form.useYn = res.data.useYn
 
-      state.form.sort = res.data.sort
+      // state.form.sort = res.data.sort
     })
   }
 
   function save() {
-    postApi("/common/registCode", state.form)
+    postApi("/common/registCode", state.masterForm)
   }
 
   function deleteData() {
-    postApi("/common/deleteCode", state.form).then(() => {
+    postApi("/common/deleteCode", state.masterForm).then(() => {
       back()
     })    
   }
@@ -264,15 +338,7 @@ import common from '@/assets/ts/lib/common';
   }
 
   onMounted(() => {
-    if(history.state.searchParams != null && history.state.searchParams != 'undefined') {    
-      data.value = JSON.parse(history.state.searchParams)
-
-      readonly.value = true
-
-      search()
-    }
-    
-    getItemCode()
+    initComponent()
   })
 </script>
 

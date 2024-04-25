@@ -83,6 +83,7 @@
   import { onMounted, reactive, ref } from 'vue';
   import { useRouter } from 'vue-router';
   import { useStore } from '@/assets/ts/plugins/store';
+import common from '@/assets/ts/lib/common';
 
   interface selectItem {
     label: string,
@@ -108,19 +109,8 @@
   const readonly = ref(false)
 
   function getUpperCode() {
-    getApi("/common/getUpperCode").then((res) => {
-      for(let i = 0; i < res.data.length; i++) {
-        const obj: selectItem = {
-          label:"",
-          value:""
-        }
-
-        obj.label = res.data[i].codeName
-
-        obj.value = res.data[i].code
-
-        upperCodeList.value.push(obj)
-      }
+    getApi("/common/getUpperCode", { upperCode: "ROOT" }).then((res) => {
+      upperCodeList.value = common.setSelectItems(res.data)
 
       selectKey.value++
     })

@@ -36,6 +36,7 @@
         components: {
             svgIcon
         },
+        emits: ['setMenuCode'],
         data() {
             return {
                 items: [] as Array<menu>,

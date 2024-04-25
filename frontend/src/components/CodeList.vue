@@ -146,7 +146,7 @@
   }
 
   function getUpperCode() {
-    getApi("/common/getUpperCode").then((res) => {
+    getApi("/common/getUpperCode", { upperCode: "ROOT" }).then((res) => {
       for(let i = 0; i < res.data.length; i++) {
         const obj: selectItem = {
           label:"",

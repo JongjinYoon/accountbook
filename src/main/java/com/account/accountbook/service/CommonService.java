@@ -50,21 +50,9 @@ public class CommonService {
         return codeDto;
     }
 
-    public List<CodeDto> getUpperCode() {
+    public List<CodeDto> getUpperCode(String upperCode) {
 
-        List<Code> upperCodeList = codeRepository.findByUpperCodeOrderBySort("ROOT");
-        List<CodeDto> upperCodeDtoList = new ArrayList<CodeDto>();
-        for(Code temp: upperCodeList) {
-            CodeDto upperCodeDto = CodeDto.of(temp);
-            upperCodeDtoList.add(upperCodeDto);
-        }
-
-        return upperCodeDtoList;
-    }
-
-    public List<CodeDto> getItemCode() {
-
-        List<Code> upperCodeList = codeRepository.findByUpperCode("ITEM");
+        List<Code> upperCodeList = codeRepository.findByUpperCodeOrderBySort(upperCode);
         List<CodeDto> upperCodeDtoList = new ArrayList<CodeDto>();
         for(Code temp: upperCodeList) {
             CodeDto upperCodeDto = CodeDto.of(temp);

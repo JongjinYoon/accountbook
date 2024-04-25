@@ -17,7 +17,12 @@
 </script>
 
 <script setup lang="ts">
-  import { defineModel } from 'vue';
+  import { PropType, defineModel } from 'vue';
+
+  interface selectItem {
+    label: string,
+    value: string
+  }
 
   const data = defineModel()
   const emit = defineEmits(["change"])
@@ -38,7 +43,7 @@
       type: Boolean,
       default: false
     },
-    items: Object
+    items: Array as PropType<selectItem[]>
   })
 
   const handleChange = (event: Event) => {

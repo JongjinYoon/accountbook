@@ -1,13 +1,13 @@
 <template>
-    <input :type="props.type" 
-           :id="props.id" 
-           :name="props.name" 
-           :class="props.inputClass"
-           :placeholder="props.placeholder" 
-           :required="props.required"
-           :readonly="props.readonly"
-           v-model="data" 
-    >
+  <input :type="props.type" 
+          :id="props.id" 
+          :name="props.name" 
+          :class="props.inputClass"
+          :placeholder="props.placeholder" 
+          :required="props.required"
+          :readonly="props.readonly"
+          v-model="data" 
+  >
 </template>
 
 <script lang="ts">
@@ -17,6 +17,7 @@
 
 <script setup lang="ts">
   import { defineModel } from 'vue';
+  
   const data = defineModel()
   const props = defineProps({
     type: {

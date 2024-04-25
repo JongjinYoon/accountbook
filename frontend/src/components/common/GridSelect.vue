@@ -1,10 +1,10 @@
 <template>
   <select v-model="data" 
-          class="form-select" 
+          class="form-select"
           :id="props.id" 
           :required="props.required"          
           :readonly="props.readonly"
-          :disabled="props.readonly" 
+          :disabled="props.readonly"
           @change="handleChange">
       <option v-if="props.isAll" value="ALL">전체</option>
       <option v-for="(item, index) in props.items" :key="index" :value="item.value">{{ item.label }}</option>
@@ -16,7 +16,12 @@
 </script>
 
 <script setup lang="ts">
-  import { defineModel } from 'vue';
+  import { PropType, defineModel } from 'vue';
+
+  interface selectItem {
+    label: string,
+    value: string
+  }
 
   const data = defineModel()
   const emit = defineEmits(["change"])
@@ -37,7 +42,7 @@
       type: Boolean,
       default: false
     },
-    items: Object
+    items: Array as PropType<selectItem[]>
   })
 
   const handleChange = (event: Event) => {

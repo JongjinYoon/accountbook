@@ -5,7 +5,7 @@ interface item {
   [key: string]: number | string
 }
 
-interface Header {
+interface header {
   key: string,
   value: string
 }
@@ -15,7 +15,7 @@ interface selectItem {
   value: string
 }
 
-interface SelectItf {
+interface selectItf {
   [key: string]: string
 }
 
@@ -24,7 +24,7 @@ export default {
     install(app: any) {
     },    
     
-    setTable(header: Array<Header>, list: Array<item>): any {
+    setTable(header: Array<header>, list: Array<item>): any {
       const items: Array<item> = []
       const keys: string[] = []
 
@@ -73,9 +73,9 @@ export default {
       return JSON.parse(sessionStorage.getItem("form"))
     },
 
-    setSelectItems(param: Array<SelectItf>) {
+    setSelectItems(param: Array<selectItf>) {
       const codeList: Array<selectItem> = []
-      
+
       for(let i = 0; i < param.length; i++) {
         const obj: selectItem = {
           label:"",

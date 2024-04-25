@@ -1,6 +1,6 @@
 <template>
   <div class="row-grid" :class="colCountClass">
-    <div v-for="item in props.colLabel" class="col text-center border border-secondary">{{ item }}</div>
+    <div v-for="(item, index) in props.gridHeader" :key="index" class="text-center border border-secondary" :class="gridHeaderClass[index]">{{ item.label }}</div>
   </div>
 </template>
 
@@ -9,21 +9,38 @@
 </script>
 
 <script setup lang="ts">
-import { PropType, computed } from 'vue';
+  import { PropType, computed, ref } from 'vue';
+
+  interface headerItf {
+    label: string,
+    col?: string
+  }
 
   const props = defineProps({
     colCount: {
         type: Number,
         default: 0
     },
-    colLabel: {
-        type: Array as PropType<string[]>,
-        default: []
+    gridHeader: {
+        type: Array as PropType<headerItf[]>
     }
   })
 
   const colCountClass = computed(() => {
     return "row-cols-" + props.colCount
+  })
+
+  const gridHeaderClass = computed(() => {
+    const temp = ref<string[]>([])
+
+    for(let i = 0; i < props.gridHeader.length; i++) {        
+        if(props.gridHeader[i].col != null && props.gridHeader[i].col != 'undefined' && props.gridHeader[i].col != '') {
+            temp.value[i] = "col-" + props.gridHeader[i].col
+        }            
+        else temp.value[i] = "col"
+    }
+
+    return temp.value
   })
 </script>
 

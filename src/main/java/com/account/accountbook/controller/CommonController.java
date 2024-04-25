@@ -56,36 +56,31 @@ public class CommonController {
     @GetMapping("/getCode")
     public ResponseEntity getCode(@RequestParam HashMap<String, String> params) {
         List<CodeDto> codeList = commonService.getCode(params);
+
         return new ResponseEntity<>(codeList, HttpStatus.OK);
     }
 
     @SuppressWarnings("rawtypes")
     @GetMapping("/getCodeDetail")
     public ResponseEntity getCodeDetail(@RequestParam HashMap<String, String> params) {
-        System.out.println(params.get("upperCode"));
-        System.out.println(params.get("code"));
         CodeDto code = commonService.getCodeDetail(params);
+
         return new ResponseEntity<>(code, HttpStatus.OK);
     }
 
     @SuppressWarnings("rawtypes")
     @GetMapping("/getUpperCode")
-    public ResponseEntity getUpperCode() {
-        List<CodeDto> upperCodeList = commonService.getUpperCode();
-        return new ResponseEntity<>(upperCodeList, HttpStatus.OK);
-    }
+    public ResponseEntity getUpperCode(@RequestParam("upperCode") String upperCode) {
+        System.out.println("upperCode : " + upperCode);
+        List<CodeDto> upperCodeList = commonService.getUpperCode(upperCode);
 
-    @SuppressWarnings("rawtypes")
-    @GetMapping("/getItemCode")
-    public ResponseEntity getItemCode() {
-        List<CodeDto> upperCodeList = commonService.getItemCode();
         return new ResponseEntity<>(upperCodeList, HttpStatus.OK);
     }
-    
 
     @PostMapping("/registCode")
     public ResponseEntity save(@RequestBody Code code) { 
         int result = commonService.save(code); 
+
         if(result > 0) return new ResponseEntity<>(result, HttpStatus.OK);
 
         return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
@@ -94,6 +89,7 @@ public class CommonController {
     @PostMapping("/deleteCode")
     public ResponseEntity delete(@RequestBody Code code) { 
         int result = commonService.delete(code); 
+
         if(result > 0) return new ResponseEntity<>(result, HttpStatus.OK);
 
         return new ResponseEntity<>(result, HttpStatus.BAD_REQUEST);
