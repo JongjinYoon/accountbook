@@ -74,6 +74,13 @@ public class CommonController {
         List<CodeDto> upperCodeList = commonService.getUpperCode();
         return new ResponseEntity<>(upperCodeList, HttpStatus.OK);
     }
+
+    @SuppressWarnings("rawtypes")
+    @GetMapping("/getItemCode")
+    public ResponseEntity getItemCode() {
+        List<CodeDto> upperCodeList = commonService.getItemCode();
+        return new ResponseEntity<>(upperCodeList, HttpStatus.OK);
+    }
     
 
     @PostMapping("/registCode")

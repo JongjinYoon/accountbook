@@ -10,6 +10,15 @@ interface Header {
   value: string
 }
 
+interface selectItem {
+  label: string,
+  value: string
+}
+
+interface SelectItf {
+  [key: string]: string
+}
+
 
 export default {
     install(app: any) {
@@ -62,6 +71,25 @@ export default {
       }
       
       return JSON.parse(sessionStorage.getItem("form"))
+    },
+
+    setSelectItems(param: Array<SelectItf>) {
+      const codeList: Array<selectItem> = []
+      
+      for(let i = 0; i < param.length; i++) {
+        const obj: selectItem = {
+          label:"",
+          value:""
+        }
+
+        obj.label = param[i].codeName
+
+        obj.value = param[i].code
+
+        codeList.push(obj)
+      }
+
+      return codeList
     }
     
 }

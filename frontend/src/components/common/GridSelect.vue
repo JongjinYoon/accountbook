@@ -1,0 +1,46 @@
+<template>
+  <select v-model="data" 
+          class="form-select" 
+          :id="props.id" 
+          :required="props.required"          
+          :readonly="props.readonly"
+          :disabled="props.readonly" 
+          @change="handleChange">
+      <option v-if="props.isAll" value="ALL">전체</option>
+      <option v-for="(item, index) in props.items" :key="index" :value="item.value">{{ item.label }}</option>
+  </select>
+</template>
+
+<script lang="ts">
+  export default { name: 'GridSelect' }
+</script>
+
+<script setup lang="ts">
+  import { defineModel } from 'vue';
+
+  const data = defineModel()
+  const emit = defineEmits(["change"])
+
+  const props = defineProps({
+    label:String,
+    id:String,
+    name:String,
+    required:{
+      type: Boolean,
+      default: false
+    },
+    isAll: {
+      type: Boolean,
+      default: true
+    },
+    readonly:{
+      type: Boolean,
+      default: false
+    },
+    items: Object
+  })
+
+  const handleChange = (event: Event) => {
+    emit("change", event.target as HTMLInputElement)
+  }
+</script>

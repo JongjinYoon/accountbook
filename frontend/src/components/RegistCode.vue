@@ -11,6 +11,7 @@
                     :id="'upperCode'" 
                     :isAll="false" 
                     :required="true"
+                    :readonly="readonly"
                     :key="selectKey"
             />
           </div>

@@ -10,6 +10,7 @@
            :placeholder="props.placeholder" 
            :required="props.required"
            :readonly="props.readonly"
+           :disabled="props.readonly"
            v-model="data" 
     >
 </template>

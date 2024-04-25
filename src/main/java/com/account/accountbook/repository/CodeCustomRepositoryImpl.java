@@ -35,7 +35,19 @@ public class CodeCustomRepositoryImpl implements CodeCustomRepository {
             .where(CodeNamePredicate, codePredicate, upperCodePredicate)
             .orderBy(code.sort.asc())
             .fetch();
-    }    
+    }  
+    
+    @Override
+    public List<Code> getItemCodeList(String upperCodeParam, String codeParam) {        
+        Predicate upperCodePredicate = QUtils.eq(code.upperCode, upperCodeParam);
+
+        Predicate codePredicate = QUtils.eq(code.code, codeParam);
+
+        return jpaQueryFactory.selectFrom(code)
+            .where(codePredicate, upperCodePredicate)
+            .orderBy(code.sort.asc())
+            .fetch();
+    }
 
     @Override
     public void deleteByUpperCodeAndCode(Code params) {

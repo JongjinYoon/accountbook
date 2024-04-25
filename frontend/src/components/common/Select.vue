@@ -1,6 +1,12 @@
 <template>
   <label :for="props.id" class="form-label">{{ props.label }}</label>
-  <select v-model="data" class="form-select" :id="props.id" :required="props.required" @change="handleChange">
+  <select v-model="data" 
+          class="form-select" 
+          :id="props.id" 
+          :required="props.required"          
+          :readonly="props.readonly"
+          :disabled="props.readonly" 
+          @change="handleChange">
       <option v-if="props.isAll" value="ALL">전체</option>
       <option v-for="(item, index) in props.items" :key="index" :value="item.value">{{ item.label }}</option>
   </select>
@@ -27,6 +33,10 @@
     isAll: {
       type: Boolean,
       default: true
+    },
+    readonly:{
+      type: Boolean,
+      default: false
     },
     items: Object
   })

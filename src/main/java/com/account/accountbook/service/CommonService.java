@@ -62,6 +62,18 @@ public class CommonService {
         return upperCodeDtoList;
     }
 
+    public List<CodeDto> getItemCode() {
+
+        List<Code> upperCodeList = codeRepository.findByUpperCode("ITEM");
+        List<CodeDto> upperCodeDtoList = new ArrayList<CodeDto>();
+        for(Code temp: upperCodeList) {
+            CodeDto upperCodeDto = CodeDto.of(temp);
+            upperCodeDtoList.add(upperCodeDto);
+        }
+
+        return upperCodeDtoList;
+    }
+
     public int save(Code code) {
         int result = 0;
         code.setOwner("owner01");

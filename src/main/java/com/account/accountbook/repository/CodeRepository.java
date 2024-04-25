@@ -9,7 +9,9 @@ import com.account.accountbook.entity.Code;
 
 public interface CodeRepository extends JpaRepository<Code, Integer>, CodeCustomRepository {
     
-    List<Code> findByUpperCodeOrderBySort(String code); 
+    List<Code> findByUpperCodeOrderBySort(String code);
+
+    List<Code> findByUpperCode(String upperCode);
 
     Code findByUpperCodeAndCode(String upperCode, String code);
 }
