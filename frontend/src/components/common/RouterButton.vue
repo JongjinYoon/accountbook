@@ -1,7 +1,9 @@
 <template>
-  <button class="btn btn-outline-success">
-    <router-link :to="props.link">{{ props.buttonName }}</router-link>
-  </button>
+  <router-link :to="props.link">
+    <button class="btn btn-outline-success">
+      {{ props.buttonName }}
+    </button>
+  </router-link>
 </template>
 
 <script lang="ts">

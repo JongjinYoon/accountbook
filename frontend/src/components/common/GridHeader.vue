@@ -1,6 +1,15 @@
 <template>
+  <!-- eslint-disable -->
   <div class="row-grid" :class="colCountClass">
-    <div v-for="(item, index) in props.gridHeader" :key="index" class="text-center border border-secondary" :class="gridHeaderClass[index]">{{ item.label }}</div>
+    <div v-for="(item, index) in props.gridHeader" 
+         :key="index" 
+         class="text-center border-top border-end border-bottom border-secondary" 
+         :class="gridHeaderClass[index], 
+          { 'rounded-start border-start': index == 0, 
+            'rounded-end': index == props.gridHeader.length-1 }"
+    >
+      {{ item.label }}
+    </div>
   </div>
 </template>
 
@@ -9,6 +18,7 @@
 </script>
 
 <script setup lang="ts">
+  /* eslint-disable */
   import { PropType, computed, ref } from 'vue';
 
   interface headerItf {

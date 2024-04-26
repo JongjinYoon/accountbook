@@ -13,7 +13,7 @@
         <span class="visually-hidden">Toggle Dropdown</span>
     </button>
     <ul class="dropdown-menu">
-        <li v-for="(item, index) in props.items" :key="index" :value="item.label" style="cursor:pointer;" @click="handleChange">{{ item.label }}</li>
+        <li v-for="(item, index) in props.items" :key="index" :value="item.value" class="dropdown-item" style="cursor:pointer;" @click="handleUpdate(item.label)">{{ item.label }}</li>
     </ul>
   </div>
 </template>
@@ -31,7 +31,7 @@
   }
   
   const data = defineModel()
-  const emit = defineEmits(["change"])
+  const emit = defineEmits(["update"])
   const props = defineProps({
     type: {
       type: String,
@@ -61,12 +61,12 @@
       type: String,
       default: "form-control input-style border border-0"
     },
+    index: Number,
     items: Array as PropType<selectItf[]>
   })
 
-  const handleChange = (event: Event) => {
-    console.log(event.target)
-    emit("change", event.target as HTMLInputElement)
+  const handleUpdate = (label: string) => {
+    emit("update", props.index, label)
   }
 </script>
 

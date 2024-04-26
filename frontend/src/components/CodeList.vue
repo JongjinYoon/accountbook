@@ -30,13 +30,13 @@
               />
             </div>
             <div class="col-auto">
-              <button class="btn btn-outline-success" @click="reset()">초기화</button>
+              <button class="btn btn-outline-secondary" @click="reset()">초기화</button>
             </div>
             <div class="col-auto">
-              <button class="btn btn-outline-success" @click="deleteAll()">선택삭제</button>
+              <button class="btn btn-outline-danger" @click="deleteAll()">선택삭제</button>
             </div>
             <div class="col-auto">
-              <button class="btn btn-outline-success" @click="search()">검색</button>
+              <button class="btn btn-outline-primary" @click="search()">검색</button>
             </div>
           </div>
         </form>

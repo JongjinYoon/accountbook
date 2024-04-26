@@ -1,5 +1,5 @@
 <template>
-  <div class="row g-5 mt-2">    
+  <div class="row g-5 mt-2 mb-5">    
     <div class="col-md-7 col-lg-12">
       <form class="needs-validation" novalidate @submit.prevent>
         <div class="mb-3 row g-3 col-lg-8">
@@ -93,64 +93,80 @@
           </div>
         </div>
         <hr class="my-3">
-        <div class="my-3 row g-3">
-          <h4 class="mb-3">세부 디자인 항목</h4> 
+        <div class="my-3 row g-3">          
+          <div class="row justify-content-between">
+            <div class="col-auto">
+              <h4 class="mb-1">세부 디자인 항목</h4> 
+            </div>
+            <div class="col-auto align-self-end">
+              <div class="row">
+              <div class="col-auto">
+                <button class="w-10 btn btn-outline-primary rounded-pill" @click="addRow()">행추가</button>
+              </div>
+              <div class="col-auto">
+                <button class="w-10 btn btn-outline-danger rounded-pill" @click="deleteRow()">행삭제</button>
+              </div>
+            </div>
+            </div>
+          </div>
           <div class="col-sm-12">
             <GridHeader :colCount="8" :gridHeader="gridHeader" />
             <div v-for="(item, index) in rowCount" :key="index" class="row-grid row-cols-8">
-              <div class="col-1 text-center border border-secondary">
-                {{ index + 1 }}
+              <div class="col-1 text-center border-bottom border-end border-start border-secondary rounded-start">
+                {{ item }}
               </div>
-              <div class="col text-center border border-secondary">
+              <div class="col text-center border-bottom border-end border-secondary">
                 <GridInput v-model="state.detailForm[index].size" 
-                   :id="'size'" 
-                   :required="true"
+                           :id="'size'" 
+                           :required="true"
                 />
               </div>
-              <div class="col text-center border border-secondary">
+              <div class="col text-center border-bottom border-end border-secondary">
                 <GridSelect v-model="state.detailForm[index].textureCode" 
-                        :items="textureCodeList" 
-                        :id="'textureCode'" 
-                        :isAll="false" 
-                        :required="true"
-                        :key="selectKey"
+                            :items="textureCodeList" 
+                            :id="'textureCode'" 
+                            :isAll="false" 
+                            :required="true"
+                            :key="selectKey"
                 />
               </div>
-              <div class="col text-center border border-secondary">
+              <div class="col text-center border-bottom border-end border-secondary">
                 <GridInput v-model="state.detailForm[index].detailCnt"
-                   :id="'detailCnt'" 
-                   :required="true"
-                   :type="'number'"
+                           :id="'detailCnt'" 
+                           :required="true"
+                           :type="'number'"
                 />
               </div>
-              <div class="col text-center border border-secondary">
+              <div class="col text-center border-bottom border-end border-secondary">
                 <GridInput v-model="state.detailForm[index].eachPrice" 
-                   :id="'eachPrice'" 
-                   :required="true"
+                           :id="'eachPrice'" 
+                           :required="true"
                 />
               </div>
-              <div class="col text-center border border-secondary">
+              <div class="col text-center border-bottom border-end border-secondary">
                 <GridInput v-model="state.detailForm[index].configCnt" 
-                   :id="'configCnt'" 
-                   :required="true"
-                   :type="'number'"
+                           :id="'configCnt'" 
+                           :required="true"
+                           :type="'number'"
                 />
               </div>
-              <div class="col text-center border border-secondary">
+              <div class="col text-center border-bottom border-end border-secondary">
                 <GridSelect v-model="state.detailForm[index].prodCompanyCode" 
-                        :items="companyCodeList" 
-                        :id="'prodCompanyCode'" 
-                        :isAll="false" 
-                        :required="true"
-                        :key="selectKey"
+                            :items="companyCodeList" 
+                            :id="'prodCompanyCode'" 
+                            :isAll="false" 
+                            :required="true"
+                            :key="selectKey"
                 />
               </div>
-              <div class="col text-center border border-secondary">
+              <div class="col text-center border-bottom border-end border-secondary rounded-end">
                 <DropdownInput v-model="state.detailForm[index].specCode" 
-                   :label="'제품사양'" 
-                   :id="'specCode'"
-                   :items="specCodeList" 
-                   :required="true"
+                               :label="'제품사양'" 
+                               :id="'specCode'"
+                               :items="specCodeList"
+                               :index="index"
+                               :required="true"
+                               @update="setSpecCode"
                 />
               </div>
             </div>
@@ -161,10 +177,10 @@
             <button class="w-10 btn btn-outline-primary" type="submit" @click="save()">저장</button>
           </div>
           <div class="col-auto">
-            <button class="w-10 btn btn-outline-primary" type="submit" @click="deleteData()">삭제</button>
+            <button class="w-10 btn btn-outline-danger" type="submit" @click="deleteData()">삭제</button>
           </div>
           <div class="col-auto">
-            <button class="w-10 btn btn-outline-primary" @click="back()">뒤로가기</button>
+            <button class="w-10 btn btn-outline-secondary" @click="back()">뒤로가기</button>
           </div>
         </div>
       </form>
@@ -202,8 +218,8 @@
 
   const router = useRouter()
   const store = useStore()
-
-  const data = ref({})
+  const data = ref({})  
+  const rowCount = ref(5)
   const state = reactive({
     masterForm: {
       goodsName: "",
@@ -219,25 +235,24 @@
       totalProdPrice: 0, 
       goodsPrice: 0,
     },
-    detailForm: computed(() => {
-      const objArr = [
-                        {
-                          size: "",
-                          textureCode: "T01",
-                          detailCnt: 0,
-                          eachPrice: "",
-                          configCnt: 0,
-                          prodCompanyCode: "C01",
-                          specCode: "aaa"
-                        }
-                      ]
-
-      for(let i = 0; i < rowCount.value; i++) {
-        objArr[i] = objArr[0]
-      }
-
-      return objArr
-    })
+    // detailForm: Array(rowCount.value).fill({
+    //               size: "",
+    //               textureCode: "T01",
+    //               detailCnt: 0,
+    //               eachPrice: "",
+    //               configCnt: 0,
+    //               prodCompanyCode: "C01",
+    //               specCode: "lll"
+    //             }) /* fill함수는 동일한 객체를 참조하기 때문에 배열의 모든 요소가 같은 반응성을 갖게됨 */
+    detailForm: Array.from({ length: rowCount.value }, () => ({
+      size: "",
+      textureCode: "T01",
+      detailCnt: 0,
+      eachPrice: "",
+      configCnt: 0,
+      prodCompanyCode: "C01",
+      specCode: ""
+    }))
   })
   const gridHeader = ref<gridHeaderItf[]>([
     { label: '번호', col: "1" }, 
@@ -255,7 +270,6 @@
   const specCodeList = ref<selectItem[]>([])
   const selectKey = ref(0)
   const readonly = ref(false)
-  const rowCount = ref(5)
 
   function initComponent() {
     if(history.state.searchParams != null && history.state.searchParams != 'undefined') {    
@@ -305,6 +319,31 @@
 
       selectKey.value++
     })
+  }
+
+  function setSpecCode(index: number, label: string) {
+    console.log(index, " : ", label)
+    state.detailForm[index].specCode = label
+  }
+
+  function addRow() {
+    state.detailForm.push({
+      size: "",
+      textureCode: "T01",
+      detailCnt: 0,
+      eachPrice: "",
+      configCnt: 0,
+      prodCompanyCode: "C01",
+      specCode: ""
+    })
+
+    rowCount.value++
+  }
+
+  function deleteRow() {
+    state.detailForm.pop()
+
+    rowCount.value--
   }
 
   function search() {

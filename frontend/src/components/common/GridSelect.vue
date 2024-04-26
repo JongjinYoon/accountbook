@@ -1,6 +1,6 @@
 <template>
   <select v-model="data" 
-          class="form-select"
+          class="form-select border border-0"
           :id="props.id" 
           :required="props.required"          
           :readonly="props.readonly"

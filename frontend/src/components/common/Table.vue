@@ -1,6 +1,6 @@
 <template>
   <br>
-    <table class="table table-hover">
+    <table class="table table-hover rounded-3" style="background-color: #F0F0F0">
     <thead>
       <tr>
         <th scope="col" class="text-center">

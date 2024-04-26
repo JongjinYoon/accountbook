@@ -8,16 +8,23 @@
   </div> -->
   <div v-else>
     <TopMenu v-on:setMenuCode="setMenuCode"/>
-    <div class="container-fluid">
+    <div class="container-fluid" style="background-color: #F9F9F9">
       <div class="row">
         <SideMenu v-bind:upperMenuCode="upperMenuCode" v-on:setMenuCode="setMenuCode"/>      
         <main class="col-md-9 ms-sm-auto col-lg-10 px-md-5">
           <!-- <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom px-md-2">
             <h1 class="h3"></h1>
           </div> -->
+          <nav class="mt-5" style="--bs-breadcrumb-divider: url(&#34;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='currentColor'/%3E%3C/svg%3E&#34;);" aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="#">Home</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Library</li>
+            </ol>
+          </nav>
           <router-view></router-view>
         </main>
       </div>
+      <div class="row mt-5"></div>
     </div>
   </div>    
 </template>
@@ -87,7 +94,8 @@
   }
 
   body {
-  font-size: .875rem;
+    font-size: .875rem;
+    background-color: #F5F5F5;
   }
 
   .feather {
@@ -97,16 +105,17 @@
   }
 
   .main-container {
-        background-color: #f5f8ff; /* 최상단 div 태그에 배경색 설정 */
+        background-color: #F0FFF0; /* 최상단 div 태그에 배경색 설정 */
         padding-top: 20px; /* 상단 여백 추가 */
         padding-bottom: 20px; /* 하단 여백 추가 */
+        border-radius: 30px;
     }
 
   .search-form {
       max-width: 800px;
       margin: 0 auto;
       padding: 20px;
-      background-color: #f5f8ff; /* 검색 폼 배경색 */
+      background-color: #F0FFF0; /* 검색 폼 배경색 */
       border-radius: 8px;
   }
 
