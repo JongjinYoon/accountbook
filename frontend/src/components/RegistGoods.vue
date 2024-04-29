@@ -25,6 +25,7 @@
                    :label="'바코드'" 
                    :id="'barcode'" 
                    :required="true"
+                   :readonly="true"
             />
           </div>
           <div class="col-sm-6">
@@ -35,6 +36,21 @@
                     :isAll="false" 
                     :required="true"
                     :key="selectKey"
+            />
+          </div>
+          <div class="col-sm-6">
+            <Input v-model="state.masterForm.goodsCode" 
+                   :label="'상품코드'" 
+                   :id="'goodsCode'" 
+                   :required="true"
+                   :readonly="true"
+            />
+          </div>
+          <div class="col-sm-6">
+            <Input v-model="state.masterForm.configPackage" 
+                   :label="'구성패키지'" 
+                   :id="'configPackage'" 
+                   :required="true"
             />
           </div>
         </div>
@@ -57,6 +73,7 @@
                    :id="'designCnt'" 
                    :required="true"
                    :type="'number'"
+                   :readonly="true"
             />
           </div>
           <div class="col-sm-4">
@@ -65,6 +82,7 @@
                    :id="'goodsCnt'" 
                    :required="true"
                    :type="'number'"
+                   :readonly="true"
             />
           </div>
           <div class="col-sm-4">
@@ -73,6 +91,7 @@
                    :id="'totalProdCnt'" 
                    :required="true"
                    :type="'number'"
+                   :readonly="true"
             />
           </div>
           <div class="col-sm-4">
@@ -81,6 +100,7 @@
                    :id="'totalProdPrice'" 
                    :required="true"
                    :type="'number'"
+                   :readonly="true"
             />
           </div>
           <div class="col-sm-4">
@@ -89,6 +109,7 @@
                    :id="'goodsPrice'" 
                    :required="true"
                    :type="'number'"
+                   :readonly="true"
             />
           </div>
         </div>
@@ -121,26 +142,31 @@
                            :required="true"
                 />
               </div>
-              <div class="col text-center border-bottom border-end border-secondary">
-                <GridSelect v-model="state.detailForm[index].textureCode" 
-                            :items="textureCodeList" 
-                            :id="'textureCode'" 
-                            :isAll="false" 
-                            :required="true"
-                            :key="selectKey"
+              <div class="col text-center border-bottom border-end border-secondary">                
+                <div class="col text-center border-bottom border-end border-secondary rounded-end">
+                <DropdownInput v-model="state.detailForm[index].textureCode"  
+                               :id="'textureCode'"
+                               :items="textureCodeList"
+                               :index="index"
+                               :required="true"
+                               @update="setTextureCode"
                 />
+              </div>
               </div>
               <div class="col text-center border-bottom border-end border-secondary">
                 <GridInput v-model="state.detailForm[index].detailCnt"
                            :id="'detailCnt'" 
                            :required="true"
                            :type="'number'"
+                           :placeholder="'0'"
                 />
               </div>
               <div class="col text-center border-bottom border-end border-secondary">
                 <GridInput v-model="state.detailForm[index].eachPrice" 
                            :id="'eachPrice'" 
                            :required="true"
+                           :type="'number'"
+                           :placeholder="'0'"
                 />
               </div>
               <div class="col text-center border-bottom border-end border-secondary">
@@ -148,6 +174,7 @@
                            :id="'configCnt'" 
                            :required="true"
                            :type="'number'"
+                           :placeholder="'0'"
                 />
               </div>
               <div class="col text-center border-bottom border-end border-secondary">
@@ -161,7 +188,6 @@
               </div>
               <div class="col text-center border-bottom border-end border-secondary rounded-end">
                 <DropdownInput v-model="state.detailForm[index].specCode" 
-                               :label="'제품사양'" 
                                :id="'specCode'"
                                :items="specCodeList"
                                :index="index"
@@ -195,7 +221,7 @@
 
 <script setup lang="ts">
   import { getApi, postApi } from '@/assets/ts/plugins/axios';
-  import { computed, onMounted, reactive, ref } from 'vue';
+  import { onMounted, reactive, ref, watchEffect } from 'vue';
   import { useRouter } from 'vue-router';
   import { useStore } from '@/assets/ts/plugins/store';
   import Input from './common/Input.vue';
@@ -219,19 +245,19 @@
   const router = useRouter()
   const store = useStore()
   const data = ref({})  
-  const rowCount = ref(5)
+  const rowCount = ref(3)
   const state = reactive({
     masterForm: {
       goodsName: "",
       manufactureDate: "",
       barcode: "",
-      itemCode: "I01",
+      itemCode: "I00",
+      goodsCode: "",
+      configPackage: "",
       companyCode: "C01",
-      designCnt: 0,
+      designCnt: rowCount.value,
       goodsCnt: 0,
-      totalProdCnt: computed(() => {
-        return 0
-      }),
+      totalProdCnt: 0,
       totalProdPrice: 0, 
       goodsPrice: 0,
     },
@@ -246,10 +272,10 @@
     //             }) /* fill함수는 동일한 객체를 참조하기 때문에 배열의 모든 요소가 같은 반응성을 갖게됨 */
     detailForm: Array.from({ length: rowCount.value }, () => ({
       size: "",
-      textureCode: "T01",
-      detailCnt: 0,
-      eachPrice: "",
-      configCnt: 0,
+      textureCode: "",
+      detailCnt: null as number,
+      eachPrice: null as number,
+      configCnt: null as number,
       prodCompanyCode: "C01",
       specCode: ""
     }))
@@ -270,6 +296,21 @@
   const specCodeList = ref<selectItem[]>([])
   const selectKey = ref(0)
   const readonly = ref(false)
+
+  // 반응형 데이터의 값 변경 이벤트 발생 시 처리 로직
+  watchEffect(() => {
+    state.masterForm.designCnt = rowCount.value
+
+    state.masterForm.barcode = "8802112" + state.masterForm.itemCode.slice(-2) + "0000"
+
+    state.masterForm.goodsCnt = Math.floor(state.detailForm.reduce((total, item) => Math.min(total, item.detailCnt), Infinity)/2)
+
+    state.masterForm.totalProdPrice = state.detailForm.reduce((total, item) => total + item.eachPrice, 0)
+
+    state.masterForm.goodsPrice = state.masterForm.totalProdPrice/state.masterForm.goodsCnt
+
+    state.masterForm.totalProdCnt = state.detailForm.reduce((total, item) => total + item.detailCnt, 0)
+  })
 
   function initComponent() {
     if(history.state.searchParams != null && history.state.searchParams != 'undefined') {    
@@ -322,17 +363,20 @@
   }
 
   function setSpecCode(index: number, label: string) {
-    console.log(index, " : ", label)
     state.detailForm[index].specCode = label
+  }
+
+  function setTextureCode(index: number, label: string) {
+    state.detailForm[index].textureCode = label
   }
 
   function addRow() {
     state.detailForm.push({
       size: "",
       textureCode: "T01",
-      detailCnt: 0,
-      eachPrice: "",
-      configCnt: 0,
+      detailCnt: null,
+      eachPrice: null,
+      configCnt: null,
       prodCompanyCode: "C01",
       specCode: ""
     })

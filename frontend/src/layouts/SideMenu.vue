@@ -5,7 +5,7 @@
       <hr class="my-3">
       <ul class="nav flex-column">
         <li v-for = "(item, index) in selectedMenu" :key="item.menuInfoPk" class="nav-item" @click="setSelected(index)">
-          <router-link :to="item.link" :aria-current="{'page': item.menuCode == store.state.currentMenu}" :class="{ 'nav-link': true, 'active': active == index}" @click="storeMenuCode(item.upperMenuCode ,item.menuCode)">
+          <router-link :to="item.link" :aria-current="{'page': item.menuCode == store.state.currentMenu}" :class="{ 'nav-link': true, 'active': active == index}" @click="storeMenuCode(item.upperMenuCode ,item.menuCode, item.menuName)">
             <svg class="bi"><use xlink:href="#file-earmark"/></svg>
             <span data-feather="{{ item.menuName }}"></span>
             {{ item.menuName }} 
@@ -16,12 +16,6 @@
       <div style="margin-top: 200px;">
       <hr class="my-3" sty>
       <ul class="nav flex-column mb-auto">
-        <li class="nav-item">
-          <a class="nav-link d-flex align-items-center gap-2" href="#">
-            <svg class="bi"><use xlink:href="#gear-wide-connected"/></svg>
-              Settings
-          </a>
-        </li>
         <li class="nav-item">
           <a class="nav-link d-flex align-items-center gap-2" href="#">
             <svg class="bi"><use xlink:href="#door-closed"/></svg>
@@ -130,9 +124,10 @@
         setSelected(index: number) {
           this.active = index
         },
-        storeMenuCode(upperMenuCode: String, currentMenuCode: String) {
+        storeMenuCode(upperMenuCode: String, currentMenuCode: String, menuName: String) {
           this.store.commit('setUpperMenuCode', upperMenuCode)
           this.store.commit('setCurrentMenu', currentMenuCode)
+          this.store.commit('setCurrentMenuName', menuName)
         },
         logout() {
           // 추후 로그아웃 여부 alert 추가

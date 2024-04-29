@@ -17,8 +17,9 @@
           </div> -->
           <nav class="mt-5" style="--bs-breadcrumb-divider: url(&#34;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='currentColor'/%3E%3C/svg%3E&#34;);" aria-label="breadcrumb">
             <ol class="breadcrumb">
-              <li class="breadcrumb-item"><a href="#">Home</a></li>
-              <li class="breadcrumb-item active" aria-current="page">Library</li>
+              <li class="breadcrumb-item"><router-link to="/home">Home</router-link></li>              
+              <li class="breadcrumb-item">{{ store.state.upperMenuName }}</li>
+              <li class="breadcrumb-item active" aria-current="page">{{ store.state.currentMenuName }}</li>
             </ol>
           </nav>
           <router-view></router-view>
@@ -95,7 +96,7 @@
 
   body {
     font-size: .875rem;
-    background-color: #F5F5F5;
+    background-color: #F9F9F9;
   }
 
   .feather {
@@ -105,9 +106,8 @@
   }
 
   .main-container {
-        background-color: #F0FFF0; /* 최상단 div 태그에 배경색 설정 */
-        padding-top: 20px; /* 상단 여백 추가 */
-        padding-bottom: 20px; /* 하단 여백 추가 */
+        background-color: #c1c35917; /* 최상단 div 태그에 배경색 설정 */
+        padding: 16px;
         border-radius: 30px;
     }
 
@@ -115,7 +115,6 @@
       max-width: 800px;
       margin: 0 auto;
       padding: 20px;
-      background-color: #F0FFF0; /* 검색 폼 배경색 */
       border-radius: 8px;
   }
 

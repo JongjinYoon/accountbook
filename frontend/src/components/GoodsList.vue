@@ -29,7 +29,7 @@
       </div>
     </div>
   </div>
-  <div class="vh-75 w-100 p-3">
+  <div class="vh-75 w-100">
     <Table :list="list" :header="header" :key="tkey" :rowCount="rowCount" />
     <Pagination :items="items" v-on:setViewList="setViewList" :key="tkey"/>
   </div>

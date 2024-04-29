@@ -43,7 +43,7 @@
       </div>
     </div>
   </div>
-  <div class="vh-75 w-100 p-3">
+  <div class="vh-75 w-100">
     <ParamTable :list="list"
                 :link="'/etc/registCode'" 
                 :searchParams="searchParams" 

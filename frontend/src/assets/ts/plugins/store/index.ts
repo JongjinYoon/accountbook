@@ -6,7 +6,9 @@ export interface State {
     userId: number
     routeName: string
     upperMenuCode: string
+    upperMenuName: string
     currentMenu: string
+    currentMenuName: string
     isRouteBack: boolean
 }
 
@@ -19,7 +21,9 @@ export default createStore<State>({
       userId: 0,
       routeName: 's',
       upperMenuCode: 'T01',
-      currentMenu:'L11',
+      upperMenuName: '매입관리',
+      currentMenu: 'L11',
+      currentMenuName: '매입등록',
       isRouteBack: false
     };
   },
@@ -33,8 +37,14 @@ export default createStore<State>({
     setUpperMenuCode(state, upperMenuCode: any) {
       state.upperMenuCode = upperMenuCode
     },
+    setUpperMenuName(state, upperMenuName: any) {
+      state.upperMenuName = upperMenuName
+    },
     setCurrentMenu(state, currentMenu: any) {
       state.currentMenu = currentMenu
+    },
+    setCurrentMenuName(state, currentMenuName: any) {
+      state.currentMenuName = currentMenuName
     },
     setIsRouteBack(state, isRouteBack: boolean): any {
       state.isRouteBack = isRouteBack
@@ -44,7 +54,7 @@ export default createStore<State>({
   },
   plugins: [
     createPersistedState({
-      paths: ['userId', 'currentMenu', 'upperMenuCode']
+      paths: ['userId', 'currentMenu','upperMenuName', 'upperMenuCode', 'currentMenuName']
     })
   ]
 });

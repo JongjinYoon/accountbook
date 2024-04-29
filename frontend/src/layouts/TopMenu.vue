@@ -9,7 +9,7 @@
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <li v-for = "(item, index) in items" :key="item.menuInfoPk" class="nav-item" @click="setSelected(index)">
-                            <a :class="{ 'nav-link': true, 'active': selected == index}" @click="setMenuCode(item.menuCode)" href="#">{{ item.menuName }}</a>
+                            <a :class="{ 'nav-link': true, 'active': selected == index}" @click="setMenuCode(item.menuCode, item.menuName)" href="#">{{ item.menuName }}</a>
                         </li>
                     </ul>
                 </div>
@@ -22,6 +22,7 @@
     import { defineComponent } from 'vue';
     import axios from "axios";
     import svgIcon from '@/layouts/svgIcon.vue'
+    import store from '@/assets/ts/plugins/store';
 
     interface menu {
         menuInfoPk: number,
@@ -47,8 +48,10 @@
             setSelected(index: number) {
                 this.selected = index
             },
-            setMenuCode(menuCode: String) {
-                this.$emit('setMenuCode', menuCode); 
+            setMenuCode(menuCode: String, menuName: String) {
+                store.commit('setUpperMenuName', menuName)
+                store.commit('setCurrentMenuName', "")
+                this.$emit('setMenuCode', menuCode)
             }
         },
         mounted() {

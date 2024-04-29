@@ -33,8 +33,7 @@
       default: ""
     },
     placeholder:{
-      type: String,
-      default: ""
+      type: String, Number
     },
     required:{
       type: Boolean,
