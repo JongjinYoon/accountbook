@@ -1,4 +1,4 @@
-package com.account.accountbook.entity;
+package com.account.accountbook.entity.common;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -14,19 +14,31 @@ import lombok.ToString;
 @Setter
 @Entity
 @ToString
-@Table(name = "user_tb")
-public class User {
+@Table(name = "menu_info")
+public class MenuInfo {
   
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  @Column(name = "user_tb_pk")
-  private int userTbPk;
+  @Column(name = "menu_info_pk")
+  private int menuInfoPk;
+
+  @Column(name = "type", length = 11)
+  private int type;
+
+  @Column(name = "menu_name", length = 100)
+  private String menuName;
+
+  @Column(name = "upper_menu_code", length = 100)
+  private String upperMenuCode;
+
+  @Column(name = "menu_code", length = 100)
+  private String menuCode;
+
+  @Column(name = "link", length = 100)
+  private String link;
 
   @Column(name = "user_id", length = 100)
   private String userId;
-
-  @Column(name = "user_pwd", length = 100)
-  private String userPwd;
 
   @Column(name = "user_name", length = 100)
   private String userName;

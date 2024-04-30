@@ -1,8 +1,8 @@
-package com.account.accountbook.dto;
+package com.account.accountbook.dto.common;
 
 import org.modelmapper.ModelMapper;
 
-import com.account.accountbook.entity.User;
+import com.account.accountbook.entity.common.User;
 
 import lombok.Getter;
 import lombok.Setter;

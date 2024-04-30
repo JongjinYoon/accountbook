@@ -1,4 +1,4 @@
-package com.account.accountbook.entity;
+package com.account.accountbook.entity.common;
 
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 

@@ -1,4 +1,4 @@
-package com.account.accountbook.service;
+package com.account.accountbook.service.common;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -7,9 +7,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.account.accountbook.dto.MenuInfoDto;
-import com.account.accountbook.entity.MenuInfo;
-import com.account.accountbook.repository.MenuInfoRepository;
+import com.account.accountbook.dto.common.MenuInfoDto;
+import com.account.accountbook.entity.common.MenuInfo;
+import com.account.accountbook.repository.common.MenuInfoRepository;
 
 import lombok.RequiredArgsConstructor;
 

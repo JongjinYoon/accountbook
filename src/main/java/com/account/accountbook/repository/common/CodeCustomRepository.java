@@ -1,9 +1,9 @@
-package com.account.accountbook.repository;
+package com.account.accountbook.repository.common;
 
 import java.util.HashMap;
 import java.util.List;
 
-import com.account.accountbook.entity.Code;
+import com.account.accountbook.entity.common.Code;
 
 public interface CodeCustomRepository {    
 

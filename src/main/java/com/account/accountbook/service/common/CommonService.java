@@ -1,4 +1,4 @@
-package com.account.accountbook.service;
+package com.account.accountbook.service.common;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -6,16 +6,11 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
-import org.springframework.orm.jpa.JpaSystemException;
 import org.springframework.stereotype.Service;
 
-import com.account.accountbook.dto.CodeDto;
-import com.account.accountbook.dto.GoodsDto;
-import com.account.accountbook.entity.Code;
-import com.account.accountbook.entity.Goods;
-import com.account.accountbook.repository.CodeRepository;
-import com.account.accountbook.repository.GoodsRepository;
-import com.querydsl.jpa.JPAExpressions;
+import com.account.accountbook.dto.common.CodeDto;
+import com.account.accountbook.entity.common.Code;
+import com.account.accountbook.repository.common.CodeRepository;
 
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;

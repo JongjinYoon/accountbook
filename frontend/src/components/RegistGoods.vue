@@ -247,10 +247,11 @@
   const store = useStore()
   const data = ref({})  
   const rowCount = ref(3)
+  const today = new Date()
   const state = reactive({
     masterForm: {
       goodsName: "",
-      manufactureDate: "",
+      manufactureDate: today.getFullYear() + "." + String(today.getMonth() + 1).padStart(2, '0'),
       barcode: 0,
       productCode: "P00",
       goodsCode: "",
@@ -272,6 +273,7 @@
     //               specCode: "lll"
     //             }) /* fill함수는 동일한 객체를 참조하기 때문에 배열의 모든 요소가 같은 반응성을 갖게됨 */
     detailForm: Array.from({ length: rowCount.value }, () => ({
+      goodsDetailCode: "",
       size: "",
       textureCode: "",
       detailCnt: null as number,
@@ -301,9 +303,11 @@
 
   // 반응형 데이터의 값 변경 이벤트 발생 시 처리 로직
   watchEffect(() => {
+    state.masterForm.goodsCode = "M" + state.masterForm.manufactureDate.replace(/\./g, "") + state.masterForm.productCode + barcodeSeq.value
+
     state.masterForm.designCnt = rowCount.value
 
-    state.masterForm.barcode = Number("8802112" + state.masterForm.productCode.slice(-2) +  barcodeSeq.value)
+    state.masterForm.barcode = Number("8802112" + state.masterForm.productCode.slice(-2) + barcodeSeq.value)
 
     state.masterForm.goodsCnt = Math.floor(state.detailForm.reduce((total, item) => Math.min(total, item.detailCnt), Infinity)/2)
 
@@ -384,6 +388,7 @@
 
   function addRow() {
     state.detailForm.push({
+      goodsDetailCode: "",
       size: "",
       textureCode: "T01",
       detailCnt: null,

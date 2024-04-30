@@ -1,10 +1,10 @@
-package com.account.accountbook.dto;
+package com.account.accountbook.dto.common;
 
 import java.security.Timestamp;
 
 import org.modelmapper.ModelMapper;
 
-import com.account.accountbook.entity.Code;
+import com.account.accountbook.entity.common.Code;
 
 import lombok.Getter;
 import lombok.Setter;

@@ -44,7 +44,7 @@ tasks.named('test') {
 }
 
 //Querydsl Q Class 생성 위치
-def generated = 'src/main/generated'
+def generated = '/src/main/generated'
 
 //Querydsl Q Class 생성 위치 지정
 tasks.withType(JavaCompile) {

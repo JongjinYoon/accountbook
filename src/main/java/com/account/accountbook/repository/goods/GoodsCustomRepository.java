@@ -1,9 +1,9 @@
-package com.account.accountbook.repository;
+package com.account.accountbook.repository.goods;
 
 import java.util.HashMap;
 import java.util.List;
 
-import com.account.accountbook.dto.GoodsDto;
+import com.account.accountbook.dto.goods.GoodsDto;
 
 public interface GoodsCustomRepository {    
 

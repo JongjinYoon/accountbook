@@ -1,4 +1,4 @@
-package com.account.accountbook.controller;
+package com.account.accountbook.controller.common;
 
 import java.util.List;
 
@@ -8,8 +8,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.account.accountbook.dto.MenuInfoDto;
-import com.account.accountbook.service.MainService;
+import com.account.accountbook.dto.common.MenuInfoDto;
+import com.account.accountbook.service.common.MainService;
 
 @RestController
 @RequestMapping(value = "/main")

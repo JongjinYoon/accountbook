@@ -1,10 +1,10 @@
-package com.account.accountbook.dto;
+package com.account.accountbook.dto.goods;
 
 import java.security.Timestamp;
 
 import org.modelmapper.ModelMapper;
 
-import com.account.accountbook.entity.Goods;
+import com.account.accountbook.entity.goods.Goods;
 import com.querydsl.core.Tuple;
 
 import lombok.AllArgsConstructor;

@@ -1,4 +1,4 @@
-package com.account.accountbook.entity;
+package com.account.accountbook.entity.common;
 
 
 import java.sql.Timestamp;

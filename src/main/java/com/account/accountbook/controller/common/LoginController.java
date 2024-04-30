@@ -1,4 +1,4 @@
-package com.account.accountbook.controller;
+package com.account.accountbook.controller.common;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -11,9 +11,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
-import com.account.accountbook.entity.User;
-import com.account.accountbook.service.JwtService;
-import com.account.accountbook.service.LoginService;
+import com.account.accountbook.entity.common.User;
+import com.account.accountbook.service.common.JwtService;
+import com.account.accountbook.service.common.LoginService;
 
 import io.jsonwebtoken.Claims;
 import jakarta.servlet.http.Cookie;
