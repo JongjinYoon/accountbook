@@ -47,6 +47,13 @@ public class GoodsController {
         List<GoodsDto> goodsList = goodsService.getList(params);
         return new ResponseEntity<>(goodsList, HttpStatus.OK);
     }
+
+    @SuppressWarnings("rawtypes")
+    @GetMapping("/getBarcodeSeq")
+    public ResponseEntity getBarcodeSeq(@RequestParam("productCode") String productCode) {
+        String getBarcodeSeq = goodsService.getBarcodeSeq(productCode);
+        return new ResponseEntity<>(getBarcodeSeq, HttpStatus.OK);
+    }
     
 
     @PostMapping("/regist")

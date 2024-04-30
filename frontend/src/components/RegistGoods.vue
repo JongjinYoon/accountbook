@@ -36,6 +36,7 @@
                     :isAll="false" 
                     :required="true"
                     :key="selectKey"
+                    @change="getBarcodeSeq"
             />
           </div>
           <div class="col-sm-6">
@@ -250,7 +251,7 @@
     masterForm: {
       goodsName: "",
       manufactureDate: "",
-      barcode: "",
+      barcode: 0,
       productCode: "P00",
       goodsCode: "",
       configPackage: "",
@@ -294,6 +295,7 @@
   const companyCodeList = ref<selectItem[]>([])
   const textureCodeList = ref<selectItem[]>([])
   const specCodeList = ref<selectItem[]>([])
+  const barcodeSeq = ref("")
   const selectKey = ref(0)
   const readonly = ref(false)
 
@@ -301,7 +303,7 @@
   watchEffect(() => {
     state.masterForm.designCnt = rowCount.value
 
-    state.masterForm.barcode = "8802112" + state.masterForm.productCode.slice(-2) + "0000"
+    state.masterForm.barcode = Number("8802112" + state.masterForm.productCode.slice(-2) +  barcodeSeq.value)
 
     state.masterForm.goodsCnt = Math.floor(state.detailForm.reduce((total, item) => Math.min(total, item.detailCnt), Infinity)/2)
 
@@ -328,6 +330,8 @@
     getTextureCode()
 
     getSpecCode()
+
+    getBarcodeSeq()
   }
 
   function getProductCode() {
@@ -359,6 +363,14 @@
       specCodeList.value = common.setSelectItems(res.data)
 
       selectKey.value++
+    })
+  }
+
+  function getBarcodeSeq() {
+    getApi("/goods/getBarcodeSeq", { productCode: state.masterForm.productCode }).then((res) => {     
+      barcodeSeq.value = res.data
+      console.log("productCode : ", Number(state.masterForm.productCode.slice(-2)))
+      console.log("barcodeSeq : ", Number(barcodeSeq.value))
     })
   }
 

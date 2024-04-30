@@ -71,7 +71,6 @@ public class CommonController {
     @SuppressWarnings("rawtypes")
     @GetMapping("/getUpperCode")
     public ResponseEntity getUpperCode(@RequestParam("upperCode") String upperCode) {
-        System.out.println("upperCode : " + upperCode);
         List<CodeDto> upperCodeList = commonService.getUpperCode(upperCode);
 
         return new ResponseEntity<>(upperCodeList, HttpStatus.OK);

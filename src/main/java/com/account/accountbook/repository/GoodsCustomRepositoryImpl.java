@@ -23,11 +23,11 @@ import lombok.RequiredArgsConstructor;
 public class GoodsCustomRepositoryImpl implements GoodsCustomRepository {
     
     private final JPAQueryFactory jpaQueryFactory;
+    QGoods goods = QGoods.goods;
+    QCode code = QCode.code1;
 
     @Override
     public List<GoodsDto> getGoodsList(HashMap<String, String> params) {
-        QGoods goods = QGoods.goods;
-        QCode code = QCode.code1;
         Predicate goodsNamePredicate = QUtils.contains(QGoods.goods.goodsName, params.get("goodsName"));
         Predicate manufactureDatePredicate = QUtils.contains(QGoods.goods.manufactureDate, params.get("manufactureDate"));
 
@@ -53,9 +53,18 @@ public class GoodsCustomRepositoryImpl implements GoodsCustomRepository {
                             goods.totalProdPrice
                     ))
             .from(goods)
-            .where(goodsNamePredicate, manufactureDatePredicate)
+            .where(goodsNamePredicate, manufactureDatePredicate, goods.useYn.eq("Y"))
             .fetch();
 
+        return result;
+    }
+
+    @Override
+    public Long getBarcodeSeq(String productCode) {
+        Long result = jpaQueryFactory.select(goods.barcode.max())
+            .from(goods)
+            .where(goods.productCode.eq(productCode))
+            .fetchFirst();
         return result;
     }
 }
