@@ -9,8 +9,6 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EntityListeners;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.Getter;
@@ -27,37 +25,45 @@ import lombok.ToString;
 public class Goods {  
 
   @Id
-  @GeneratedValue(strategy = GenerationType.IDENTITY)
-  @Column(name = "goods_tb_pk")
-  private int goodsTbPk;
+  @Column(name = "goods_code")
+  private String goodsCode;
 
-  @Column(name = "goods_name", length = 100)
+  @Column(name = "goods_name")
   public String goodsName;
 
-  @Column(name = "manufacture_date", length = 100)
+  @Column(name = "manufacture_date")
   private String manufactureDate;
 
-  @Column(name = "manufacture_country", length = 100)
-  private String manufactureCountry;
+  @Column(name = "barcode")
+  private Long barcode;
+  
+  @Column(name = "product_code")
+  private String productCode;
+  
+  @Column(name = "config_package")
+  private String configPackage;
+  
+  @Column(name = "main_company_code")
+  private String mainCompanyCode;
+  
+  @Column(name = "design_cnt")
+  private int designCnt;
+  
+  @Column(name = "goods_cnt")
+  private int goodsCnt;
+  
+  @Column(name = "total_prod_cnt")
+  private int totalProdCnt;
+  
+  @Column(name = "total_prod_price")
+  private int totalProdPrice;
+  
+  @Column(name = "goods_price")
+  private int goodsPrice;
+  
+  @Column(name = "use_yn")
+  private String useYn;
 
-  @Column(name = "texture", length = 100)
-  private String texture;
-  
-  @Column(name = "parts", length = 100)
-  private String parts;
-  
-  @Column(name = "barcode", length = 100)
-  private String barcode;
-  
-  @Column(name = "calculate_price", length = 100)
-  private String calculatePrice;
-  
-  @Column(name = "business_commission", length = 100)
-  private String businessCommission;
-  
-  @Column(name = "sales_price", length = 100)
-  private String salesPrice;
-  
   @CreatedDate
   @Column(name = "create_date", length = 100)
   private Timestamp createDate;
@@ -94,18 +100,18 @@ public class Goods {
 //     this.modifyUser = modifyUser;
 //   }
 
-  public Goods(String goodsName, String manufactureDate, String manufactureCountry, String texture, String parts, String barcode,
-  String calculatePrice, String businessCommission, String salesPrice, String createUser, String modifyUser) {
-    this.goodsName = goodsName;
-    this.manufactureDate = manufactureDate;
-    this.manufactureCountry = manufactureCountry;
-    this.texture = texture;
-    this.parts = parts;
-    this.barcode = barcode;
-    this.calculatePrice = calculatePrice;
-    this.businessCommission = businessCommission;
-    this.salesPrice = salesPrice;
-    this.createUser = createUser;
-    this.modifyUser = modifyUser;
-  }
+  // public Goods(String goodsName, String manufactureDate, String manufactureCountry, String texture, String parts, String barcode,
+  // String calculatePrice, String businessCommission, String salesPrice, String createUser, String modifyUser) {
+  //   this.goodsName = goodsName;
+  //   this.manufactureDate = manufactureDate;
+  //   this.manufactureCountry = manufactureCountry;
+  //   this.texture = texture;
+  //   this.parts = parts;
+  //   this.barcode = barcode;
+  //   this.calculatePrice = calculatePrice;
+  //   this.businessCommission = businessCommission;
+  //   this.salesPrice = salesPrice;
+  //   this.createUser = createUser;
+  //   this.modifyUser = modifyUser;
+  // }
 }

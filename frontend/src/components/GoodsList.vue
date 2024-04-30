@@ -11,7 +11,7 @@
               <Input v-model="state.form.manufactureDate" :label="'제조연월'"/>
             </div>
             <div class="col-md-3">
-              <Input v-model="state.form.texture" :label="'재질'"/>
+              <Input v-model="state.form.configPackage" :label="'재질'"/>
             </div>
           </div>
           <div class="row justify-content-end">
@@ -49,15 +49,15 @@
     import RouterButton from './common/RouterButton.vue';
   
     interface Item {
+      goodsCode: string,
       goodsName: string,
       manufactureDate: string,
-      manufactureCountry: string,
-      texture: string,
-      parts: string,
-      barcode: string,
-      calculatePrice: string,
-      businessCommission: string,
-      salesPrice: string
+      productCodeName: string,
+      configPackage: string,
+      mainCompanyCodeName: string,
+      designCnt: string,
+      totalProdCnt: string,
+      totalProdPrice: string
     }
   
     interface Header {
@@ -69,7 +69,7 @@
       form: {
         goodsName:"",
         manufactureDate:"",
-        texture:""
+        configPackage:""
       }
     })
     
@@ -78,13 +78,12 @@
     const header = ref<Header[]>([
       {key: "goodsName", value: "상품명"},
       {key: "manufactureDate", value: "제조연월"},
-      {key: "manufactureCountry", value: "제조국"},
-      {key: "texture", value: "재질"},
-      {key: "parts", value: "구성(pcs)"},
-      {key: "barcode", value: "바코드"},
-      {key: "calculatePrice", value: "계산가"},
-      {key: "businessCommission", value: "수수료"},
-      {key: "salesPrice", value: "판매가"}
+      {key: "productCodeName", value: "제품구분"},
+      {key: "configPackage", value: "구성 패키지"},
+      {key: "mainCompanyCodeName", value: "메인업체"},
+      {key: "designCnt", value: "디자인 수"},
+      {key: "totalProdCnt", value: "총 제작 수량"},
+      {key: "totalProdPrice", value: "총 제작 단가"}
     ])
     const rowCount = ref(0)
     const tkey = ref(0)
@@ -102,7 +101,7 @@
 
       getApi("/goods/getList", state.form).then((res) => {
         items.value.splice(0)
-
+        console.log(res.data)
         items.value = res.data
 
         rowCount.value = items.value.length

@@ -29,10 +29,10 @@
             />
           </div>
           <div class="col-sm-6">
-            <Select v-model="state.masterForm.itemCode" 
-                    :items="itemCodeList" 
+            <Select v-model="state.masterForm.productCode" 
+                    :items="productCodeList" 
                     :label="'제품구분'" 
-                    :id="'itemCode'" 
+                    :id="'productCode'" 
                     :isAll="false" 
                     :required="true"
                     :key="selectKey"
@@ -58,10 +58,10 @@
         <div class="my-3 row g-3 col-lg-8">
           <h4 class="mb-1">제작 업체 정보</h4> 
           <div class="col-sm-4">
-            <Select v-model="state.masterForm.companyCode" 
+            <Select v-model="state.masterForm.mainCompanyCode" 
                     :items="companyCodeList" 
                     :label="'메인업체'" 
-                    :id="'companyCode'" 
+                    :id="'mainCompanyCode'" 
                     :isAll="false" 
                     :required="true"
                     :key="selectKey"
@@ -251,10 +251,10 @@
       goodsName: "",
       manufactureDate: "",
       barcode: "",
-      itemCode: "I00",
+      productCode: "P00",
       goodsCode: "",
       configPackage: "",
-      companyCode: "C01",
+      mainCompanyCode: "C01",
       designCnt: rowCount.value,
       goodsCnt: 0,
       totalProdCnt: 0,
@@ -290,7 +290,7 @@
     { label: '제작업체'}, 
     { label: '제작사양'}
   ])
-  const itemCodeList = ref<selectItem[]>([])
+  const productCodeList = ref<selectItem[]>([])
   const companyCodeList = ref<selectItem[]>([])
   const textureCodeList = ref<selectItem[]>([])
   const specCodeList = ref<selectItem[]>([])
@@ -301,7 +301,7 @@
   watchEffect(() => {
     state.masterForm.designCnt = rowCount.value
 
-    state.masterForm.barcode = "8802112" + state.masterForm.itemCode.slice(-2) + "0000"
+    state.masterForm.barcode = "8802112" + state.masterForm.productCode.slice(-2) + "0000"
 
     state.masterForm.goodsCnt = Math.floor(state.detailForm.reduce((total, item) => Math.min(total, item.detailCnt), Infinity)/2)
 
@@ -321,7 +321,7 @@
       search()
     }
     
-    getItemCode()
+    getProductCode()
 
     getCompanyCode()
 
@@ -330,9 +330,9 @@
     getSpecCode()
   }
 
-  function getItemCode() {
-    getApi("/common/getUpperCode", { upperCode: "ITEM" }).then((res) => {     
-      itemCodeList.value = common.setSelectItems(res.data)
+  function getProductCode() {
+    getApi("/common/getUpperCode", { upperCode: "PRODUCT" }).then((res) => {     
+      productCodeList.value = common.setSelectItems(res.data)
 
       selectKey.value++
     })

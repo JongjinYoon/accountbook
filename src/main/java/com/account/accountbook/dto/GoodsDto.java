@@ -5,33 +5,48 @@ import java.security.Timestamp;
 import org.modelmapper.ModelMapper;
 
 import com.account.accountbook.entity.Goods;
+import com.querydsl.core.Tuple;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class GoodsDto {
     
-  private int goodsTbPk;
+  private String goodsCode;
 
   private String goodsName;
 
   private String manufactureDate;
 
-  private String manufactureCountry;
+  private Long barcode;
+  
+  private String productCode;
 
-  private String texture;
+  private String productCodeName;
   
-  private String parts;
+  private String configPackage;
   
-  private String barcode;
-  
-  private String calculatePrice;
-  
-  private String businessCommission;
-  
-  private String salesPrice;
+  private String mainCompanyCode;
+
+  private String mainCompanyCodeName;
+
+  private int designCnt;
+
+  private int goodsCnt;
+
+  private int totalProdCnt;
+
+  private int totalProdPrice;
+
+  private int goodsPrice;
+
+  private String useYn;
   
   private Timestamp createDate;
   
@@ -39,11 +54,15 @@ public class GoodsDto {
   
   private Timestamp modifyDate;
   
-  private String modifyUser;  
-  
+  private String modifyUser;
+
   private static ModelMapper modelMapper = new ModelMapper();
 
   public static GoodsDto of(Goods goods) {
+    return modelMapper.map(goods, GoodsDto.class);
+  }
+
+  public static GoodsDto of(Tuple goods) {
     return modelMapper.map(goods, GoodsDto.class);
   }
 }
