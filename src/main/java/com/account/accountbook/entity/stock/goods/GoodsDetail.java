@@ -1,9 +1,5 @@
 package com.account.accountbook.entity.stock.goods;
 
-import java.sql.Timestamp;
-
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import com.account.accountbook.entity.common.BaseEntity;

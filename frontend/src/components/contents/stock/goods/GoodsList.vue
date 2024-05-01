@@ -30,8 +30,15 @@
     </div>
   </div>
   <div class="vh-75 w-100">
-    <Table :list="list" :header="header" :key="tkey" :rowCount="rowCount" />
-    <Pagination :items="items" v-on:setViewList="setViewList" :key="tkey"/>
+    <Table :list="list"
+           :link="'/stock/registGoods'" 
+           :searchParams="searchParams" 
+           :header="header" 
+           :rowCount="rowCount" 
+    />
+    <Pagination :items="items" 
+                v-on:setViewList="setViewList" 
+    />
   </div>
   </template>
   
@@ -86,27 +93,23 @@
       {key: "totalProdPrice", value: "총 제작 단가"}
     ])
     const rowCount = ref(0)
-    const tkey = ref(0)
-    const pkey = ref(0)
+    const searchParams: Array<string> = ['goodsCode']  
   
     function setViewList(viewList: Array<Item>) {
       list.value.splice(0)
+      
       list.value = viewList
-      list.value = common.setTable(header.value, list.value)
-      tkey.value = tkey.value++
     }  
     
     function search() {
       state.form = common.sessionStorageInit(state.form)
 
-      getApi("/goods/getList", state.form).then((res) => {
+      getApi("/stock/goods/getList", state.form).then((res) => {
         items.value.splice(0)
-        console.log(res.data)
+
         items.value = res.data
 
         rowCount.value = items.value.length
-
-        pkey.value = pkey.value++
       })
     }
 

@@ -24,7 +24,7 @@
                   @click="setCheckBox(index)"
           >
         </td>
-        <td v-for="(value, key) in item" :key="key">{{ value }}</td>
+        <td v-for="(value, key) in item" :key="key" @click="routerLink(index)">{{ value }}</td>
       </tr>      
     </tbody>
   </table> 
@@ -37,6 +37,7 @@
 <script setup lang="ts">
   import { PropType, computed, onMounted, ref, watch } from 'vue';
   import _ from 'lodash'
+  import { RouteLocationRaw, useRouter } from 'vue-router';
 
   interface item {
     [key: string]: number | string | boolean
@@ -45,6 +46,8 @@
   const props = defineProps({
     list: Array as PropType<item[]>,
     header: Object,
+    searchParams: Array as PropType<string[]>,
+    link: String,
     rowCount: Number
   })
 
@@ -52,6 +55,7 @@
     'setCheckBox'
   ])
 
+  const router = useRouter();
   const items = ref<item[]>([])
   const keys = ref<string[]>([])
   const checkedlist = ref<item[]>([])
@@ -71,6 +75,12 @@
     for(let j = 0; j < props.list.length; j++) {
       items.value.push(_.pick(props.list[j], keys.value)) 
     }
+  }
+
+  function routerLink(index: number) {  
+    console.log("list : ",props.list[index]) 
+    console.log("searchParams : ", props.searchParams)  
+    router.push({path: props.link, state: { searchParams: JSON.stringify(_.pick(props.list[index], props.searchParams))} } as RouteLocationRaw) 
   }
 
   function setCheckBox(index: number) {

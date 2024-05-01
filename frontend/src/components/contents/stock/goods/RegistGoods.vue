@@ -145,7 +145,7 @@
               </div>
               <div class="col text-center border-bottom border-end border-secondary">                
                 <div class="col text-center border-bottom border-end border-secondary rounded-end">
-                <DropdownInput v-model="state.detailForm[index].textureCode"  
+                <DropdownInput v-model="state.detailForm[index].texture"  
                                :id="'textureCode'"
                                :items="textureCodeList"
                                :index="index"
@@ -179,9 +179,9 @@
                 />
               </div>
               <div class="col text-center border-bottom border-end border-secondary">
-                <GridSelect v-model="state.detailForm[index].prodCompanyCode" 
+                <GridSelect v-model="state.detailForm[index].subCompanyCode" 
                             :items="companyCodeList" 
-                            :id="'prodCompanyCode'" 
+                            :id="'subCompanyCode'" 
                             :isAll="false" 
                             :required="true"
                             :key="selectKey"
@@ -275,11 +275,11 @@
     detailForm: Array.from({ length: rowCount.value }, () => ({
       goodsDetailCode: "",
       size: "",
-      textureCode: "",
+      texture: "",
       detailCnt: null as number,
       eachPrice: null as number,
       configCnt: null as number,
-      prodCompanyCode: "C01",
+      subCompanyCode: "C01",
       specCode: ""
     }))
   })
@@ -341,40 +341,30 @@
   function getProductCode() {
     getApi("/common/getUpperCode", { upperCode: "PRODUCT" }).then((res) => {     
       productCodeList.value = common.setSelectItems(res.data)
-
-      selectKey.value++
     })
   }
 
   function getCompanyCode() {
     getApi("/common/getUpperCode", { upperCode: "COMPANY" }).then((res) => {     
       companyCodeList.value = common.setSelectItems(res.data)
-
-      selectKey.value++
     })
   }
 
   function getTextureCode() {
     getApi("/common/getUpperCode", { upperCode: "TEXTURE" }).then((res) => {     
       textureCodeList.value = common.setSelectItems(res.data)
-
-      selectKey.value++
     })
   }
 
   function getSpecCode() {
     getApi("/common/getUpperCode", { upperCode: "SPEC" }).then((res) => {     
       specCodeList.value = common.setSelectItems(res.data)
-
-      selectKey.value++
     })
   }
 
   function getBarcodeSeq() {
-    getApi("/goods/getBarcodeSeq", { productCode: state.masterForm.productCode }).then((res) => {     
+    getApi("/stock/goods/getBarcodeSeq", { productCode: state.masterForm.productCode }).then((res) => {     
       barcodeSeq.value = res.data
-      console.log("productCode : ", Number(state.masterForm.productCode.slice(-2)))
-      console.log("barcodeSeq : ", Number(barcodeSeq.value))
     })
   }
 
@@ -383,18 +373,18 @@
   }
 
   function setTextureCode(index: number, label: string) {
-    state.detailForm[index].textureCode = label
+    state.detailForm[index].texture = label
   }
 
   function addRow() {
     state.detailForm.push({
       goodsDetailCode: "",
       size: "",
-      textureCode: "T01",
+      texture: "T01",
       detailCnt: null,
       eachPrice: null,
       configCnt: null,
-      prodCompanyCode: "C01",
+      subCompanyCode: "C01",
       specCode: ""
     })
 
@@ -408,21 +398,13 @@
   }
 
   function search() {
-    getApi("/common/getCodeDetail", data.value).then((res) => {
-      // state.form.upperCode = res.data.upperCode
-
-      // state.form.codeName = res.data.codeName
-
-      // state.form.code = res.data.code
-
-      // state.form.useYn = res.data.useYn
-
-      // state.form.sort = res.data.sort
+    getApi("/stock/goods/getGoodsDetail", data.value).then((res) => {
+      console.log(res.data)
     })
   }
 
   function save() {
-    postApi("/common/registCode", state.masterForm)
+    postApi("/stock/goods/regist", state)
   }
 
   function deleteData() {
@@ -438,6 +420,13 @@
   }
 
   onMounted(() => {
+    if(history.state.searchParams != null && history.state.searchParams != 'undefined') {    
+      data.value = JSON.parse(history.state.searchParams)
+      readonly.value = true
+
+      search()
+    }
+
     initComponent()
   })
 </script>

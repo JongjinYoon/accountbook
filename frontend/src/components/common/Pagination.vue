@@ -27,10 +27,10 @@
 </script>
 
 <script setup lang="ts">
-  import { defineProps, onMounted, ref, watch } from 'vue' 
+  import { PropType, defineProps, onMounted, ref, watch } from 'vue' 
 
   const props = defineProps({
-    items: Object,
+    items: Array as PropType<item[]>,
   })
 
   const emit = defineEmits([
@@ -48,7 +48,6 @@
   const isNextDisabled  = ref(totalPage.value < 11 ? true : false)           // 뒤로 버튼 활성화 여부 (true: 비활성화, false: 활성화)
   const startPage       = ref(1)                                             // 시작페이지
   const active          = ref(1)                                             // 활성화 페이지
-  const viewList        = ref<item[]>([])                                    // 한 페이지에 보일 데이터 배열
 
   function setPage() {
     listCount.value = 10
@@ -62,24 +61,24 @@
 
   function goPage(selectedPage: number, activePage: number) {
     active.value = activePage // 버튼 활성화
-    viewList.value.splice(0)
+    const viewList: item[] = [] // 한 페이지에 보일 데이터 배열, 객체 요소는 변경되어도 반응성을 잃어버리기 때문에 함수 내에서 재선언
     
     let lastPage = Math.ceil(props.items.length/10)
-    
+
     if(selectedPage == lastPage) { // 마지막 페이지
       let index = props.items.length%listCount.value == 0 ? props.items.length - listCount.value : Math.floor(props.items.length/listCount.value)*listCount.value // 이전페이지까지의 데이터 개수
       let endArr = props.items.length
       
       for(index; index < endArr; index++) {
-        viewList.value.push(props.items[index])
+        viewList.push(props.items[index])
       }
     } else {
       for(let i = listCount.value; i > 0; i--) {
-        viewList.value.push(props.items[(selectedPage*listCount.value) - i])
+        viewList.push(props.items[(selectedPage*listCount.value) - i])
       }    
     }
-
-    emit('setViewList', viewList.value)
+    
+    emit('setViewList', viewList)
   }
 
   function goPre() {

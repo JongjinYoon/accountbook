@@ -11,7 +11,6 @@
                       :id="'upperCode'" 
                       :isAll="false" 
                       :required="true" 
-                      :key="selectKey" 
                       @change="search"
               />
             </div>
@@ -48,12 +47,10 @@
                 :link="'/etc/registCode'" 
                 :searchParams="searchParams" 
                 :header="header" 
-                :rowCount="rowCount"
-                :key="tableKey"                
+                :rowCount="rowCount"         
                 v-on:setCheckBox="setCheckBox"
     />
     <Pagination :items="items" 
-                :key="pageKey"
                 v-on:setViewList="setViewList" 
     />
   </div>
@@ -110,9 +107,6 @@
     {key: "owner", value: "사용자"},
     {key: "useYn", value: "사용여부"}
   ])
-  const tableKey = ref(0)
-  const pageKey = ref(0)  
-  const selectKey = ref(0)
   const rowCount = ref(0)
   const upperCodeList = ref<selectItem[]>([])
   const searchParams: Array<string> = ['upperCode', 'code']  
@@ -122,9 +116,6 @@
 
     list.value = viewList
 
-    list.value = common.setTable(header.value, list.value)
-
-    tableKey.value = tableKey.value++
   }
   
   function setCheckBox(param: Array<Item>) {
@@ -140,8 +131,6 @@
       items.value = res.data
 
       rowCount.value = items.value.length
-
-      pageKey.value = pageKey.value++
     })
   }
 
@@ -159,13 +148,10 @@
 
         upperCodeList.value.push(obj)
       }
-
-      selectKey.value++
     })
   }
 
   function deleteAll() {
-    console.log(checkedlist.value)
     postApi("/common/deleteAll", checkedlist.value).then(() => {
       getUpperCode()
       search()

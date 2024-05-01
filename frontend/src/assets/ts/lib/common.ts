@@ -30,6 +30,7 @@ export default {
 
       keys.splice(0)
       items.splice(0)
+      
       for(let i = 0; i < header.length; i++) {
         keys[i] = header[i].key 
       }

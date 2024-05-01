@@ -5,6 +5,7 @@ import java.security.Timestamp;
 import org.modelmapper.ModelMapper;
 
 import com.account.accountbook.entity.stock.goods.Goods;
+import com.account.accountbook.entity.stock.goods.GoodsDetail;
 import com.querydsl.core.Tuple;
 
 import lombok.AllArgsConstructor;
@@ -24,7 +25,7 @@ public class GoodsDetailDto {
 
   private String size;
   
-  private String productCode;
+  private String texture;
 
   private int detailCnt;
 
@@ -52,11 +53,11 @@ public class GoodsDetailDto {
 
   private static ModelMapper modelMapper = new ModelMapper();
 
-  public static GoodsDto of(Goods goods) {
-    return modelMapper.map(goods, GoodsDto.class);
+  public static GoodsDetailDto of(GoodsDetail goods) {
+    return modelMapper.map(goods, GoodsDetailDto.class);
   }
 
-  public static GoodsDto of(Tuple goods) {
-    return modelMapper.map(goods, GoodsDto.class);
+  public static GoodsDetailDto of(Tuple goods) {
+    return modelMapper.map(goods, GoodsDetailDto.class);
   }
 }

@@ -15,13 +15,16 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.account.accountbook.dto.stock.goods.GoodsDetailDto;
 import com.account.accountbook.dto.stock.goods.GoodsDto;
 import com.account.accountbook.entity.stock.goods.Goods;
 import com.account.accountbook.service.common.JwtService;
 import com.account.accountbook.service.stock.goods.GoodsService;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 
 @RestController
-@RequestMapping(value = "/goods")
+@RequestMapping(value = "/stock/goods")
 public class GoodsController {
 
     @Autowired
@@ -49,15 +52,28 @@ public class GoodsController {
     }
 
     @SuppressWarnings("rawtypes")
+    @GetMapping("/getGoodsDetail")
+    public ResponseEntity getGoodsDetail(@RequestParam("goodsCode") String goodsCode) {
+        GoodsDto goodsMaster = goodsService.getGoodsMaster(goodsCode);
+        List<GoodsDetailDto> goodsDetail = goodsService.getGoodsDetail(goodsCode);
+
+        HashMap<String, Object> result = new HashMap<String, Object>();
+
+        result.put("masterForm", goodsMaster);
+        result.put("detailForm", goodsDetail);
+
+        return new ResponseEntity<>(result, HttpStatus.OK);
+    }
+
+    @SuppressWarnings("rawtypes")
     @GetMapping("/getBarcodeSeq")
     public ResponseEntity getBarcodeSeq(@RequestParam("productCode") String productCode) {
         String getBarcodeSeq = goodsService.getBarcodeSeq(productCode);
         return new ResponseEntity<>(getBarcodeSeq, HttpStatus.OK);
     }
-    
 
     @PostMapping("/regist")
-    public int save() {        
-        return goodsService.save();
+    public int save(@RequestBody ObjectNode state) {      
+        return goodsService.save(state);
     }
 }

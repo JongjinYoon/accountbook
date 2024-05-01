@@ -78,40 +78,4 @@ public class Goods {
   @Column(name = "modify_user", length = 100)
   private String modifyUser;
 
-  public Goods() {
-    
-  }
-
-//   public Goods(int goodsTbPk, String goodsName, String manufactureDate, String manufactureCountry, String texture, String parts, String barcode,
-//   String calculatePrice, String businessCommission, String salesPrice, Timestamp createDate, String createUser, Timestamp modifyDate, String modifyUser) {
-//     this.goodsTbPk = goodsTbPk;
-//     this.goodsName = goodsName;
-//     this.manufactureDate = manufactureDate;
-//     this.manufactureCountry = manufactureCountry;
-//     this.texture = texture;
-//     this.parts = parts;
-//     this.barcode = barcode;
-//     this.calculatePrice = calculatePrice;
-//     this.businessCommission = businessCommission;
-//     this.salesPrice = salesPrice;
-//     this.createDate = createDate;
-//     this.createUser = createUser;
-//     this.modifyUser = modifyUser;
-//     this.modifyUser = modifyUser;
-//   }
-
-  // public Goods(String goodsName, String manufactureDate, String manufactureCountry, String texture, String parts, String barcode,
-  // String calculatePrice, String businessCommission, String salesPrice, String createUser, String modifyUser) {
-  //   this.goodsName = goodsName;
-  //   this.manufactureDate = manufactureDate;
-  //   this.manufactureCountry = manufactureCountry;
-  //   this.texture = texture;
-  //   this.parts = parts;
-  //   this.barcode = barcode;
-  //   this.calculatePrice = calculatePrice;
-  //   this.businessCommission = businessCommission;
-  //   this.salesPrice = salesPrice;
-  //   this.createUser = createUser;
-  //   this.modifyUser = modifyUser;
-  // }
 }

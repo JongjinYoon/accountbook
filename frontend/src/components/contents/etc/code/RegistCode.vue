@@ -12,7 +12,6 @@
                     :isAll="false" 
                     :required="true"
                     :readonly="readonly"
-                    :key="selectKey"
             />
           </div>
           <div class="col-sm-6">
@@ -105,14 +104,11 @@
   })
 
   const upperCodeList = ref<selectItem[]>([])
-  const selectKey = ref(0)
   const readonly = ref(false)
 
   function getUpperCode() {
     getApi("/common/getUpperCode", { upperCode: "ROOT" }).then((res) => {
       upperCodeList.value = common.setSelectItems(res.data)
-
-      selectKey.value++
     })
   }
 
