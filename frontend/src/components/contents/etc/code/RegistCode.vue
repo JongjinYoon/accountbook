@@ -77,13 +77,13 @@
 
 <script setup lang="ts">
   import { getApi, postApi } from '@/assets/ts/plugins/axios';
-  import Input from './common/Input.vue';
-  import Select from './common/Select.vue';
-  import TwoRadio from './common/TwoRadio.vue';
+  import Input from '@/components/common/elements/basic/Input.vue';
+  import Select from '@/components/common/elements/basic/Select.vue';
+  import TwoRadio from '@/components/common/elements/basic/TwoRadio.vue';
   import { onMounted, reactive, ref } from 'vue';
   import { useRouter } from 'vue-router';
   import { useStore } from '@/assets/ts/plugins/store';
-import common from '@/assets/ts/lib/common';
+  import common from '@/assets/ts/lib/common';
 
   interface selectItem {
     label: string,

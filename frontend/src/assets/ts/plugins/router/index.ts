@@ -1,11 +1,11 @@
 import { createRouter, createWebHistory } from "vue-router"; 
-import LoginView from '@/components/LoginView.vue';
+import LoginView from '@/components/login/LoginView.vue'
 import MainContent from '@/components/MainContent.vue';
 import NotFoundView from '@/exception/NotFoundView.vue';
-import GoodsList from '@/components/GoodsList.vue';
-import RegistGoods from '@/components/RegistGoods.vue';
-import RegistCode from "@/components/RegistCode.vue";
-import CodeList from "@/components/CodeList.vue";
+import GoodsList from '@/components/contents/stock/goods/GoodsList.vue';
+import RegistGoods from '@/components/contents/stock/goods/RegistGoods.vue';
+import RegistCode from "@/components/contents/etc/code/RegistCode.vue";
+import CodeList from "@/components/contents/etc/code/CodeList.vue";
 
 const router = createRouter({  
     history: createWebHistory(""),  

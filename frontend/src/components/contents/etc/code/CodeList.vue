@@ -68,10 +68,10 @@
   import Pagination from '@/components/common/Pagination.vue';
   import { getApi, postApi } from '@/assets/ts/plugins/axios';
   import common from '@/assets/ts/lib/common';
-  import ParamTable from '@/components/common/ParamTable.vue';
-  import Input from './common/Input.vue';
-  import RouterButton from './common/RouterButton.vue';
-  import Select from './common/Select.vue';
+  import ParamTable from '@/components/common/elements/custom/ParamTable.vue';
+  import Input from '@/components/common/elements/basic/Input.vue';
+  import RouterButton from '@/components/common/elements/custom/router/RouterButton.vue';
+  import Select from '@/components/common/elements/basic/Select.vue';
 
   interface Item {
     upperCodeName: string,

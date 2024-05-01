@@ -44,9 +44,9 @@
     import Pagination from '@/components/common/Pagination.vue';
     import { getApi } from '@/assets/ts/plugins/axios';
     import common from '@/assets/ts/lib/common';
-    import Table from '@/components/common/Table.vue';
-    import Input from './common/Input.vue';
-    import RouterButton from './common/RouterButton.vue';
+    import Table from '@/components/common/elements/basic/Table.vue';
+    import Input from '@/components/common/elements/basic/Input.vue';
+    import RouterButton from '@/components/common/elements/custom/router/RouterButton.vue';
   
     interface Item {
       goodsCode: string,

@@ -225,12 +225,12 @@
   import { onMounted, reactive, ref, watchEffect } from 'vue';
   import { useRouter } from 'vue-router';
   import { useStore } from '@/assets/ts/plugins/store';
-  import Input from './common/Input.vue';
-  import Select from './common/Select.vue';
-  import GridHeader from './common/GridHeader.vue';
-  import GridInput from './common/GridInput.vue';
-  import GridSelect from './common/GridSelect.vue';
-  import DropdownInput from './common/DropdownInput.vue';
+  import Input from '@/components/common/elements/basic/Input.vue';
+  import Select from '@/components/common/elements/basic/Select.vue';
+  import GridHeader from '@/components/common/elements/custom/grid/GridHeader.vue';
+  import GridInput from '@/components/common/elements/custom/grid/GridInput.vue';
+  import GridSelect from '@/components/common/elements/custom/grid/GridSelect.vue';
+  import DropdownInput from '@/components/common/elements/custom/DropdownInput.vue';
   import common from '@/assets/ts/lib/common';
 
   interface selectItem {
