@@ -1,4 +1,4 @@
-package com.account.accountbook.controller.goods;
+package com.account.accountbook.controller.stock.goods;
 
 import java.util.HashMap;
 import java.util.List;
@@ -15,10 +15,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
-import com.account.accountbook.dto.goods.GoodsDto;
-import com.account.accountbook.entity.goods.Goods;
+import com.account.accountbook.dto.stock.goods.GoodsDto;
+import com.account.accountbook.entity.stock.goods.Goods;
 import com.account.accountbook.service.common.JwtService;
-import com.account.accountbook.service.goods.GoodsService;
+import com.account.accountbook.service.stock.goods.GoodsService;
 
 @RestController
 @RequestMapping(value = "/goods")

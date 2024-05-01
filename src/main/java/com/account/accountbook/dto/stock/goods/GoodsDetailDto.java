@@ -1,10 +1,10 @@
-package com.account.accountbook.dto.goods;
+package com.account.accountbook.dto.stock.goods;
 
 import java.security.Timestamp;
 
 import org.modelmapper.ModelMapper;
 
-import com.account.accountbook.entity.goods.Goods;
+import com.account.accountbook.entity.stock.goods.Goods;
 import com.querydsl.core.Tuple;
 
 import lombok.AllArgsConstructor;
@@ -16,35 +16,29 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class GoodsDto {
+public class GoodsDetailDto {
     
+  private String goodsDetailCode;
+
   private String goodsCode;
 
-  private String goodsName;
-
-  private String manufactureDate;
-
-  private Long barcode;
+  private String size;
   
   private String productCode;
 
-  private String productCodeName;
-  
-  private String configPackage;
-  
-  private String mainCompanyCode;
+  private int detailCnt;
 
-  private String mainCompanyCodeName;
+  private int eachPrice;
 
-  private int designCnt;
+  private int configCnt;
 
-  private int goodsCnt;
+  private String subCompanyCode;
 
-  private int totalProdCnt;
+  private String subCompanyCodeName;
 
-  private int totalProdPrice;
+  private String specCode;
 
-  private int goodsPrice;
+  private String specCodeName;
 
   private String useYn;
   

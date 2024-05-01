@@ -1,10 +1,10 @@
-package com.account.accountbook.repository.common;
+package com.account.accountbook.repository.etc.code;
 
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.account.accountbook.entity.common.Code;
+import com.account.accountbook.entity.etc.code.Code;
 
 public interface CodeRepository extends JpaRepository<Code, Integer>, CodeCustomRepository {
     

@@ -1,4 +1,4 @@
-package com.account.accountbook.service.goods;
+package com.account.accountbook.service.stock.goods;
 
 import java.util.HashMap;
 import java.util.List;
@@ -6,8 +6,8 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.account.accountbook.dto.goods.GoodsDto;
-import com.account.accountbook.repository.goods.GoodsRepository;
+import com.account.accountbook.dto.stock.goods.GoodsDto;
+import com.account.accountbook.repository.stock.goods.GoodsRepository;
 import com.account.accountbook.utils.StringUtil;
 
 import jakarta.transaction.Transactional;

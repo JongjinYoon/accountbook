@@ -1,4 +1,4 @@
-package com.account.accountbook.entity.goods;
+package com.account.accountbook.entity.stock.goods;
 
 import java.sql.Timestamp;
 

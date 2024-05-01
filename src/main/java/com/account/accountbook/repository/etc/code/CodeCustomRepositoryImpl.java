@@ -1,12 +1,12 @@
-package com.account.accountbook.repository.common;
+package com.account.accountbook.repository.etc.code;
 
 import java.util.HashMap;
 import java.util.List;
 
 import org.springframework.stereotype.Repository;
 
-import com.account.accountbook.entity.common.Code;
 import com.account.accountbook.entity.common.QCode;
+import com.account.accountbook.entity.etc.code.Code;
 import com.account.accountbook.utils.QUtils;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQueryFactory;

@@ -1,4 +1,4 @@
-package com.account.accountbook.controller.common;
+package com.account.accountbook.controller.etc.code;
 
 import java.util.HashMap;
 import java.util.List;
@@ -16,20 +16,20 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
-import com.account.accountbook.dto.common.CodeDto;
-import com.account.accountbook.dto.goods.GoodsDto;
-import com.account.accountbook.entity.common.Code;
-import com.account.accountbook.entity.goods.Goods;
-import com.account.accountbook.service.common.CommonService;
+import com.account.accountbook.dto.etc.code.CodeDto;
+import com.account.accountbook.dto.stock.goods.GoodsDto;
+import com.account.accountbook.entity.etc.code.Code;
+import com.account.accountbook.entity.stock.goods.Goods;
 import com.account.accountbook.service.common.JwtService;
-import com.account.accountbook.service.goods.GoodsService;
+import com.account.accountbook.service.etc.code.CodeService;
+import com.account.accountbook.service.stock.goods.GoodsService;
 
 @RestController
 @RequestMapping(value = "/common")
-public class CommonController {
+public class CodeController {
 
     @Autowired
-    CommonService commonService;
+    CodeService commonService;
 
     @Autowired
     JwtService jwtService;

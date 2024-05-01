@@ -1,8 +1,8 @@
-package com.account.accountbook.repository.goods;
+package com.account.accountbook.repository.stock.goods;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.account.accountbook.entity.goods.Goods;
+import com.account.accountbook.entity.stock.goods.Goods;
 
 public interface GoodsRepository extends JpaRepository<Goods, Integer>, GoodsCustomRepository {
     

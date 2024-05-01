@@ -1,4 +1,4 @@
-package com.account.accountbook.service.common;
+package com.account.accountbook.service.etc.code;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -8,9 +8,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
 
-import com.account.accountbook.dto.common.CodeDto;
-import com.account.accountbook.entity.common.Code;
-import com.account.accountbook.repository.common.CodeRepository;
+import com.account.accountbook.dto.etc.code.CodeDto;
+import com.account.accountbook.entity.etc.code.Code;
+import com.account.accountbook.repository.etc.code.CodeRepository;
 
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -18,7 +18,7 @@ import lombok.RequiredArgsConstructor;
 @Transactional
 @RequiredArgsConstructor
 @Service("commonService")
-public class CommonService {
+public class CodeService {
     
     @Autowired
     CodeRepository codeRepository;  
