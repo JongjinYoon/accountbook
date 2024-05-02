@@ -3,15 +3,13 @@ package com.account.accountbook.service.stock.goods;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.account.accountbook.dto.etc.code.CodeDto;
 import com.account.accountbook.dto.stock.goods.GoodsDetailDto;
 import com.account.accountbook.dto.stock.goods.GoodsDto;
-import com.account.accountbook.entity.etc.code.Code;
+import com.account.accountbook.dto.stock.goods.GoodsListDto;
 import com.account.accountbook.entity.stock.goods.Goods;
 import com.account.accountbook.entity.stock.goods.GoodsDetail;
 import com.account.accountbook.repository.stock.goods.GoodsDetailRepository;
@@ -37,18 +35,31 @@ public class GoodsService {
 
     StringUtil stringUtil;   
 
-    public List<GoodsDto> getList(HashMap<String, String> params) {
-        List<GoodsDto> result = goodsRepository.getGoodsList(params);
+    public List<GoodsListDto> getList(HashMap<String, String> params) {
+        List<GoodsListDto> result = goodsRepository.getGoodsList(params);
         return result;
     }
 
+    // public List<GoodsDto> getList(HashMap<String, String> params) {
+    //     List<Goods> goodsList = goodsRepository.getGoodsList(params);
+
+    //     List<GoodsDto> goodsDtoList = new ArrayList<GoodsDto>();
+
+    //     for(Goods temp: goodsList) {
+    //         GoodsDto goodsDto = GoodsDto.of(temp);
+    //         goodsDtoList.add(goodsDto);
+    //     }
+
+    //     return goodsDtoList;
+    // }
+
     public GoodsDto getGoodsMaster(String goodsCode) {
         GoodsDto result = GoodsDto.of(goodsRepository.findByGoodsCode(goodsCode));
+
         return result;
     }
 
     public List<GoodsDetailDto> getGoodsDetail(String goodsCode) {
-
         List<GoodsDetail> goodsDetailList = goodsDetailRepository.findByGoodsCode(goodsCode);
 
         List<GoodsDetailDto> goodsDetailDtoList = new ArrayList<GoodsDetailDto>();
@@ -78,6 +89,8 @@ public class GoodsService {
     }
 
     public int save(ObjectNode state) {
+        int result = 0;
+
         ObjectMapper mapper = new ObjectMapper();   // JSON을 Object화 하기 위한 Jackson ObjectMapper 이용
 
         try {
@@ -94,12 +107,16 @@ public class GoodsService {
 
                 goodsDetailRepository.save(detailForm);
             }
+
+            result = 1;
         } catch (JsonProcessingException e) {
             e.printStackTrace();
         } catch (IllegalArgumentException e) {
             e.printStackTrace();
+        } catch (Exception e) {
+            e.printStackTrace();
         }
             
-        return 1;
+        return result;
     }
 }

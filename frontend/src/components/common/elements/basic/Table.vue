@@ -14,7 +14,7 @@
         <td colspan="12" class="align-middle text-center">조회 된 데이터가 없습니다.</td>
       </tr>
     </tbody>
-    <tbody v-else class="table-group-divider">      
+    <tbody v-else class="table-group-divider" style="cursor:pointer;">      
       <tr v-for="(item, index) in items" :key="index">
         <td class="align-middle text-center" >
           <input class="form-check-input" 
@@ -24,7 +24,7 @@
                   @click="setCheckBox(index)"
           >
         </td>
-        <td v-for="(value, key) in item" :key="key" @click="routerLink(index)">{{ value }}</td>
+        <td v-for="(value, key) in item" :key="key" @click="routerLink(index)" >{{ value }}</td>
       </tr>      
     </tbody>
   </table> 
@@ -67,7 +67,9 @@
   
   function setViewList() {
     keys.value.splice(0)
+
     items.value.splice(0)
+
     for(let i = 0; i < props.header.length; i++) {
       keys.value[i] = props.header[i].key 
     }
@@ -77,9 +79,7 @@
     }
   }
 
-  function routerLink(index: number) {  
-    console.log("list : ",props.list[index]) 
-    console.log("searchParams : ", props.searchParams)  
+  function routerLink(index: number) {
     router.push({path: props.link, state: { searchParams: JSON.stringify(_.pick(props.list[index], props.searchParams))} } as RouteLocationRaw) 
   }
 
@@ -121,11 +121,13 @@
 
   watch (
     () => props.list,
+
     (list) => {
       if (list) { 
         setViewList()
       }
     },
+    
     { immediate: true }
   )
   

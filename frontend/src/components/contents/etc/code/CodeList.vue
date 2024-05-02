@@ -43,11 +43,11 @@
     </div>
   </div>
   <div class="vh-75 w-100">
-    <ParamTable :list="list"
+    <Table :list="list"
                 :link="'/etc/registCode'" 
                 :searchParams="searchParams" 
                 :header="header" 
-                :rowCount="rowCount"         
+                :rowCount="rowCount"
                 v-on:setCheckBox="setCheckBox"
     />
     <Pagination :items="items" 
@@ -65,7 +65,7 @@
   import Pagination from '@/components/common/Pagination.vue';
   import { getApi, postApi } from '@/assets/ts/plugins/axios';
   import common from '@/assets/ts/lib/common';
-  import ParamTable from '@/components/common/elements/custom/ParamTable.vue';
+  import Table from '@/components/common/elements/basic/Table.vue';
   import Input from '@/components/common/elements/basic/Input.vue';
   import RouterButton from '@/components/common/elements/custom/router/RouterButton.vue';
   import Select from '@/components/common/elements/basic/Select.vue';

@@ -17,6 +17,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import com.account.accountbook.dto.stock.goods.GoodsDetailDto;
 import com.account.accountbook.dto.stock.goods.GoodsDto;
+import com.account.accountbook.dto.stock.goods.GoodsListDto;
 import com.account.accountbook.entity.stock.goods.Goods;
 import com.account.accountbook.service.common.JwtService;
 import com.account.accountbook.service.stock.goods.GoodsService;
@@ -47,7 +48,7 @@ public class GoodsController {
     @SuppressWarnings("rawtypes")
     @GetMapping("/getList")
     public ResponseEntity getList(@RequestParam HashMap<String, String> params) {
-        List<GoodsDto> goodsList = goodsService.getList(params);
+        List<GoodsListDto> goodsList = goodsService.getList(params);
         return new ResponseEntity<>(goodsList, HttpStatus.OK);
     }
 

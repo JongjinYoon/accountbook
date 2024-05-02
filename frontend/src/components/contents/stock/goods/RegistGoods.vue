@@ -17,6 +17,7 @@
                    :label="'제작일시'" 
                    :id="'manufactureDate'" 
                    :placeholder="'ex) 2024.04'" 
+                   :readonly="readonly"
                    :required="true"
             />
           </div>
@@ -35,6 +36,7 @@
                     :id="'productCode'" 
                     :isAll="false" 
                     :required="true"
+                    :readonly="readonly"
                     :key="selectKey"
                     @change="getBarcodeSeq"
             />
@@ -188,12 +190,12 @@
                 />
               </div>
               <div class="col text-center border-bottom border-end border-secondary rounded-end">
-                <DropdownInput v-model="state.detailForm[index].specCode" 
-                               :id="'specCode'"
+                <DropdownInput v-model="state.detailForm[index].spec" 
+                               :id="'spec'"
                                :items="specCodeList"
                                :index="index"
                                :required="true"
-                               @update="setSpecCode"
+                               @update="setSpec"
                 />
               </div>
             </div>
@@ -280,7 +282,7 @@
       eachPrice: null as number,
       configCnt: null as number,
       subCompanyCode: "C01",
-      specCode: ""
+      spec: ""
     }))
   })
   const gridHeader = ref<gridHeaderItf[]>([
@@ -300,20 +302,23 @@
   const barcodeSeq = ref("")
   const selectKey = ref(0)
   const readonly = ref(false)
+  const isUpdate = ref(true) // update 초기값을 false로 해놓을 경우 search() 전에 watchEffect가 먼저 실행되어 바코드와 상품코드가 신규코드로 생성되어 초기값 true로 설정
 
   // 반응형 데이터의 값 변경 이벤트 발생 시 처리 로직
   watchEffect(() => {
-    state.masterForm.goodsCode = "M" + state.masterForm.manufactureDate.replace(/\./g, "") + state.masterForm.productCode + barcodeSeq.value
+    if(isUpdate.value) {
+      state.masterForm.goodsCode = "M" + state.masterForm.manufactureDate.replace(/\./g, "") + state.masterForm.productCode + barcodeSeq.value // M + 제작일시 + 제품코드 + 바코드 끝 4자리
+
+      state.masterForm.barcode = Number("8802112" + state.masterForm.productCode.slice(-2) + barcodeSeq.value)
+    }    
 
     state.masterForm.designCnt = rowCount.value
 
-    state.masterForm.barcode = Number("8802112" + state.masterForm.productCode.slice(-2) + barcodeSeq.value)
+    state.masterForm.goodsCnt = Math.floor(state.detailForm.reduce((total, item) => Math.min(total, item.detailCnt), Infinity)/2) // 최소수량 / 2에서 소수점 버림
 
-    state.masterForm.goodsCnt = Math.floor(state.detailForm.reduce((total, item) => Math.min(total, item.detailCnt), Infinity)/2)
+    state.masterForm.totalProdPrice = state.detailForm.reduce((total, item) => total + item.eachPrice, 0) // 개별단가 합
 
-    state.masterForm.totalProdPrice = state.detailForm.reduce((total, item) => total + item.eachPrice, 0)
-
-    state.masterForm.goodsPrice = state.masterForm.totalProdPrice/state.masterForm.goodsCnt
+    state.masterForm.goodsPrice = state.masterForm.totalProdPrice / state.masterForm.goodsCnt // 제품단가 = 총 제작 단가 / 제품 수량
 
     state.masterForm.totalProdCnt = state.detailForm.reduce((total, item) => total + item.detailCnt, 0)
   })
@@ -326,6 +331,8 @@
 
       search()
     }
+
+    isUpdate.value = false
     
     getProductCode()
 
@@ -333,7 +340,7 @@
 
     getTextureCode()
 
-    getSpecCode()
+    getSpec()
 
     getBarcodeSeq()
   }
@@ -356,7 +363,7 @@
     })
   }
 
-  function getSpecCode() {
+  function getSpec() {
     getApi("/common/getUpperCode", { upperCode: "SPEC" }).then((res) => {     
       specCodeList.value = common.setSelectItems(res.data)
     })
@@ -368,8 +375,8 @@
     })
   }
 
-  function setSpecCode(index: number, label: string) {
-    state.detailForm[index].specCode = label
+  function setSpec(index: number, label: string) {
+    state.detailForm[index].spec = label
   }
 
   function setTextureCode(index: number, label: string) {
@@ -385,7 +392,7 @@
       eachPrice: null,
       configCnt: null,
       subCompanyCode: "C01",
-      specCode: ""
+      spec: ""
     })
 
     rowCount.value++
@@ -398,12 +405,17 @@
   }
 
   function search() {
-    getApi("/stock/goods/getGoodsDetail", data.value).then((res) => {
-      console.log(res.data)
+    getApi("/stock/goods/getGoodsDetail", data.value).then((res) => {      
+      state.masterForm = res.data.masterForm
+
+      res.data.detailForm.forEach((element: any, index: number) => {
+        state.detailForm[index] = element
+      })
     })
   }
 
   function save() {
+        console.log(state)
     postApi("/stock/goods/regist", state)
   }
 
@@ -420,13 +432,6 @@
   }
 
   onMounted(() => {
-    if(history.state.searchParams != null && history.state.searchParams != 'undefined') {    
-      data.value = JSON.parse(history.state.searchParams)
-      readonly.value = true
-
-      search()
-    }
-
     initComponent()
   })
 </script>

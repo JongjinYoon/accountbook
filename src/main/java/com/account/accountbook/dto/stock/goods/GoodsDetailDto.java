@@ -35,11 +35,9 @@ public class GoodsDetailDto {
 
   private String subCompanyCode;
 
-  private String subCompanyCodeName;
+  //private String subCompanyCodeName;
 
-  private String specCode;
-
-  private String specCodeName;
+  private String spec;
 
   private String useYn;
   

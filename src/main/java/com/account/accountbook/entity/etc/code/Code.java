@@ -3,11 +3,13 @@ package com.account.accountbook.entity.etc.code;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import com.account.accountbook.entity.common.BaseEntity;
+import com.account.accountbook.entity.primaryKey.CodePK;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EntityListeners;
 import jakarta.persistence.Id;
+import jakarta.persistence.IdClass;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
@@ -18,6 +20,7 @@ import lombok.ToString;
 @Entity
 @ToString
 @EntityListeners(AuditingEntityListener.class)
+@IdClass(CodePK.class)
 @Table(name = "code_tb")
 public class Code extends BaseEntity {
   
@@ -25,6 +28,7 @@ public class Code extends BaseEntity {
   @Column(name = "code")
   private String code;
 
+  @Id
   @Column(name = "upper_code", length = 100)
   private String upperCode;
 

@@ -34,7 +34,8 @@
            :link="'/stock/registGoods'" 
            :searchParams="searchParams" 
            :header="header" 
-           :rowCount="rowCount" 
+           :rowCount="rowCount"
+           v-on:setCheckBox="setCheckBox"
     />
     <Pagination :items="items" 
                 v-on:setViewList="setViewList" 
@@ -48,8 +49,8 @@
   
   <script setup lang="ts">
     import { onMounted, reactive, ref } from 'vue';
-    import Pagination from '@/components/common/Pagination.vue';
     import { getApi } from '@/assets/ts/plugins/axios';
+    import Pagination from '@/components/common/Pagination.vue';
     import common from '@/assets/ts/lib/common';
     import Table from '@/components/common/elements/basic/Table.vue';
     import Input from '@/components/common/elements/basic/Input.vue';
@@ -62,9 +63,9 @@
       productCodeName: string,
       configPackage: string,
       mainCompanyCodeName: string,
-      designCnt: string,
-      totalProdCnt: string,
-      totalProdPrice: string
+      designCnt: number,
+      totalProdCnt: number,
+      totalProdPrice: number
     }
   
     interface Header {
@@ -82,6 +83,7 @@
     
     const items = ref<Item[]>([])
     const list = ref<Item[]>([])
+    const checkedlist = ref<Item[]>([])
     const header = ref<Header[]>([
       {key: "goodsName", value: "상품명"},
       {key: "manufactureDate", value: "제조연월"},
@@ -99,14 +101,17 @@
       list.value.splice(0)
       
       list.value = viewList
-    }  
+    }
+
+    function setCheckBox(param: Array<Item>) {
+      checkedlist.value = param
+    }
     
     function search() {
       state.form = common.sessionStorageInit(state.form)
 
       getApi("/stock/goods/getList", state.form).then((res) => {
         items.value.splice(0)
-
         items.value = res.data
 
         rowCount.value = items.value.length

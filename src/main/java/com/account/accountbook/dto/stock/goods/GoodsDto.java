@@ -27,14 +27,10 @@ public class GoodsDto {
   private Long barcode;
   
   private String productCode;
-
-  private String productCodeName;
   
   private String configPackage;
   
   private String mainCompanyCode;
-
-  private String mainCompanyCodeName;
 
   private int designCnt;
 

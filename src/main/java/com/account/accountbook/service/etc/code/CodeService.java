@@ -59,9 +59,12 @@ public class CodeService {
 
     public int save(Code code) {
         int result = 0;
+
         code.setOwner("owner01");
+
         try {
             codeRepository.save(code);
+            
             result = 1;
         } catch (DataAccessException e) {
             e.printStackTrace();
