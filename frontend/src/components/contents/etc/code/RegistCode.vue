@@ -107,13 +107,13 @@
   const readonly = ref(false)
 
   function getUpperCode() {
-    getApi("/common/getUpperCode", { upperCode: "ROOT" }).then((res) => {
+    getApi("/etc/code/getUpperCode", { upperCode: "ROOT" }).then((res) => {
       upperCodeList.value = common.setSelectItems(res.data)
     })
   }
 
   function search() {
-    getApi("/common/getCodeDetail", data.value).then((res) => {
+    getApi("/etc/code/getCodeDetail", data.value).then((res) => {
       state.form.upperCode = res.data.upperCode
 
       state.form.codeName = res.data.codeName
@@ -127,11 +127,11 @@
   }
 
   function save() {
-    postApi("/common/registCode", state.form)
+    postApi("/etc/code/registCode", state.form)
   }
 
   function deleteData() {
-    postApi("/common/deleteCode", state.form).then(() => {
+    postApi("/etc/code/deleteCode", state.form).then(() => {
       back()
     })    
   }

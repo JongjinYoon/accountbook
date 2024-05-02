@@ -31,8 +31,11 @@ axiosInstance.interceptors.request.use(function (config) {
     // Any status code that lie within the range of 2xx cause this function to trigger
     // Do something with response data
     response.data = lodash.methods.snakeToCamel(response.data)
-    if(response.config.method == "post" && response.status == 200 && response.data == 1) alert("저장되었습니다.")
-    if(response.config.method == "post" && response.status == 200 && response.data == 2) alert("삭제되었습니다.")
+
+    if(response.config.method == "post" && response.status == 200 && response.data == 'insert') alert("저장되었습니다.")
+
+    if(response.config.method == "post" && response.status == 200 && response.data == 'delete') alert("삭제되었습니다.")
+      
     return response;
   }, function (error) {
     if (error.response && error.response.status === 401) {

@@ -18,13 +18,16 @@ import org.springframework.web.server.ResponseStatusException;
 import com.account.accountbook.dto.stock.goods.GoodsDetailDto;
 import com.account.accountbook.dto.stock.goods.GoodsDto;
 import com.account.accountbook.dto.stock.goods.GoodsListDto;
+import com.account.accountbook.entity.etc.code.Code;
 import com.account.accountbook.entity.stock.goods.Goods;
+import com.account.accountbook.entity.stock.goods.GoodsDetail;
 import com.account.accountbook.service.common.JwtService;
 import com.account.accountbook.service.stock.goods.GoodsService;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
 @RestController
+@SuppressWarnings("rawtypes")
 @RequestMapping(value = "/stock/goods")
 public class GoodsController {
 
@@ -45,36 +48,59 @@ public class GoodsController {
     //     return new ResponseEntity<>(goodsList, HttpStatus.OK);
     // } //로그인 풀면 그때 이 코드 쓰면됨
 
-    @SuppressWarnings("rawtypes")
     @GetMapping("/getList")
     public ResponseEntity getList(@RequestParam HashMap<String, String> params) {
         List<GoodsListDto> goodsList = goodsService.getList(params);
+
         return new ResponseEntity<>(goodsList, HttpStatus.OK);
     }
 
-    @SuppressWarnings("rawtypes")
     @GetMapping("/getGoodsDetail")
     public ResponseEntity getGoodsDetail(@RequestParam("goodsCode") String goodsCode) {
         GoodsDto goodsMaster = goodsService.getGoodsMaster(goodsCode);
+
         List<GoodsDetailDto> goodsDetail = goodsService.getGoodsDetail(goodsCode);
 
         HashMap<String, Object> result = new HashMap<String, Object>();
 
         result.put("masterForm", goodsMaster);
+
         result.put("detailForm", goodsDetail);
 
         return new ResponseEntity<>(result, HttpStatus.OK);
     }
 
-    @SuppressWarnings("rawtypes")
     @GetMapping("/getBarcodeSeq")
     public ResponseEntity getBarcodeSeq(@RequestParam("productCode") String productCode) {
         String getBarcodeSeq = goodsService.getBarcodeSeq(productCode);
+
         return new ResponseEntity<>(getBarcodeSeq, HttpStatus.OK);
     }
 
     @PostMapping("/regist")
-    public int save(@RequestBody ObjectNode state) {      
-        return goodsService.save(state);
+    public ResponseEntity save(@RequestBody ObjectNode state) {   
+        String result = goodsService.save(state); 
+
+        if(result != "") return new ResponseEntity<>(result, HttpStatus.OK);
+        
+        return new ResponseEntity<>(result, HttpStatus.BAD_REQUEST);
+    }
+
+    @PostMapping("/deleteRow")
+    public ResponseEntity deleteRow(@RequestBody GoodsDetail goodsDetail) { 
+        String result = goodsService.deleteRow(goodsDetail); 
+
+        if(result != "") return new ResponseEntity<>(result, HttpStatus.OK);
+
+        return new ResponseEntity<>(result, HttpStatus.BAD_REQUEST);
+    }
+
+    @PostMapping("/deleteAll")
+    public ResponseEntity deleteAll(@RequestBody List<Goods> goodsList) { 
+        String result = goodsService.deleteAll(goodsList); 
+
+        if(result != "") return new ResponseEntity<>(result, HttpStatus.OK);
+ 
+        return new ResponseEntity<>(result, HttpStatus.BAD_REQUEST);        
     }
 }

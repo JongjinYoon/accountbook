@@ -43,6 +43,8 @@ public class GoodsDto {
   private int goodsPrice;
 
   private String useYn;
+
+  private String deleteYn;
   
   private Timestamp createDate;
   

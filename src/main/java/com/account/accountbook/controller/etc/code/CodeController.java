@@ -25,7 +25,8 @@ import com.account.accountbook.service.etc.code.CodeService;
 import com.account.accountbook.service.stock.goods.GoodsService;
 
 @RestController
-@RequestMapping(value = "/common")
+@SuppressWarnings("rawtypes")
+@RequestMapping(value = "/etc/code")
 public class CodeController {
 
     @Autowired
@@ -52,7 +53,6 @@ public class CodeController {
     //     return new ResponseEntity<>(goodsList, HttpStatus.OK);
     // }
 
-    @SuppressWarnings("rawtypes")
     @GetMapping("/getCode")
     public ResponseEntity getCode(@RequestParam HashMap<String, String> params) {
         List<CodeDto> codeList = commonService.getCode(params);
@@ -60,7 +60,6 @@ public class CodeController {
         return new ResponseEntity<>(codeList, HttpStatus.OK);
     }
 
-    @SuppressWarnings("rawtypes")
     @GetMapping("/getCodeDetail")
     public ResponseEntity getCodeDetail(@RequestParam HashMap<String, String> params) {
         CodeDto code = commonService.getCodeDetail(params);
@@ -68,7 +67,6 @@ public class CodeController {
         return new ResponseEntity<>(code, HttpStatus.OK);
     }
 
-    @SuppressWarnings("rawtypes")
     @GetMapping("/getUpperCode")
     public ResponseEntity getUpperCode(@RequestParam("upperCode") String upperCode) {
         List<CodeDto> upperCodeList = commonService.getUpperCode(upperCode);
@@ -78,27 +76,27 @@ public class CodeController {
 
     @PostMapping("/registCode")
     public ResponseEntity save(@RequestBody Code code) { 
-        int result = commonService.save(code); 
+        String result = commonService.save(code); 
 
-        if(result > 0) return new ResponseEntity<>(result, HttpStatus.OK);
+        if(result != "") return new ResponseEntity<>(result, HttpStatus.OK);
 
         return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
     }
     
     @PostMapping("/deleteCode")
     public ResponseEntity delete(@RequestBody Code code) { 
-        int result = commonService.delete(code); 
+        String result = commonService.delete(code); 
 
-        if(result > 0) return new ResponseEntity<>(result, HttpStatus.OK);
+        if(result != "") return new ResponseEntity<>(result, HttpStatus.OK);
 
         return new ResponseEntity<>(result, HttpStatus.BAD_REQUEST);
     }
 
     @PostMapping("/deleteAll")
     public ResponseEntity deleteAll(@RequestBody List<Code> codeList) { 
-        int result = commonService.deleteAll(codeList); 
+        String result = commonService.deleteAll(codeList); 
 
-        if(result > 0) return new ResponseEntity<>(result, HttpStatus.OK);
+        if(result != "") return new ResponseEntity<>(result, HttpStatus.OK);
  
         return new ResponseEntity<>(result, HttpStatus.BAD_REQUEST);        
     }

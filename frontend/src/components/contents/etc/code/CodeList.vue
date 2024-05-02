@@ -125,7 +125,7 @@
   function search() {
     state.form = common.sessionStorageInit(state.form)
 
-    getApi("/common/getCode", state.form).then((res) => {
+    getApi("/etc/code/getCode", state.form).then((res) => {
       items.value.splice(0)
 
       items.value = res.data
@@ -135,7 +135,7 @@
   }
 
   function getUpperCode() {
-    getApi("/common/getUpperCode", { upperCode: "ROOT" }).then((res) => {
+    getApi("/etc/code/getUpperCode", { upperCode: "ROOT" }).then((res) => {
       for(let i = 0; i < res.data.length; i++) {
         const obj: selectItem = {
           label:"",
@@ -152,7 +152,7 @@
   }
 
   function deleteAll() {
-    postApi("/common/deleteAll", checkedlist.value).then(() => {
+    postApi("/etc/code/deleteAll", checkedlist.value).then(() => {
       getUpperCode()
       search()
     })

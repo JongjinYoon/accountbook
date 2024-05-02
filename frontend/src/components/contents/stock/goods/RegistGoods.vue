@@ -122,7 +122,7 @@
             <div class="col-auto">
               <h4 class="mb-1">세부 디자인 항목</h4> 
             </div>
-            <div class="col-auto align-self-end">
+            <!-- <div class="col-auto align-self-end">
               <div class="row">
               <div class="col-auto">
                 <button class="w-10 btn btn-outline-primary rounded-pill" @click="addRow()">행추가</button>
@@ -131,9 +131,9 @@
                 <button class="w-10 btn btn-outline-danger rounded-pill" @click="deleteRow()">행삭제</button>
               </div>
             </div>
-            </div>
-          </div>
-          <div class="col-sm-12">
+            </div> -->
+          </div>              
+          <div class="col-sm-12">           
             <GridHeader :colCount="8" :gridHeader="gridHeader" />
             <div v-for="(item, index) in rowCount" :key="index" class="row-grid row-cols-8">
               <div class="col-1 text-center border-bottom border-end border-start border-secondary rounded-start">
@@ -189,7 +189,7 @@
                             :key="selectKey"
                 />
               </div>
-              <div class="col text-center border-bottom border-end border-secondary rounded-end">
+              <div class="col col text-center border-bottom border-end border-secondary">
                 <DropdownInput v-model="state.detailForm[index].spec" 
                                :id="'spec'"
                                :items="specCodeList"
@@ -198,7 +198,11 @@
                                @update="setSpec"
                 />
               </div>
+              <div class="col-1 text-center border-bottom border-end border-secondary rounded-end">
+                <button type="button" class="btn-close mt-2" aria-label="Close" @click="deleteRow(index)"></button>
+              </div>
             </div>
+            <div class="row-grid mt-2 row-cols-8 justify-content-center"><button class="btn btn-success" @click="addRow()">+</button></div>
           </div>
         </div>
         <div class="row mb-6 justify-content-end">
@@ -293,7 +297,8 @@
     { label: '개별단가'},
     { label: '구성수량'}, 
     { label: '제작업체'}, 
-    { label: '제작사양'}
+    { label: '제작사양'},
+    { label: '삭제', col: "1" }
   ])
   const productCodeList = ref<selectItem[]>([])
   const companyCodeList = ref<selectItem[]>([])
@@ -346,25 +351,25 @@
   }
 
   function getProductCode() {
-    getApi("/common/getUpperCode", { upperCode: "PRODUCT" }).then((res) => {     
+    getApi("/etc/code/getUpperCode", { upperCode: "PRODUCT" }).then((res) => {     
       productCodeList.value = common.setSelectItems(res.data)
     })
   }
 
   function getCompanyCode() {
-    getApi("/common/getUpperCode", { upperCode: "COMPANY" }).then((res) => {     
+    getApi("/etc/code/getUpperCode", { upperCode: "COMPANY" }).then((res) => {     
       companyCodeList.value = common.setSelectItems(res.data)
     })
   }
 
   function getTextureCode() {
-    getApi("/common/getUpperCode", { upperCode: "TEXTURE" }).then((res) => {     
+    getApi("/etc/code/getUpperCode", { upperCode: "TEXTURE" }).then((res) => {     
       textureCodeList.value = common.setSelectItems(res.data)
     })
   }
 
   function getSpec() {
-    getApi("/common/getUpperCode", { upperCode: "SPEC" }).then((res) => {     
+    getApi("/etc/code/getUpperCode", { upperCode: "SPEC" }).then((res) => {     
       specCodeList.value = common.setSelectItems(res.data)
     })
   }
@@ -398,8 +403,10 @@
     rowCount.value++
   }
 
-  function deleteRow() {
-    state.detailForm.pop()
+  function deleteRow(index: number) {
+    postApi("/stock/goods/deleteRow", state.detailForm[index])
+
+    state.detailForm.splice(index, 1)
 
     rowCount.value--
   }
@@ -415,12 +422,11 @@
   }
 
   function save() {
-        console.log(state)
     postApi("/stock/goods/regist", state)
   }
 
   function deleteData() {
-    postApi("/common/deleteCode", state.masterForm).then(() => {
+    postApi("/stock/goods/deleteGoods", state.masterForm).then(() => {
       back()
     })    
   }

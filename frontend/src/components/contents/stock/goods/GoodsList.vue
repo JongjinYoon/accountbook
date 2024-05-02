@@ -19,10 +19,13 @@
               <RouterButton :link="'/stock/registGoods'" :buttonName="'신규등록'" />
             </div>
             <div class="col-auto">
-              <button class="btn btn-outline-success" @click="reset()">초기화</button>
+              <button class="btn btn-outline-secondary" @click="reset()">초기화</button>
             </div>
             <div class="col-auto">
-              <button class="btn btn-outline-success" @click="search()">검색</button>
+              <button class="btn btn-outline-danger" @click="deleteAll()">선택삭제</button>
+            </div>
+            <div class="col-auto">
+              <button class="btn btn-outline-primary" @click="search()">검색</button>
             </div>
           </div>
         </form>
@@ -49,7 +52,7 @@
   
   <script setup lang="ts">
     import { onMounted, reactive, ref } from 'vue';
-    import { getApi } from '@/assets/ts/plugins/axios';
+    import { getApi, postApi } from '@/assets/ts/plugins/axios';
     import Pagination from '@/components/common/Pagination.vue';
     import common from '@/assets/ts/lib/common';
     import Table from '@/components/common/elements/basic/Table.vue';
@@ -112,9 +115,16 @@
 
       getApi("/stock/goods/getList", state.form).then((res) => {
         items.value.splice(0)
+        
         items.value = res.data
 
         rowCount.value = items.value.length
+      })
+    }
+
+    function deleteAll() {
+      postApi("/stock/goods/deleteAll", checkedlist.value).then(() => {
+        search()
       })
     }
 

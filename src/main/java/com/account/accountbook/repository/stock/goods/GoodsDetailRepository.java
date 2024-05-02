@@ -7,5 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import com.account.accountbook.entity.stock.goods.GoodsDetail;
 
 public interface GoodsDetailRepository extends JpaRepository<GoodsDetail, Integer>, GoodsCustomRepository {
-    List<GoodsDetail> findByGoodsCode(String goodsCode);
+    List<GoodsDetail> findByGoodsCodeAndDeleteYn(String goodsCode, String deleteYn);
+
+    void deleteByGoodsCode(String goodsCode);
 }

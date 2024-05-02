@@ -4,7 +4,6 @@ import java.security.Timestamp;
 
 import org.modelmapper.ModelMapper;
 
-import com.account.accountbook.entity.stock.goods.Goods;
 import com.account.accountbook.entity.stock.goods.GoodsDetail;
 import com.querydsl.core.Tuple;
 
@@ -40,6 +39,8 @@ public class GoodsDetailDto {
   private String spec;
 
   private String useYn;
+
+  private String deleteYn;
   
   private Timestamp createDate;
   

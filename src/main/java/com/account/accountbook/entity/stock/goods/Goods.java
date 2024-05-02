@@ -64,6 +64,9 @@ public class Goods {
   @Column(name = "use_yn")
   private String useYn;
 
+  @Column(name = "delete_yn")
+  private String deleteYn;
+
   @CreatedDate
   @Column(name = "create_date", length = 100)
   private Timestamp createDate;

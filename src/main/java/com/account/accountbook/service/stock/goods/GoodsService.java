@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
 
 import com.account.accountbook.dto.stock.goods.GoodsDetailDto;
@@ -60,7 +61,7 @@ public class GoodsService {
     }
 
     public List<GoodsDetailDto> getGoodsDetail(String goodsCode) {
-        List<GoodsDetail> goodsDetailList = goodsDetailRepository.findByGoodsCode(goodsCode);
+        List<GoodsDetail> goodsDetailList = goodsDetailRepository.findByGoodsCodeAndDeleteYn(goodsCode, "N");
 
         List<GoodsDetailDto> goodsDetailDtoList = new ArrayList<GoodsDetailDto>();
 
@@ -88,8 +89,8 @@ public class GoodsService {
         return seq;
     }
 
-    public int save(ObjectNode state) {
-        int result = 0;
+    public String save(ObjectNode state) {
+        String result = "";
 
         ObjectMapper mapper = new ObjectMapper();   // JSON을 Object화 하기 위한 Jackson ObjectMapper 이용
 
@@ -103,12 +104,12 @@ public class GoodsService {
 
                 detailForm.setGoodsCode(masterForm.getGoodsCode());
 
-                detailForm.setGoodsDetailCode("S" + String.format("%02d", i + 1));
+                detailForm.setGoodsDetailCode("S" + String.format("%03d", i + 1));
 
                 goodsDetailRepository.save(detailForm);
             }
 
-            result = 1;
+            result = "insert";
         } catch (JsonProcessingException e) {
             e.printStackTrace();
         } catch (IllegalArgumentException e) {
@@ -117,6 +118,93 @@ public class GoodsService {
             e.printStackTrace();
         }
             
+        return result;
+    }
+
+    public String delete(Goods goods) {
+        String result = "";
+
+        try {
+            if(goods != null) {
+                Goods deleteGoods = goodsRepository.findByGoodsCode(goods.getGoodsCode());
+
+                deleteGoods.setDeleteYn("Y");
+
+                goodsRepository.save(deleteGoods);
+
+                List<GoodsDetail> deleteGoodsDetail = goodsDetailRepository.findByGoodsCodeAndDeleteYn(goods.getGoodsCode(), "N");
+
+                for(GoodsDetail goodsDetail: deleteGoodsDetail) {
+                    goodsDetail.setDeleteYn("Y");
+
+                    goodsDetailRepository.save(goodsDetail);
+                }
+                // goodsRepository.deleteByGoodsCode(goods.getGoodsCode());
+                // goodsDetailRepository.deleteByGoodsCode(goods.getGoodsCode());
+                result = "delete";
+            }
+        } catch (DataAccessException e) {
+            e.printStackTrace();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        
+        return result;
+    }
+
+    public String deleteRow(GoodsDetail goodsDetail) {
+        String result = "";
+
+        try {
+            if(goodsDetail != null) {               
+                goodsDetail.setDeleteYn("Y");
+
+                goodsDetailRepository.save(goodsDetail);
+                // goodsRepository.deleteByGoodsCode(goods.getGoodsCode());
+                // goodsDetailRepository.deleteByGoodsCode(goods.getGoodsCode());
+                result = "delete";
+            }
+        } catch (DataAccessException e) {
+            e.printStackTrace();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        
+        return result;
+    }
+
+    public String deleteAll(List<Goods> goodsList) {
+        String result = "";
+
+        try {
+            for(Goods goods: goodsList) {
+                if(goods != null) {
+                    Goods deleteGoods = goodsRepository.findByGoodsCode(goods.getGoodsCode());
+
+                    deleteGoods.setDeleteYn("Y");
+
+                    goodsRepository.save(deleteGoods);
+
+                    List<GoodsDetail> deleteGoodsDetail = goodsDetailRepository.findByGoodsCodeAndDeleteYn(goods.getGoodsCode(), "N");
+
+                    for(GoodsDetail goodsDetail: deleteGoodsDetail) {
+                        goodsDetail.setDeleteYn("Y");
+                        
+                        goodsDetailRepository.save(goodsDetail);
+                    }
+
+                    // goodsRepository.deleteByGoodsCode(temp.getGoodsCode());
+                    // goodsDetailRepository.deleteByGoodsCode(temp.getGoodsCode());
+                }
+            }
+
+            result = "delete";
+        } catch (DataAccessException e) {
+            e.printStackTrace();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        
         return result;
     }
 }
