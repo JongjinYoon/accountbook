@@ -37,7 +37,6 @@
                     :isAll="false" 
                     :required="true"
                     :readonly="readonly"
-                    :key="selectKey"
                     @change="getBarcodeSeq"
             />
           </div>
@@ -67,7 +66,6 @@
                     :id="'mainCompanyCode'" 
                     :isAll="false" 
                     :required="true"
-                    :key="selectKey"
             />
           </div>
           <div class="col-sm-4">
@@ -135,7 +133,7 @@
           </div>              
           <div class="col-sm-12">           
             <GridHeader :colCount="8" :gridHeader="gridHeader" />
-            <div v-for="(item, index) in rowCount" :key="index" class="row-grid row-cols-8">
+            <div v-for="(item, index) in rowCount" :key="index" class="row-grid">
               <div class="col-1 text-center border-bottom border-end border-start border-secondary rounded-start">
                 {{ item }}
               </div>
@@ -186,7 +184,6 @@
                             :id="'subCompanyCode'" 
                             :isAll="false" 
                             :required="true"
-                            :key="selectKey"
                 />
               </div>
               <div class="col col text-center border-bottom border-end border-secondary">
@@ -202,7 +199,7 @@
                 <button type="button" class="btn-close mt-2" aria-label="Close" @click="deleteRow(index)"></button>
               </div>
             </div>
-            <div class="row-grid mt-2 row-cols-8 justify-content-center"><button class="btn btn-success" @click="addRow()">+</button></div>
+            <div class="row-grid mt-2 row-cols-8 justify-content-center"><button class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#searchModal" @click="searchModal">+</button></div>
           </div>
         </div>
         <div class="row mb-6 justify-content-end">
@@ -219,8 +216,29 @@
       </form>
     </div>
   </div>
+  <SearchModal :id="'searchModal'" :title="'세부 디자인항목 조회'" @setData="addRow">
+    <template v-slot:searchGroup>
+      <ModalSearchGroup @searchModal="searchModal">      
+        <div class="col-md-3">
+          <ModalSelect v-model="state.modalForm.productCode" :items="productCodeList" :label="'제품구분'" :id="'productCode'" />
+        </div>  
+        <div class="col-md-3">
+          <ModalSelect v-model="state.modalForm.subCompanyCode" :items="companyCodeList" :label="'제작업체'" :id="'subCompanyCode'" />
+        </div>     
+        <div class="col-md-3">
+          <ModalInput v-model="state.modalForm.goodsCode" :type="'text'" :id="'goodsCode'" :placeholder="'상품코드'"/>
+        </div>
+      </ModalSearchGroup>
+    </template>
+    <template v-slot:table>
+      <ModalTable :list="list"
+                  :header="header" 
+                  :rowCount="tableRowCount"
+                  v-on:setCheckBox="setCheckBox"
+      />
+    </template>
+  </SearchModal>
 </template>
-
 
 <script lang="ts">
   export default { name: 'RegistGoods' }
@@ -237,7 +255,28 @@
   import GridInput from '@/components/common/elements/custom/grid/GridInput.vue';
   import GridSelect from '@/components/common/elements/custom/grid/GridSelect.vue';
   import DropdownInput from '@/components/common/elements/custom/DropdownInput.vue';
+  import SearchModal from '@/components/common/elements/custom/modal/SearchModal.vue';
+  import ModalInput from '@/components/common/elements/custom/modal/ModalInput.vue';
+  import ModalSearchGroup from '@/components/common/elements/custom/modal/ModalSearchGroup.vue';
+  import ModalSelect from '@/components/common/elements/custom/modal/ModalSelect.vue';
+  import ModalTable from '@/components/common/elements/custom/modal/ModalTable.vue';
   import common from '@/assets/ts/lib/common';
+
+  interface Item {
+    goodsDetailCode: string,
+    size: string,
+    texture: string,
+    detailCnt: number,
+    eachPrice: number,
+    configCnt: number,
+    subCompanyCode: string,
+    spec: string
+  }
+
+  interface Header {
+    key: string,
+    value: string
+  }
 
   interface selectItem {
     label: string,
@@ -249,10 +288,14 @@
     col?: string
   }
 
+  const items = ref<Item[]>([])
+  const list = ref<Item[]>([])
+  const checkedlist = ref<Item[]>([])
   const router = useRouter()
   const store = useStore()
-  const data = ref({})  
-  const rowCount = ref(3)
+  const data = ref({})
+  const rowCount = ref(0)
+  const tableRowCount = ref(0)
   const today = new Date()
   const state = reactive({
     masterForm: {
@@ -269,15 +312,7 @@
       totalProdPrice: 0, 
       goodsPrice: 0,
     },
-    // detailForm: Array(rowCount.value).fill({
-    //               size: "",
-    //               textureCode: "T01",
-    //               detailCnt: 0,
-    //               eachPrice: "",
-    //               configCnt: 0,
-    //               prodCompanyCode: "C01",
-    //               specCode: "lll"
-    //             }) /* fill함수는 동일한 객체를 참조하기 때문에 배열의 모든 요소가 같은 반응성을 갖게됨 */
+    /* fill함수는 동일한 객체를 참조하기 때문에 배열의 모든 요소가 같은 반응성을 갖게됨 */
     detailForm: Array.from({ length: rowCount.value }, () => ({
       goodsDetailCode: "",
       size: "",
@@ -286,9 +321,24 @@
       eachPrice: null as number,
       configCnt: null as number,
       subCompanyCode: "C01",
+      productCode: "",
       spec: ""
-    }))
+    })),
+    modalForm: {
+      productCode: "",
+      subCompanyCode: "",
+      goodsCode: ""
+    }
   })
+  const header = ref<Header[]>([
+    {key: "size", value: "사이즈"},
+    {key: "texture", value: "재질"},
+    {key: "detailCnt", value: "수량"},
+    {key: "eachPrice", value: "개별단가"},
+    {key: "configCnt", value: "구성수량"},
+    {key: "subCompanyCodeName", value: "제작업체"},
+    {key: "spec", value: "제작사양"}
+  ])
   const gridHeader = ref<gridHeaderItf[]>([
     { label: '번호', col: "1" }, 
     { label: '사이즈'}, 
@@ -305,7 +355,6 @@
   const textureCodeList = ref<selectItem[]>([])
   const specCodeList = ref<selectItem[]>([])
   const barcodeSeq = ref("")
-  const selectKey = ref(0)
   const readonly = ref(false)
   const isUpdate = ref(true) // update 초기값을 false로 해놓을 경우 search() 전에 watchEffect가 먼저 실행되어 바코드와 상품코드가 신규코드로 생성되어 초기값 true로 설정
 
@@ -380,6 +429,16 @@
     })
   }
 
+  function setViewList(viewList: Array<Item>) {
+    list.value.splice(0)
+    
+    list.value = viewList
+  }
+
+  function setCheckBox(param: Array<Item>) {
+    checkedlist.value = param
+  }
+
   function setSpec(index: number, label: string) {
     state.detailForm[index].spec = label
   }
@@ -389,18 +448,19 @@
   }
 
   function addRow() {
-    state.detailForm.push({
-      goodsDetailCode: "",
-      size: "",
-      texture: "T01",
-      detailCnt: null,
-      eachPrice: null,
-      configCnt: null,
-      subCompanyCode: "C01",
-      spec: ""
-    })
+    // state.detailForm.push({
+    //   goodsDetailCode: "",
+    //   size: "",
+    //   texture: "T01",
+    //   detailCnt: null,
+    //   eachPrice: null,
+    //   configCnt: null,
+    //   subCompanyCode: "C01",
+    //   productCode: "",
+    //   spec: ""
+    // })
 
-    rowCount.value++
+    // rowCount.value++
   }
 
   function deleteRow(index: number) {
@@ -419,6 +479,16 @@
         state.detailForm[index] = element
       })
     })
+  }
+
+  function searchModal() {
+    getApi("/stock/goods/getGoodsModal", state.modalForm).then((res) => {
+        items.value.splice(0)
+        
+        items.value = res.data
+
+        tableRowCount.value = items.value.length
+      })
   }
 
   function save() {

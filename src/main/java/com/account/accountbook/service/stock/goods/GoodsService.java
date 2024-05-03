@@ -9,6 +9,7 @@ import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
 
 import com.account.accountbook.dto.stock.goods.GoodsDetailDto;
+import com.account.accountbook.dto.stock.goods.GoodsDetailListDto;
 import com.account.accountbook.dto.stock.goods.GoodsDto;
 import com.account.accountbook.dto.stock.goods.GoodsListDto;
 import com.account.accountbook.entity.stock.goods.Goods;
@@ -71,6 +72,12 @@ public class GoodsService {
         }
 
         return goodsDetailDtoList;
+    }
+
+    public List<GoodsDetailListDto> getGoodsModal(String productCode, String subCompanyCode, String goodsCode) {
+        List<GoodsDetailListDto> goodsDetailList = goodsDetailRepository.getGoodsDetailList(productCode, subCompanyCode, goodsCode);
+
+        return goodsDetailList;
     }
 
     public String getBarcodeSeq(String productCode) {

@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.account.accountbook.dto.stock.goods.GoodsDetailDto;
+import com.account.accountbook.dto.stock.goods.GoodsDetailListDto;
 import com.account.accountbook.dto.stock.goods.GoodsDto;
 import com.account.accountbook.dto.stock.goods.GoodsListDto;
 import com.account.accountbook.entity.etc.code.Code;
@@ -68,6 +69,17 @@ public class GoodsController {
         result.put("detailForm", goodsDetail);
 
         return new ResponseEntity<>(result, HttpStatus.OK);
+    }
+
+    @GetMapping("/getGoodsModal")
+    public ResponseEntity getGoodsModal(
+        @RequestParam("productCode") String productCode, 
+        @RequestParam("subCompanyCode") String subCompanyCode,
+        @RequestParam("goodsCode") String goodsCode) {
+
+        List<GoodsDetailListDto> goodsDetailList = goodsService.getGoodsModal(productCode, subCompanyCode, goodsCode);
+
+        return new ResponseEntity<>(goodsDetailList, HttpStatus.OK);
     }
 
     @GetMapping("/getBarcodeSeq")

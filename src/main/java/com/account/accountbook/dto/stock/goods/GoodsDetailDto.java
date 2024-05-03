@@ -34,7 +34,7 @@ public class GoodsDetailDto {
 
   private String subCompanyCode;
 
-  //private String subCompanyCodeName;
+  private String productCode;
 
   private String spec;
 

@@ -55,17 +55,20 @@ export default {
       return obj;
     },
 
-    sessionStorageInit(param: Object) {
-      
+    sessionStorageInit(param: Object) {      
       const form = JSON.parse(sessionStorage.getItem("form"))         // 이전 파라미터
+
       const initForm = JSON.parse(sessionStorage.getItem("initForm")) // 해당 페이지의 초기 파라미터
+
       const isRouteBack = store.state.isRouteBack                     // router.back() 여부
 
       if(_.isEmpty(initForm) || JSON.stringify(Object.keys(param)) !== JSON.stringify(Object.keys(initForm))) { // 최초 진입시 파라미터 설정
         sessionStorage.setItem("form", JSON.stringify(param))
+
         sessionStorage.setItem("initForm", JSON.stringify(param))
       } else if(isRouteBack) { // router.back()으로 이동해 왔다면 이전 파라미터 그대로 리턴
         store.commit('setIsRouteBack', false)
+        
         return form
       } else { // 파라미터 반영
         sessionStorage.setItem("form", JSON.stringify(param))
@@ -73,7 +76,11 @@ export default {
       
       return JSON.parse(sessionStorage.getItem("form"))
     },
-
+    /**
+     * 
+     * @param param code table의 데이터
+     * @returns Array [{code: codeName}]
+     */
     setSelectItems(param: Array<selectItf>) {
       const codeList: Array<selectItem> = []
 

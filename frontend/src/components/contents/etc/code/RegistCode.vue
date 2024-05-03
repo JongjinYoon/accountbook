@@ -46,7 +46,7 @@
         <div class="row g-3">
           <div class="col-sm-6">
             <div class="my-5">   
-              <TwoRadio v-model="state.form.useYn" 
+              <Radio v-model="state.form.useYn" 
                         :name="'useYn'" 
                         :label1="'사용'" 
                         :label2="'미사용'" 
@@ -78,7 +78,7 @@
   import { getApi, postApi } from '@/assets/ts/plugins/axios';
   import Input from '@/components/common/elements/basic/Input.vue';
   import Select from '@/components/common/elements/basic/Select.vue';
-  import TwoRadio from '@/components/common/elements/basic/TwoRadio.vue';
+  import Radio from '@/components/common/elements/basic/Radio.vue';
   import { onMounted, reactive, ref } from 'vue';
   import { useRouter } from 'vue-router';
   import { useStore } from '@/assets/ts/plugins/store';

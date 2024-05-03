@@ -50,6 +50,9 @@ public class GoodsDetail extends BaseEntity {
   
   @Column(name = "sub_company_code")
   private String subCompanyCode;
+
+  @Column(name = "product_code")
+  private String productCode;
   
   @Column(name = "spec")
   private String spec;  
