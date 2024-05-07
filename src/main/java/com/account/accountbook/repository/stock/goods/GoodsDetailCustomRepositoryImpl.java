@@ -1,13 +1,10 @@
 package com.account.accountbook.repository.stock.goods;
 
-import java.util.HashMap;
 import java.util.List;
 import org.springframework.stereotype.Repository;
 
 import com.account.accountbook.dto.stock.goods.GoodsDetailListDto;
-import com.account.accountbook.dto.stock.goods.GoodsListDto;
-import com.account.accountbook.entity.common.QCode;
-import com.account.accountbook.entity.goods.QGoods;
+import com.account.accountbook.entity.etc.code.QCode;
 import com.account.accountbook.entity.stock.goods.QGoodsDetail;
 import com.account.accountbook.utils.QUtils;
 import com.querydsl.core.types.ExpressionUtils;

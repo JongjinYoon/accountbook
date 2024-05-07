@@ -6,6 +6,7 @@ build/
 !**/src/test/**/build/
 src/main/resources/static/
 frontend/vue.config.js
+src/main/generated
 
 ### STS ###
 .apt_generated
