@@ -3,11 +3,9 @@ package com.account.accountbook.service.stock.goods;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
-
 import com.account.accountbook.dto.stock.goods.GoodsDetailDto;
 import com.account.accountbook.dto.stock.goods.GoodsDetailListDto;
 import com.account.accountbook.dto.stock.goods.GoodsDto;
@@ -20,7 +18,6 @@ import com.account.accountbook.utils.StringUtil;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
@@ -42,19 +39,6 @@ public class GoodsService {
         return result;
     }
 
-    // public List<GoodsDto> getList(HashMap<String, String> params) {
-    //     List<Goods> goodsList = goodsRepository.getGoodsList(params);
-
-    //     List<GoodsDto> goodsDtoList = new ArrayList<GoodsDto>();
-
-    //     for(Goods temp: goodsList) {
-    //         GoodsDto goodsDto = GoodsDto.of(temp);
-    //         goodsDtoList.add(goodsDto);
-    //     }
-
-    //     return goodsDtoList;
-    // }
-
     public GoodsDto getGoodsMaster(String goodsCode) {
         GoodsDto result = GoodsDto.of(goodsRepository.findByGoodsCode(goodsCode));
 
@@ -70,7 +54,7 @@ public class GoodsService {
             GoodsDetailDto goodsDetailDto = GoodsDetailDto.of(temp);
             goodsDetailDtoList.add(goodsDetailDto);
         }
-
+        
         return goodsDetailDtoList;
     }
 
@@ -104,16 +88,33 @@ public class GoodsService {
         try {
             Goods masterForm = mapper.treeToValue(state.get("masterForm"), Goods.class);
 
+            String goodsCode = masterForm.getGoodsCode();
+
             goodsRepository.save(masterForm);
 
+            //세부 디자인 입력, 수정
             for(int i = 0; i < state.get("detailForm").size(); i++) {
                 GoodsDetail detailForm = mapper.treeToValue(state.get("detailForm").get(i), GoodsDetail.class);
 
-                detailForm.setGoodsCode(masterForm.getGoodsCode());
+                detailForm.setGoodsCode(goodsCode);
 
-                detailForm.setGoodsDetailCode("S" + String.format("%03d", i + 1));
+                //신규 입력 데이터 key 설정
+                if(detailForm.getGoodsDetailCode() == "" || detailForm.getGoodsDetailCode() == null) {
+                    String maxValue = goodsDetailRepository.getMaxGoodsDetailCode(goodsCode);
+
+                    int suffix = (maxValue == null ? 0 : Integer.parseInt(maxValue.substring(1, 4)));
+
+                    detailForm.setGoodsDetailCode("S" + String.format("%03d", suffix + 1));
+                }
+                    
 
                 goodsDetailRepository.save(detailForm);
+            }
+            // 세부 디자인 삭제
+            for(int i = 0; i < state.get("deleteForm").size(); i++) {
+                GoodsDetail deleteForm = mapper.treeToValue(state.get("deleteForm").get(i), GoodsDetail.class);
+
+                goodsDetailRepository.save(deleteForm);
             }
 
             result = "insert";

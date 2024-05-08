@@ -120,16 +120,6 @@
             <div class="col-auto">
               <h4 class="mb-1">세부 디자인 항목</h4> 
             </div>
-            <!-- <div class="col-auto align-self-end">
-              <div class="row">
-              <div class="col-auto">
-                <button class="w-10 btn btn-outline-primary rounded-pill" @click="addRow()">행추가</button>
-              </div>
-              <div class="col-auto">
-                <button class="w-10 btn btn-outline-danger rounded-pill" @click="deleteRow()">행삭제</button>
-              </div>
-            </div>
-            </div> -->
           </div>              
           <div class="col-sm-12">           
             <GridHeader :colCount="8" :gridHeader="gridHeader" />
@@ -199,7 +189,7 @@
                 <button type="button" class="btn-close mt-2" aria-label="Close" @click="deleteRow(index)"></button>
               </div>
             </div>
-            <div class="row-grid mt-2 row-cols-8 justify-content-center"><button class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#searchModal" @click="searchModal">+</button></div>
+            <div class="row-grid mt-2 row-cols-8 justify-content-center"><button class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#searchModal" @click="initModal">+</button></div>
           </div>
         </div>
         <div class="row mb-6 justify-content-end">
@@ -216,7 +206,7 @@
       </form>
     </div>
   </div>
-  <SearchModal :id="'searchModal'" :title="'세부 디자인항목 조회'" @setData="addRow">
+  <SearchModal :id="'searchModal'" :title="'세부 디자인항목 조회'" @setData="setData">
     <template v-slot:searchGroup>
       <ModalSearchGroup @searchModal="searchModal">      
         <div class="col-md-3">
@@ -234,7 +224,12 @@
       <ModalTable :list="list"
                   :header="header" 
                   :rowCount="tableRowCount"
-                  v-on:setCheckBox="setCheckBox"
+                  v-on:setModalCheck="setModalCheck"
+      />
+    </template>
+    <template v-slot:pagination>
+      <Pagination :items="items" 
+                v-on:setViewList="setViewList" 
       />
     </template>
   </SearchModal>
@@ -260,6 +255,7 @@
   import ModalSearchGroup from '@/components/common/elements/custom/modal/ModalSearchGroup.vue';
   import ModalSelect from '@/components/common/elements/custom/modal/ModalSelect.vue';
   import ModalTable from '@/components/common/elements/custom/modal/ModalTable.vue';
+  import Pagination from '@/components/common/Pagination.vue';
   import common from '@/assets/ts/lib/common';
 
   interface Item {
@@ -270,7 +266,9 @@
     eachPrice: number,
     configCnt: number,
     subCompanyCode: string,
-    spec: string
+    productCode: string,
+    spec: string,
+    deleteYn: string
   }
 
   interface Header {
@@ -278,57 +276,74 @@
     value: string
   }
 
-  interface selectItem {
+  interface SelectItem {
     label: string,
     value: string
   }
 
-  interface gridHeaderItf {
+  interface GridHeaderItf {
     label: string,
     col?: string
   }
 
-  const items = ref<Item[]>([])
-  const list = ref<Item[]>([])
-  const checkedlist = ref<Item[]>([])
-  const router = useRouter()
-  const store = useStore()
-  const data = ref({})
-  const rowCount = ref(0)
-  const tableRowCount = ref(0)
-  const today = new Date()
+  const items           = ref<Item[]>([])
+  const list            = ref<Item[]>([])
+  const checkedData     = ref<Item>()
+  const router          = useRouter()
+  const store           = useStore()
+  const data            = ref({})
+  const rowCount        = ref(0)
+  const tableRowCount   = ref(0)
+  const today           = new Date()
+  const initMasterForm  = {
+    goodsName: "",
+    manufactureDate: today.getFullYear() + "." + String(today.getMonth() + 1).padStart(2, '0'),
+    barcode: 0,
+    productCode: "P00",
+    goodsCode: "",
+    configPackage: "",
+    mainCompanyCode: "C01",
+    designCnt: rowCount.value,
+    goodsCnt: 0,
+    totalProdCnt: 0,
+    totalProdPrice: 0, 
+    goodsPrice: 0
+  }
+  const initDetailForm = {
+    goodsDetailCode: "",
+    size: "",
+    texture: "",
+    detailCnt: null as number,
+    eachPrice: null as number,
+    configCnt: null as number,
+    subCompanyCode: "C01",
+    productCode: "",
+    spec: "",
+    deleteYn: "N"
+  }
+  const initModalForm = {
+    productCode: "",
+    subCompanyCode: "",
+    goodsCode: ""
+  }
   const state = reactive({
-    masterForm: {
-      goodsName: "",
-      manufactureDate: today.getFullYear() + "." + String(today.getMonth() + 1).padStart(2, '0'),
-      barcode: 0,
-      productCode: "P00",
-      goodsCode: "",
-      configPackage: "",
-      mainCompanyCode: "C01",
-      designCnt: rowCount.value,
-      goodsCnt: 0,
-      totalProdCnt: 0,
-      totalProdPrice: 0, 
-      goodsPrice: 0,
-    },
-    /* fill함수는 동일한 객체를 참조하기 때문에 배열의 모든 요소가 같은 반응성을 갖게됨 */
-    detailForm: Array.from({ length: rowCount.value }, () => ({
-      goodsDetailCode: "",
-      size: "",
-      texture: "",
-      detailCnt: null as number,
-      eachPrice: null as number,
-      configCnt: null as number,
-      subCompanyCode: "C01",
-      productCode: "",
-      spec: ""
-    })),
-    modalForm: {
-      productCode: "",
-      subCompanyCode: "",
-      goodsCode: ""
-    }
+    /**
+     * goods_tb
+     */
+    masterForm: initMasterForm,
+    /**
+     * goods_detail_tb
+     */
+    // fill함수는 동일한 객체를 참조하기 때문에 배열의 모든 요소가 같은 반응성을 갖게되어 from함수 사용    
+    detailForm: Array.from({ length: rowCount.value }, () => (initDetailForm)),
+    /**
+     * 행삭제 데이터
+     */
+    deleteForm: [],
+    /**
+     * 모달 검색 form
+     */
+    modalForm: initModalForm
   })
   const header = ref<Header[]>([
     {key: "size", value: "사이즈"},
@@ -339,7 +354,7 @@
     {key: "subCompanyCodeName", value: "제작업체"},
     {key: "spec", value: "제작사양"}
   ])
-  const gridHeader = ref<gridHeaderItf[]>([
+  const gridHeader = ref<GridHeaderItf[]>([
     { label: '번호', col: "1" }, 
     { label: '사이즈'}, 
     { label: '재질'}, 
@@ -350,13 +365,14 @@
     { label: '제작사양'},
     { label: '삭제', col: "1" }
   ])
-  const productCodeList = ref<selectItem[]>([])
-  const companyCodeList = ref<selectItem[]>([])
-  const textureCodeList = ref<selectItem[]>([])
-  const specCodeList = ref<selectItem[]>([])
-  const barcodeSeq = ref("")
-  const readonly = ref(false)
-  const isUpdate = ref(true) // update 초기값을 false로 해놓을 경우 search() 전에 watchEffect가 먼저 실행되어 바코드와 상품코드가 신규코드로 생성되어 초기값 true로 설정
+  const productCodeList = ref<SelectItem[]>([])
+  const companyCodeList = ref<SelectItem[]>([])
+  const textureCodeList = ref<SelectItem[]>([])
+  const specCodeList    = ref<SelectItem[]>([])
+  const barcodeSeq      = ref("")
+  const readonly        = ref(false)
+  // update 초기값을 false로 해놓을 경우 search() 전에 watchEffect가 먼저 실행되어 바코드와 상품코드가 신규코드로 생성되므로 초기값 true로 설정
+  const isUpdate        = ref(true)
 
   // 반응형 데이터의 값 변경 이벤트 발생 시 처리 로직
   watchEffect(() => {
@@ -377,26 +393,29 @@
     state.masterForm.totalProdCnt = state.detailForm.reduce((total, item) => total + item.detailCnt, 0)
   })
 
+  /**
+   * 컴포넌트 초기화
+   */
   function initComponent() {
     if(history.state.searchParams != null && history.state.searchParams != 'undefined') {    
       data.value = JSON.parse(history.state.searchParams)
 
       readonly.value = true
 
+      isUpdate.value = false
+
       search()
     }
-
-    isUpdate.value = false
     
-    getProductCode()
+    getProductCode() // 제품코드
 
-    getCompanyCode()
+    getCompanyCode() // 제작업체코드
 
-    getTextureCode()
+    getTextureCode() // 재질코드
 
-    getSpec()
+    getSpec()        // 제품사양코드
 
-    getBarcodeSeq()
+    getBarcodeSeq()  // 바코드 끝 4자리
   }
 
   function getProductCode() {
@@ -429,14 +448,22 @@
     })
   }
 
+  /**
+   * pagination에서 넘어온 데이터를 table에 보낼 데이터에 담는다.
+   * @param viewList pagination에서 넘어온 리스트
+   */
   function setViewList(viewList: Array<Item>) {
     list.value.splice(0)
     
     list.value = viewList
   }
-
-  function setCheckBox(param: Array<Item>) {
-    checkedlist.value = param
+  /**
+   * 모달에서 체크한 값을 checkedData에 세팅한다.
+   * @param param 체크된 행
+   */
+  function setModalCheck(param: Item) {
+    checkedData.value = initDetailForm
+    checkedData.value = param
   }
 
   function setSpec(index: number, label: string) {
@@ -447,25 +474,28 @@
     state.detailForm[index].texture = label
   }
 
-  function addRow() {
-    // state.detailForm.push({
-    //   goodsDetailCode: "",
-    //   size: "",
-    //   texture: "T01",
-    //   detailCnt: null,
-    //   eachPrice: null,
-    //   configCnt: null,
-    //   subCompanyCode: "C01",
-    //   productCode: "",
-    //   spec: ""
-    // })
-
-    // rowCount.value++
+  function setData() {
+    if(checkedData.value == null || checkedData.value == undefined) {
+      alert('체크된 값이 없습니다.')
+    } else {
+      state.detailForm[rowCount.value-1].size = checkedData.value.size
+      state.detailForm[rowCount.value-1].texture = checkedData.value.texture
+      state.detailForm[rowCount.value-1].detailCnt = checkedData.value.detailCnt
+      state.detailForm[rowCount.value-1].eachPrice = checkedData.value.eachPrice
+      state.detailForm[rowCount.value-1].configCnt = checkedData.value.configCnt
+      state.detailForm[rowCount.value-1].subCompanyCode = checkedData.value.subCompanyCode
+      state.detailForm[rowCount.value-1].spec = checkedData.value.spec
+      state.detailForm[rowCount.value-1].deleteYn = 'N'
+    }    
   }
 
   function deleteRow(index: number) {
-    postApi("/stock/goods/deleteRow", state.detailForm[index])
+    if(state.detailForm[index].goodsDetailCode != "") {
+      state.detailForm[index].deleteYn = 'Y'
 
+      state.deleteForm[state.deleteForm.length - 1] = state.detailForm[index]
+    }
+    
     state.detailForm.splice(index, 1)
 
     rowCount.value--
@@ -476,9 +506,23 @@
       state.masterForm = res.data.masterForm
 
       res.data.detailForm.forEach((element: any, index: number) => {
+        rowCount.value++
+
         state.detailForm[index] = element
       })
     })
+  }
+
+  function initModal() {
+    addRow()
+    
+    searchModal()
+  }
+
+  function addRow() {
+    state.detailForm[rowCount.value] = initDetailForm
+
+    rowCount.value++
   }
 
   function searchModal() {
@@ -486,7 +530,7 @@
         items.value.splice(0)
         
         items.value = res.data
-
+        
         tableRowCount.value = items.value.length
       })
   }

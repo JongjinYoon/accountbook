@@ -1,5 +1,4 @@
 <template>
-    <br>
       <table class="table table-hover border">
       <thead>
         <tr>
@@ -21,7 +20,7 @@
                     type="checkbox" 
                     :id="'checkbox' + index"
                     :checked="isChecked[index]"
-                    @click="setCheckBox(index)"
+                    @click="setModalCheck(index)"
             >
           </td>
           <td v-for="(value, key) in item" :key="key">{{ value }}</td>
@@ -31,89 +30,63 @@
   </template>
   
   <script lang="ts">
-    export default { name: 'Table' }
+    export default { name: 'ModalTable' }
   </script>
   
   <script setup lang="ts">
     import { PropType, computed, onMounted, ref, watch } from 'vue';
-    import _ from 'lodash'
+    import common from '@/assets/ts/lib/common';
   
     interface item {
       [key: string]: number | string | boolean
     }
+
+    interface header {
+      key: string,
+      value: string
+    }
   
     const props = defineProps({
       list: Array as PropType<item[]>,
-      header: Object,
+      header: Array as PropType<header[]>,
       searchParams: Array as PropType<string[]>,
       link: String,
       rowCount: Number
     })
   
     const emit = defineEmits([
-      'setCheckBox'
+      'setModalCheck'
     ])
   
     const items = ref<item[]>([])
-    const keys = ref<string[]>([])
-    const checkedlist = ref<item[]>([])
-    const isCheckAll = ref(false)
     const isChecked = computed(() => {
       const Arr = ref<boolean[]>(Array(props.list.length).fill(false)) 
       return Arr.value
     })
     
     function setViewList() {
-      keys.value.splice(0)
-  
-      items.value.splice(0)
-  
-      for(let i = 0; i < props.header.length; i++) {
-        keys.value[i] = props.header[i].key 
-      }
-      
-      for(let j = 0; j < props.list.length; j++) {
-        items.value.push(_.pick(props.list[j], keys.value)) 
-      }
+      items.value = common.setTable(props.header, props.list)
     }
   
-    function setCheckBox(index: number) {
-      isChecked.value[index] = !isChecked.value[index]
-  
-      if(isChecked.value.every((value) => value === true)) isCheckAll.value = true
-      else isCheckAll.value = false
-  
-      if(isChecked.value[index]) checkedlist.value[index] = props.list[index]
-      else checkedlist.value[index] = {}
-      
-      emit('setCheckBox', checkedlist.value)
+    function setModalCheck(index: number) {
+      for(let i = 0; i < isChecked.value.length; i++) {
+        if(i == index) isChecked.value[i] = true
+        else isChecked.value[i] = false
+      }
+      emit('setModalCheck', props.list[index])
     }
+    
+    watch (
+      () => props.list,
   
-    function setCheckBoxAll() {
-      isCheckAll.value = !isCheckAll.value
-  
-      if(isCheckAll.value) {
-        isChecked.value.fill(true)
-        checkedlist.value = _.cloneDeep(props.list)
-      } else {
-        isChecked.value.fill(false)
-        checkedlist.value.splice(0)
-      }    
-  
-      emit('setCheckBox', checkedlist.value)
-    }  
-  
-    // watch (
-    //   () => props.list,
-  
-    //   (list) => {
-    //     if (list) { 
-    //       setViewList()
-    //     }
-    //   },
+      (list) => {
+        if (list) { 
+          setViewList()
+        }
+      },
       
-    //   { immediate: true }
-    // )
+      { immediate: true }
+    )
     
     onMounted(() => {
       setViewList()

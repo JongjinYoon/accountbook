@@ -2,7 +2,7 @@ import _ from "lodash"
 import store from "../plugins/store"
 
 interface item {
-  [key: string]: number | string
+  [key: string]: number | string | boolean
 }
 
 interface header {
@@ -27,9 +27,6 @@ export default {
     setTable(header: Array<header>, list: Array<item>): any {
       const items: Array<item> = []
       const keys: string[] = []
-
-      keys.splice(0)
-      items.splice(0)
       
       for(let i = 0; i < header.length; i++) {
         keys[i] = header[i].key 

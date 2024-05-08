@@ -6,7 +6,7 @@
         <th scope="col" class="text-center">
           <input class="form-check-input" type="checkbox" id="checkboxAll" :checked="isCheckAll" @click="setCheckBoxAll">
         </th>
-        <th scope="col" v-for="(item, index) in header" :key="index" :colspan="colspanArr[Number(index)]">{{ item.value }}</th>
+        <th scope="col" v-for="(item, index) in header" :key="index" >{{ item.value }}</th>
       </tr>
     </thead>
     <tbody v-if="props.rowCount == 0" class="table-group-divider">
@@ -38,14 +38,20 @@
   import { PropType, computed, onMounted, ref, watch } from 'vue';
   import _ from 'lodash'
   import { RouteLocationRaw, useRouter } from 'vue-router';
+  import common from '@/assets/ts/lib/common';
 
   interface item {
     [key: string]: number | string | boolean
   }
 
+  interface header {
+    key: string,
+    value: string
+  }
+
   const props = defineProps({
     list: Array as PropType<item[]>,
-    header: Object,
+    header: Array as PropType<header[]>,
     searchParams: Array as PropType<string[]>,
     link: String,
     rowCount: Number
@@ -57,7 +63,6 @@
 
   const router = useRouter();
   const items = ref<item[]>([])
-  const keys = ref<string[]>([])
   const checkedlist = ref<item[]>([])
   const isCheckAll = ref(false)
   const isChecked = computed(() => {
@@ -66,17 +71,7 @@
   })
   
   function setViewList() {
-    keys.value.splice(0)
-
-    items.value.splice(0)
-
-    for(let i = 0; i < props.header.length; i++) {
-      keys.value[i] = props.header[i].key 
-    }
-    
-    for(let j = 0; j < props.list.length; j++) {
-      items.value.push(_.pick(props.list[j], keys.value)) 
-    }
+    items.value = common.setTable(props.header, props.list)   
   }
 
   function routerLink(index: number) {
@@ -108,16 +103,6 @@
 
     emit('setCheckBox', checkedlist.value)
   }
-
-  const colspanArr = computed(() => {
-    const Arr = ref<string[]>([])
-
-    for(let i in props.header) {
-      Arr.value[Number(i)] = props.header[i].colspan == undefined ? 1 : props.header[i].colspan
-    }
-
-    return Arr.value
-  })
 
   watch (
     () => props.list,

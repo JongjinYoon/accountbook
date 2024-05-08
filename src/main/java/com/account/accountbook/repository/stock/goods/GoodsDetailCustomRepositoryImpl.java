@@ -27,8 +27,8 @@ public class GoodsDetailCustomRepositoryImpl implements GoodsDetailCustomReposit
 
     @Override
     public List<GoodsDetailListDto> getGoodsDetailList(String productCode, String subCompanyCode, String goodsCode) {
-        Predicate productCodePredicate = QUtils.contains(goodsDetail.productCode, productCode);
-        Predicate subConpanyCodePredicate = QUtils.contains(goodsDetail.subCompanyCode, subCompanyCode);
+        Predicate productCodePredicate = QUtils.eq(goodsDetail.productCode, productCode);
+        Predicate subConpanyCodePredicate = QUtils.eq(goodsDetail.subCompanyCode, subCompanyCode);
         Predicate goodsCodePredicate = QUtils.contains(goodsDetail.goodsCode, goodsCode);
 
         List<GoodsDetailListDto> result = jpaQueryFactory
@@ -39,17 +39,28 @@ public class GoodsDetailCustomRepositoryImpl implements GoodsDetailCustomReposit
                             goodsDetail.detailCnt,
                             goodsDetail.eachPrice,
                             goodsDetail.configCnt,
+                            goodsDetail.subCompanyCode,
                             ExpressionUtils
                             .as(JPAExpressions
                                 .select(code.codeName)
                                 .from(code)
-                                .where(code.code.eq(goodsDetail.subCompanyCode)),"subCompanyCode"),
+                                .where(code.code.eq(goodsDetail.subCompanyCode)),"subCompanyCodeName"),
                             goodsDetail.spec
                     ))
             .from(goodsDetail)
-            .where(productCodePredicate, subConpanyCodePredicate, goodsCodePredicate, goodsDetail.useYn.eq("Y"), goodsDetail.deleteYn.eq("N"))
+            .where(productCodePredicate, subConpanyCodePredicate, goodsCodePredicate, goodsDetail.deleteYn.eq("N"))
             .fetch();
 
         return result;
+    }
+
+    @Override
+    public String getMaxGoodsDetailCode(String goodsCode) {
+        Predicate goodsCodePredicate = QUtils.eq(goodsDetail.goodsCode, goodsCode);
+        // 최댓값 추출
+        return jpaQueryFactory.select(goodsDetail.goodsDetailCode.max())
+                                                .from(goodsDetail)
+                                                .where(goodsCodePredicate)
+                                                .fetchOne();        
     }
 }

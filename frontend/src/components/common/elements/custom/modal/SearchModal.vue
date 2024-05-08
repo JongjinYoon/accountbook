@@ -11,9 +11,10 @@
             <slot name="searchGroup"></slot>
             <hr>
             <slot name="table"></slot>
+            <slot name="pagination"></slot>
         </div>
         <div class="modal-footer">
-            <button type="button" class="btn btn-primary" @click="$emit('setData')">저장</button>
+            <button type="button" class="btn btn-primary" data-bs-dismiss="modal" @click="emit('setData')">저장</button>
             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">닫기</button>
         </div>
         </div>
