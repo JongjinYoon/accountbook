@@ -309,18 +309,6 @@
     totalProdPrice: 0, 
     goodsPrice: 0
   }
-  const initDetailForm = {
-    goodsDetailCode: "",
-    size: "",
-    texture: "",
-    detailCnt: null as number,
-    eachPrice: null as number,
-    configCnt: null as number,
-    subCompanyCode: "C01",
-    productCode: "",
-    spec: "",
-    deleteYn: "N"
-  }
   const initModalForm = {
     productCode: "",
     subCompanyCode: "",
@@ -335,11 +323,33 @@
      * goods_detail_tb
      */
     // fill함수는 동일한 객체를 참조하기 때문에 배열의 모든 요소가 같은 반응성을 갖게되어 from함수 사용    
-    detailForm: Array.from({ length: rowCount.value }, () => (initDetailForm)),
+    detailForm: Array.from({ length: rowCount.value }, () => ({
+      goodsDetailCode: "",
+      size: "",
+      texture: "",
+      detailCnt: null as number,
+      eachPrice: null as number,
+      configCnt: null as number,
+      subCompanyCode: "C01",
+      productCode: "",
+      spec: "",
+      deleteYn: "N"
+    })),
     /**
      * 행삭제 데이터
      */
-    deleteForm: [],
+    deleteForm: Array.from({ length: rowCount.value }, () => ({
+      goodsDetailCode: "",
+      size: "",
+      texture: "",
+      detailCnt: null as number,
+      eachPrice: null as number,
+      configCnt: null as number,
+      subCompanyCode: "C01",
+      productCode: "",
+      spec: "",
+      deleteYn: "N"
+    })),
     /**
      * 모달 검색 form
      */
@@ -462,7 +472,18 @@
    * @param param 체크된 행
    */
   function setModalCheck(param: Item) {
-    checkedData.value = initDetailForm
+    checkedData.value = {
+      goodsDetailCode: "",
+      size: "",
+      texture: "",
+      detailCnt: null as number,
+      eachPrice: null as number,
+      configCnt: null as number,
+      subCompanyCode: "C01",
+      productCode: "",
+      spec: "",
+      deleteYn: "N"
+    }
     checkedData.value = param
   }
 
@@ -520,7 +541,18 @@
   }
 
   function addRow() {
-    state.detailForm[rowCount.value] = initDetailForm
+    state.detailForm[rowCount.value] = {
+      goodsDetailCode: "",
+      size: "",
+      texture: "",
+      detailCnt: null as number,
+      eachPrice: null as number,
+      configCnt: null as number,
+      subCompanyCode: "C01",
+      productCode: "",
+      spec: "",
+      deleteYn: "N"
+    }
 
     rowCount.value++
   }

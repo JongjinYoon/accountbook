@@ -69,11 +69,16 @@
     }
   
     function setModalCheck(index: number) {
+      let checkedValue: item = {}
       for(let i = 0; i < isChecked.value.length; i++) {
-        if(i == index) isChecked.value[i] = true
+        if(i == index) {
+          isChecked.value[i] = !isChecked.value[i]
+          isChecked.value[i] == true ? checkedValue = props.list[index] : checkedValue = null
+        }
         else isChecked.value[i] = false
       }
-      emit('setModalCheck', props.list[index])
+      
+      emit('setModalCheck', checkedValue)
     }
     
     watch (
