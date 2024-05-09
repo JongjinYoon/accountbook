@@ -338,18 +338,7 @@
     /**
      * 행삭제 데이터
      */
-    deleteForm: Array.from({ length: rowCount.value }, () => ({
-      goodsDetailCode: "",
-      size: "",
-      texture: "",
-      detailCnt: null as number,
-      eachPrice: null as number,
-      configCnt: null as number,
-      subCompanyCode: "C01",
-      productCode: "",
-      spec: "",
-      deleteYn: "N"
-    })),
+    deleteForm: [],
     /**
      * 모달 검색 form
      */
@@ -514,7 +503,7 @@
     if(state.detailForm[index].goodsDetailCode != "") {
       state.detailForm[index].deleteYn = 'Y'
 
-      state.deleteForm[state.deleteForm.length - 1] = state.detailForm[index]
+      state.deleteForm[state.deleteForm.length] = state.detailForm[index]
     }
     
     state.detailForm.splice(index, 1)
