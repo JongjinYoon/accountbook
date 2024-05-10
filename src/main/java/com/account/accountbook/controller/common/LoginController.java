@@ -54,10 +54,15 @@ public class LoginController {
     @PostMapping("/logout")
     public ResponseEntity logout(HttpServletResponse res) {
         Cookie cookie = new Cookie("token", null);
+
+        cookie.setHttpOnly(true); // XSS 방지
+
         cookie.setPath("/");
+
         cookie.setMaxAge(0);
 
         res.addCookie(cookie);
+
         return new ResponseEntity<>(HttpStatus.OK);
     }
 

@@ -19,8 +19,6 @@ import com.account.accountbook.dto.stock.goods.GoodsDetailDto;
 import com.account.accountbook.dto.stock.goods.GoodsDetailListDto;
 import com.account.accountbook.dto.stock.goods.GoodsDto;
 import com.account.accountbook.dto.stock.goods.GoodsListDto;
-import com.account.accountbook.entity.stock.goods.Goods;
-import com.account.accountbook.entity.stock.goods.GoodsDetail;
 import com.account.accountbook.service.common.JwtService;
 import com.account.accountbook.service.stock.goods.GoodsService;
 import com.fasterxml.jackson.databind.node.ObjectNode;
