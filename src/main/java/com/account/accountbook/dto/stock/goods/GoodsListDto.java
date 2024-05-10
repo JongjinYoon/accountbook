@@ -50,14 +50,6 @@ public class GoodsListDto {
 
   private String deleteYn;
   
-  private Timestamp createDate;
-  
-  private String createUser;
-  
-  private Timestamp modifyDate;
-  
-  private String modifyUser;
-
   private static ModelMapper modelMapper = new ModelMapper();
 
   public static GoodsDto of(Goods goods) {

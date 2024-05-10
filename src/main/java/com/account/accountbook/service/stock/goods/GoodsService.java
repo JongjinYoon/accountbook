@@ -129,7 +129,7 @@ public class GoodsService {
         return result;
     }
 
-    public String delete(Goods goods) {
+    public String delete(GoodsDto goods) {
         String result = "";
 
         try {
@@ -160,14 +160,16 @@ public class GoodsService {
         return result;
     }
 
-    public String deleteRow(GoodsDetail goodsDetail) {
+    public String deleteRow(GoodsDetailDto goodsDetail) {
         String result = "";
 
         try {
             if(goodsDetail != null) {               
                 goodsDetail.setDeleteYn("Y");
 
-                goodsDetailRepository.save(goodsDetail);
+                GoodsDetail goodsDetailEntity = goodsDetail.toEntity();
+                
+                goodsDetailRepository.save(goodsDetailEntity);
                 // goodsRepository.deleteByGoodsCode(goods.getGoodsCode());
                 // goodsDetailRepository.deleteByGoodsCode(goods.getGoodsCode());
                 result = "delete";
@@ -181,11 +183,11 @@ public class GoodsService {
         return result;
     }
 
-    public String deleteAll(List<Goods> goodsList) {
+    public String deleteAll(List<GoodsDto> goodsList) {
         String result = "";
 
         try {
-            for(Goods goods: goodsList) {
+            for(GoodsDto goods: goodsList) {
                 if(goods != null) {
                     Goods deleteGoods = goodsRepository.findByGoodsCode(goods.getGoodsCode());
 

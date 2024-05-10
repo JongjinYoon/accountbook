@@ -8,13 +8,10 @@
   </div> -->
   <div v-else>
     <TopMenu v-on:setMenuCode="setMenuCode"/>
-    <div class="container-fluid" style="background-color: #F9F9F9">
+    <div class="container-fluid vh-100" style="background-color: #F9F9F9">
       <div class="row">
         <SideMenu v-bind:upperMenuCode="upperMenuCode" v-on:setMenuCode="setMenuCode"/>      
         <main class="col-md-9 ms-sm-auto col-lg-10 px-md-5">
-          <!-- <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom px-md-2">
-            <h1 class="h3"></h1>
-          </div> -->
           <nav class="mt-5" style="--bs-breadcrumb-divider: url(&#34;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='currentColor'/%3E%3C/svg%3E&#34;);" aria-label="breadcrumb">
             <ol class="breadcrumb">
               <li class="breadcrumb-item"><router-link to="/home">Home</router-link></li>              
@@ -74,13 +71,7 @@
     },
     mounted() {
     }
-  });
-  //const upperMenuCode = ref('ROOT')
-
-  // function setSideMenu(menuCode: string) { // eslint-disable-line no-unused-vars
-  //     console.log(upperMenuCode.value)
-  //     upperMenuCode.value = menuCode
-  // }
+  })
 </script>
 
 <style>

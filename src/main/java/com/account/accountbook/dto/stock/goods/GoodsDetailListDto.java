@@ -43,14 +43,6 @@ public class GoodsDetailListDto {
   private String useYn;
 
   private String deleteYn;
-  
-  private Timestamp createDate;
-  
-  private String createUser;
-  
-  private Timestamp modifyDate;
-  
-  private String modifyUser;
 
   private static ModelMapper modelMapper = new ModelMapper();
 

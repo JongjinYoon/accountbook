@@ -57,13 +57,15 @@ public class CodeService {
         return upperCodeDtoList;
     }
 
-    public String save(Code code) {
+    public String save(CodeDto code) {
         String result = "";
 
         code.setOwner("owner01");
 
         try {
-            codeRepository.save(code);
+            Code codeEntity = code.toEntity();
+
+            codeRepository.save(codeEntity);
             
             result = "insert";
         } catch (DataAccessException e) {
@@ -73,10 +75,13 @@ public class CodeService {
         return result;
     }
 
-    public String delete(Code code) {
+    public String delete(CodeDto code) {
         String result = "";
         try {
-            codeRepository.delete(code);
+            Code codeEntity = code.toEntity();
+
+            codeRepository.delete(codeEntity);
+
             result = "delete";
         } catch (DataAccessException e) {
             e.printStackTrace();
@@ -85,11 +90,12 @@ public class CodeService {
         return result;
     }
 
-    public String deleteAll(List<Code> code) {
+    public String deleteAll(List<CodeDto> code) {
         String result = "";
         try {
-            for(Code temp: code) {
-                if(temp != null) codeRepository.deleteByUpperCodeAndCode(temp);
+            for(CodeDto temp: code) {
+                Code codeEntity = temp.toEntity();
+                if(temp != null) codeRepository.deleteByUpperCodeAndCode(codeEntity);
             }
             result = "delete";
         } catch (DataAccessException e) {

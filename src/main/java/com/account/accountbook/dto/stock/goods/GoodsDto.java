@@ -8,12 +8,14 @@ import com.account.accountbook.entity.stock.goods.Goods;
 import com.querydsl.core.Tuple;
 
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Getter
 @Setter
+@Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class GoodsDto {
@@ -45,14 +47,25 @@ public class GoodsDto {
   private String useYn;
 
   private String deleteYn;
-  
-  private Timestamp createDate;
-  
-  private String createUser;
-  
-  private Timestamp modifyDate;
-  
-  private String modifyUser;
+
+  public Goods toEntity() {
+    return Goods.builder()
+            .goodsCode(goodsCode)
+            .goodsName(goodsName)
+            .manufactureDate(manufactureDate)
+            .barcode(barcode)
+            .productCode(productCode)
+            .configPackage(configPackage)
+            .mainCompanyCode(mainCompanyCode)
+            .designCnt(designCnt)
+            .goodsCnt(goodsCnt)
+            .totalProdCnt(totalProdCnt)
+            .totalProdPrice(totalProdPrice)
+            .goodsPrice(goodsPrice)
+            .useYn(useYn)
+            .deleteYn(deleteYn)
+            .build();
+  }
 
   private static ModelMapper modelMapper = new ModelMapper();
 

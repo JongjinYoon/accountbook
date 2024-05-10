@@ -4,6 +4,7 @@ import java.security.Timestamp;
 
 import org.modelmapper.ModelMapper;
 
+import com.account.accountbook.entity.stock.goods.Goods;
 import com.account.accountbook.entity.stock.goods.GoodsDetail;
 import com.querydsl.core.Tuple;
 
@@ -41,14 +42,23 @@ public class GoodsDetailDto {
   private String useYn;
 
   private String deleteYn;
-  
-  private Timestamp createDate;
-  
-  private String createUser;
-  
-  private Timestamp modifyDate;
-  
-  private String modifyUser;
+
+  public GoodsDetail toEntity() {
+    return GoodsDetail.builder()
+            .goodsDetailCode(goodsDetailCode)
+            .goodsCode(goodsCode)
+            .size(size)
+            .texture(texture)
+            .detailCnt(detailCnt)
+            .eachPrice(eachPrice)
+            .configCnt(configCnt)
+            .subCompanyCode(subCompanyCode)
+            .productCode(productCode)
+            .spec(spec)
+            .useYn(useYn)
+            .deleteYn(deleteYn)
+            .build();
+  }
 
   private static ModelMapper modelMapper = new ModelMapper();
 

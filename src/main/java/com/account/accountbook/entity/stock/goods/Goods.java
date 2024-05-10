@@ -1,16 +1,13 @@
 package com.account.accountbook.entity.stock.goods;
 
-import java.sql.Timestamp;
-
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
-
+import com.account.accountbook.entity.common.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EntityListeners;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -19,10 +16,11 @@ import lombok.ToString;
 @Getter
 @Setter
 @Entity
+@Builder
 @ToString
 @EntityListeners(AuditingEntityListener.class)
 @Table(name = "goods_tb")
-public class Goods {  
+public class Goods extends BaseEntity {  
 
   @Id
   @Column(name = "goods_code")
@@ -65,20 +63,6 @@ public class Goods {
   private String useYn;
 
   @Column(name = "delete_yn")
-  private String deleteYn;
-
-  @CreatedDate
-  @Column(name = "create_date", length = 100)
-  private Timestamp createDate;
-  
-  @Column(name = "create_user", length = 100)
-  private String createUser;
-  
-  @LastModifiedDate
-  @Column(name = "modify_date")
-  private Timestamp modifyDate;
-  
-  @Column(name = "modify_user", length = 100)
-  private String modifyUser;
+  private String deleteYn; 
 
 }

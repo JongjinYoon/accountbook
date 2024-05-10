@@ -1,6 +1,6 @@
 <template>
   <br>
-    
+    <label>총 {{ props.rowCount }} 건</label>
     <table class="table table-hover border">
     <thead>
       <tr>
@@ -93,7 +93,7 @@
     else isCheckAll.value = false
 
     if(isChecked.value[index]) checkedlist.value[index] = props.list[index]
-    else checkedlist.value[index] = {}
+    else checkedlist.value[index] = null
     
     emit('setCheckBox', checkedlist.value)
   }

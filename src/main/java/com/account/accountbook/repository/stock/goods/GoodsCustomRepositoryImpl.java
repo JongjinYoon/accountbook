@@ -53,7 +53,7 @@ public class GoodsCustomRepositoryImpl implements GoodsCustomRepository {
                             goods.totalProdPrice
                     ))
             .from(goods)
-            .where(goodsNamePredicate, manufactureDatePredicate, goods.useYn.eq("Y"))
+            .where(goodsNamePredicate, manufactureDatePredicate, goods.deleteYn.eq("N"))
             .fetch();
 
         return result;

@@ -75,7 +75,7 @@ public class CodeController {
     }
 
     @PostMapping("/registCode")
-    public ResponseEntity save(@RequestBody Code code) { 
+    public ResponseEntity save(@RequestBody CodeDto code) { 
         String result = commonService.save(code); 
 
         if(result != "") return new ResponseEntity<>(result, HttpStatus.OK);
@@ -84,7 +84,7 @@ public class CodeController {
     }
     
     @PostMapping("/deleteCode")
-    public ResponseEntity delete(@RequestBody Code code) { 
+    public ResponseEntity delete(@RequestBody CodeDto code) { 
         String result = commonService.delete(code); 
 
         if(result != "") return new ResponseEntity<>(result, HttpStatus.OK);
@@ -93,7 +93,7 @@ public class CodeController {
     }
 
     @PostMapping("/deleteAll")
-    public ResponseEntity deleteAll(@RequestBody List<Code> codeList) { 
+    public ResponseEntity deleteAll(@RequestBody List<CodeDto> codeList) { 
         String result = commonService.deleteAll(codeList); 
 
         if(result != "") return new ResponseEntity<>(result, HttpStatus.OK);

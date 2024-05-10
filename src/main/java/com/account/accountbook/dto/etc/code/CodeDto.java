@@ -5,6 +5,7 @@ import java.security.Timestamp;
 import org.modelmapper.ModelMapper;
 
 import com.account.accountbook.entity.etc.code.Code;
+import com.account.accountbook.entity.stock.goods.Goods;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -24,14 +25,17 @@ public class CodeDto {
   private String useYn; 
   
   private int sort;
-  
-  private Timestamp createDate;
-  
-  private String createUser;
-  
-  private Timestamp modifyDate;
-  
-  private String modifyUser;  
+
+  public Code toEntity() {
+  return Code.builder()
+          .code(code)
+          .upperCode(upperCode)
+          .codeName(codeName)
+          .owner(owner)
+          .useYn(useYn)
+          .sort(sort)
+          .build();
+  }
   
   private static ModelMapper modelMapper = new ModelMapper();
 

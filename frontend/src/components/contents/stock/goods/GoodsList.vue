@@ -10,7 +10,7 @@
             <Input v-model="state.form.manufactureDate" :label="'제조연월'"/>
           </div>
           <div class="col-md-3">
-            <Input v-model="state.form.configPackage" :label="'재질'"/>
+            <Input v-model="state.form.configPackage" :label="'구성 패키지'"/>
           </div>
         </template>
         <template v-slot:ButtonGroup>
@@ -122,13 +122,14 @@
   }
 
   function deleteAll() {
+    console.log(checkedlist.value)
     postApi("/stock/goods/deleteAll", checkedlist.value).then(() => {
       search()
     })
   }
 
   function reset() {
-    common.reset(state.form)
+    state.form = common.reset(state.form)
     
     search()
   }

@@ -97,7 +97,7 @@ public class GoodsController {
     }
 
     @PostMapping("/deleteRow")
-    public ResponseEntity deleteRow(@RequestBody GoodsDetail goodsDetail) { 
+    public ResponseEntity deleteRow(@RequestBody GoodsDetailDto goodsDetail) { 
         String result = goodsService.deleteRow(goodsDetail); 
 
         if(result != "") return new ResponseEntity<>(result, HttpStatus.OK);
@@ -106,7 +106,7 @@ public class GoodsController {
     }
 
     @PostMapping("/deleteAll")
-    public ResponseEntity deleteAll(@RequestBody List<Goods> goodsList) { 
+    public ResponseEntity deleteAll(@RequestBody List<GoodsDto> goodsList) { 
         String result = goodsService.deleteAll(goodsList); 
 
         if(result != "") return new ResponseEntity<>(result, HttpStatus.OK);

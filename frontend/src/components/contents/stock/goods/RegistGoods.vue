@@ -308,7 +308,9 @@
     goodsCnt: 0,
     totalProdCnt: 0,
     totalProdPrice: 0, 
-    goodsPrice: 0
+    goodsPrice: 0,
+    useYn: 'Y',
+    deleteYn: 'N'
   }
   const initModalForm = {
     productCode: "",
@@ -515,7 +517,7 @@
   function search() {
     getApi("/stock/goods/getGoodsDetail", data.value).then((res) => {      
       state.masterForm = res.data.masterForm
-
+      
       res.data.detailForm.forEach((element: any, index: number) => {
         rowCount.value++
 
@@ -558,7 +560,9 @@
   }
 
   function save() {
-    postApi("/stock/goods/regist", state)
+    postApi("/stock/goods/regist", state).then(() => {
+      back()
+    })
   }
 
   function deleteData() {
