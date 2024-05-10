@@ -1,8 +1,7 @@
 <template>  
   <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
     <div class="position-sticky pt-3" style="height: 100vh;">
-      <div>
-      <hr class="my-3">
+      <div class="w-100 h-75 d-inline-block">
       <ul class="nav flex-column">
         <li v-for = "(item, index) in selectedMenu" :key="item.menuInfoPk" class="nav-item" @click="setSelected(index)">
           <router-link :to="item.link" :aria-current="{'page': item.menuCode == store.state.currentMenu}" :class="{ 'nav-link': true, 'active': active == index}" @click="storeMenuCode(item.upperMenuCode ,item.menuCode, item.menuName)">
@@ -13,8 +12,7 @@
         </li>
       </ul>
       </div>
-      <div style="margin-top: 200px;">
-      <hr class="my-3" sty>
+      <div class="mt-3">
       <ul class="nav flex-column mb-auto">
         <li class="nav-item">
           <a class="nav-link d-flex align-items-center gap-2" href="#">
@@ -32,7 +30,6 @@
 <style scoped>
   .sidebar {
     position: fixed;
-    top: 10px;
     /* rtl:raw:
     right: 0;
     */

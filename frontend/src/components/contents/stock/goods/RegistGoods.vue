@@ -229,7 +229,8 @@
     </template>
     <template v-slot:pagination>
       <Pagination :items="items" 
-                v-on:setViewList="setViewList" 
+                  :isSmall="true"
+                  v-on:setViewList="setViewList" 
       />
     </template>
   </SearchModal>

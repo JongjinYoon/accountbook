@@ -23,7 +23,12 @@ interface selectItf {
 export default {
     install(app: any) {
     },    
-    
+    /**
+     * 테이블에 보여질 데이터만 가공하여 반환한다.
+     * @param header table header
+     * @param list table list
+     * @returns items
+     */
     setTable(header: Array<header>, list: Array<item>): any {
       const items: Array<item> = []
       const keys: string[] = []
@@ -39,6 +44,9 @@ export default {
       return items
     },
 
+    /**
+     * 검색 조건 초기화
+     */
     reset(param: Object) {
 
       const obj: any = {}
@@ -52,6 +60,11 @@ export default {
       return obj;
     },
 
+    /**
+     * 뒤로가기 시 검색조건을 유지시킨다.
+     * @param param 검색조건
+     * @returns form
+     */
     sessionStorageInit(param: Object) {      
       const form = JSON.parse(sessionStorage.getItem("form"))         // 이전 파라미터
 
@@ -73,10 +86,11 @@ export default {
       
       return JSON.parse(sessionStorage.getItem("form"))
     },
+    
     /**
      * 
      * @param param code table의 데이터
-     * @returns Array [{code: codeName}]
+     * @returns codeList
      */
     setSelectItems(param: Array<selectItf>) {
       const codeList: Array<selectItem> = []

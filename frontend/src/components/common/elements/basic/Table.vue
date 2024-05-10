@@ -1,5 +1,6 @@
 <template>
   <br>
+    
     <table class="table table-hover border">
     <thead>
       <tr>
@@ -49,6 +50,13 @@
     value: string
   }
 
+  /**
+   * list: Pagination에서 가져온 데이터
+   * header: 테이블에 보여질 컬럼
+   * searchParam: 상세조회에 사용될 각 row의 key 컬럼
+   * link: 상세조회 route
+   * rowCount: 총 데이터 건수 
+   */
   const props = defineProps({
     list: Array as PropType<item[]>,
     header: Array as PropType<header[]>,
@@ -120,41 +128,3 @@
     setViewList()
   })
 </script>
-
-<!-- <script lang="ts">
-  import { defineComponent } from 'vue'; 
-  import _ from 'lodash'
-
-  interface item {
-    [key: string]: number | string
-  }
-
-  export default defineComponent({
-    name: 'Table',    
-    props: {
-      viewList: Object,
-      header: Object
-    },
-    data() {
-      return {
-      }
-    },    
-    setup(props) {
-      const items:Array<item> = []
-      const keys:any = []
-
-      
-      for(let i = 0; i < props.header.length; i++) {
-        // eslint-disable-next-line
-        keys[i] = props.header[i].key
-      }
-
-      for(let j = 0; j < props.viewList.length; j++) {
-        items.push(_.pick(props.viewList[j], keys)) 
-      }      
-      return { items }
-    },
-    mounted() {
-    }
-  })
-</script> -->

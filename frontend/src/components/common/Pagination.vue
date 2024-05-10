@@ -1,6 +1,6 @@
 <template>
   <nav aria-label="Page navigation example" class="fixed">
-    <ul class="pagination justify-content-center">
+    <ul class="pagination justify-content-center" :class="{ 'pagination-sm': props.isSmall}">
       <li :class="{'page-item': true, 'disabled': isPreDisabled}">
         <a class="page-link" @click="goPre()" href="#" aria-label="Previous">
           <span aria-hidden="true">&laquo;</span>
@@ -31,6 +31,7 @@
 
   const props = defineProps({
     items: Array as PropType<item[]>,
+    isSmall: Boolean
   })
 
   const emit = defineEmits([
