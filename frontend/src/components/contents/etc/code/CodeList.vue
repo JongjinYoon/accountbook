@@ -23,7 +23,7 @@
         </template>
         <template v-slot:ButtonGroup>
           <div class="col-auto">
-            <RouterButton :link="'/etc/registCode'" 
+            <RouterButton :link="'/etc/code/registCode'" 
                           :buttonName="'신규등록'" 
             />
           </div>
@@ -42,7 +42,7 @@
   </div>
   <div class="vh-75 w-100">
     <Table :list="list"
-                :link="'/etc/registCode'" 
+                :link="'/etc/code/registCode'" 
                 :searchParams="searchParams" 
                 :header="header" 
                 :rowCount="rowCount"
@@ -71,7 +71,6 @@
 
   interface Item {
     upperCodeName: string,
-    lowerCodeName: string,
     code: string,
     codeName: string,
     owner: string,

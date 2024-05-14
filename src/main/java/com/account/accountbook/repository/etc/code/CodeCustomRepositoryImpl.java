@@ -25,14 +25,14 @@ public class CodeCustomRepositoryImpl implements CodeCustomRepository {
 
     @Override
     public List<Code> findByParams(HashMap<String, String> params) {
-        Predicate CodeNamePredicate = QUtils.contains(code.codeName, params.get("codeName"));
+        Predicate codeNamePredicate = QUtils.contains(code.codeName, params.get("codeName"));
 
         Predicate codePredicate = QUtils.eq(code.code, params.get("code"));
         
         Predicate upperCodePredicate = QUtils.eq(code.upperCode, params.get("upperCode"));
 
         return jpaQueryFactory.selectFrom(code)
-            .where(CodeNamePredicate, codePredicate, upperCodePredicate)
+            .where(codeNamePredicate, codePredicate, upperCodePredicate)
             .orderBy(code.sort.asc())
             .fetch();
     }  

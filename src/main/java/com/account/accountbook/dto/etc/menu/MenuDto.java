@@ -1,17 +1,21 @@
-package com.account.accountbook.dto.common;
+package com.account.accountbook.dto.etc.menu;
 
 import org.modelmapper.ModelMapper;
 
-import com.account.accountbook.entity.common.MenuInfo;
+import com.account.accountbook.entity.etc.menu.Menu;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Getter
 @Setter
-public class MenuInfoDto {
+@NoArgsConstructor
+@AllArgsConstructor
+public class MenuDto {
     
-    private int menuInfoPk;
+    private int menuTbPk;
 
     private int type;
 
@@ -27,9 +31,11 @@ public class MenuInfoDto {
 
     private String userName;
 
+    private String useYn;
+
     private static ModelMapper modelMapper = new ModelMapper();
 
-    public static MenuInfoDto of(MenuInfo menuInfo) {
-        return modelMapper.map(menuInfo, MenuInfoDto.class);
+    public static MenuDto of(Menu menuInfo) {
+        return modelMapper.map(menuInfo, MenuDto.class);
     }
 }

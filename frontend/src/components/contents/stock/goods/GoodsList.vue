@@ -15,7 +15,7 @@
         </template>
         <template v-slot:ButtonGroup>
             <div class="col-auto">
-              <RouterButton :link="'/stock/registGoods'" :buttonName="'신규등록'" />
+              <RouterButton :link="'/stock/goods/registGoods'" :buttonName="'신규등록'" />
             </div>
             <div class="col-auto">
               <button class="btn btn-outline-secondary" @click="reset()">초기화</button>
@@ -32,7 +32,7 @@
   </div>
   <div class="vh-75 w-100">
     <Table :list="list"
-           :link="'/stock/registGoods'" 
+           :link="'/stock/goods/registGoods'" 
            :searchParams="searchParams" 
            :header="header" 
            :rowCount="rowCount"

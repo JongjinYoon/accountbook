@@ -7,9 +7,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.account.accountbook.dto.common.MenuInfoDto;
-import com.account.accountbook.entity.common.MenuInfo;
-import com.account.accountbook.repository.common.MenuInfoRepository;
+import com.account.accountbook.dto.etc.menu.MenuDto;
+import com.account.accountbook.entity.etc.menu.Menu;
+import com.account.accountbook.repository.common.MainRepository;
 
 import lombok.RequiredArgsConstructor;
 
@@ -19,14 +19,16 @@ import lombok.RequiredArgsConstructor;
 public class MainService {
     
     @Autowired
-    MenuInfoRepository menuInfoRepository;
+    MainRepository menuInfoRepository;
 
-    public List<MenuInfoDto> getMenuInfo(int type) {
+    public List<MenuDto> getMenuInfo(int type) {
+        List<Menu> menuList = menuInfoRepository.findByType(type);
 
-        List<MenuInfo> menuList = menuInfoRepository.findByType(type);
-        List<MenuInfoDto> menuInfoDtoList = new ArrayList<MenuInfoDto>();
-        for(MenuInfo temp: menuList) {
-            MenuInfoDto menuInfoDto = MenuInfoDto.of(temp);
+        List<MenuDto> menuInfoDtoList = new ArrayList<MenuDto>();
+
+        for(Menu temp: menuList) {
+            MenuDto menuInfoDto = MenuDto.of(temp);
+            
             menuInfoDtoList.add(menuInfoDto);
         }
 

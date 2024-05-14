@@ -59,10 +59,10 @@
               <button class="w-10 btn btn-outline-primary" type="submit" @click="save()">저장</button>
             </div>
             <div class="col-auto">
-              <button class="w-10 btn btn-outline-primary" type="submit" @click="deleteData()">삭제</button>
+              <button class="w-10 btn btn-outline-danger" type="submit" @click="deleteData()">삭제</button>
             </div>
             <div class="col-auto">
-              <button class="w-10 btn btn-outline-primary" @click="back()">뒤로가기</button>
+              <button class="w-10 btn btn-outline-secondary" @click="back()">뒤로가기</button>
             </div>
           </div>
       </form>

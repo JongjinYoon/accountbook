@@ -1,0 +1,58 @@
+package com.account.accountbook.repository.etc.menu;
+
+import java.util.HashMap;
+import java.util.List;
+import org.springframework.stereotype.Repository;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import com.account.accountbook.dto.etc.menu.MenuListDto;
+import com.account.accountbook.entity.etc.menu.QMenu;
+import com.account.accountbook.utils.QUtils;
+import com.querydsl.core.types.ExpressionUtils;
+import com.querydsl.core.types.Predicate;
+import com.querydsl.core.types.Projections;
+import com.querydsl.jpa.JPAExpressions;
+import com.querydsl.jpa.impl.JPAQueryFactory;
+import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
+
+@Repository
+@RequiredArgsConstructor
+@Transactional
+public class MenuCustomRepositoryImpl implements MenuCustomRepository {
+    
+    private final JPAQueryFactory jpaQueryFactory;
+    
+    QMenu menu = QMenu.menu;
+
+    @Override
+    public List<MenuListDto> getMenuList(@RequestParam HashMap<String, String> params) {
+        QMenu innerMenu = QMenu.menu;
+
+        Predicate upperMenuCodePredicate = QUtils.eq(menu.upperMenuCode, params.get("upperMenuCode"));
+
+        Predicate menuNamePredicate = QUtils.contains(menu.menuName, params.get("menuName"));
+        
+        List<MenuListDto> result = jpaQueryFactory
+            .select(Projections
+                    .fields(MenuListDto.class,
+                            menu.menuTbPk,
+                            menu.type,
+                            menu.menuName,
+                            menu.upperMenuCode,
+                            ExpressionUtils
+                            .as(JPAExpressions
+                                .select(menu.menuName)
+                                .from(innerMenu)
+                                .where(innerMenu.menuCode.eq(menu.upperMenuCode)),"upperMenuCodeName"),
+                            menu.menuCode,
+                            menu.link,
+                            menu.useYn
+                    ))
+            .from(menu)
+            .where(upperMenuCodePredicate, menuNamePredicate)
+            .fetch();
+
+            return result;
+    }      
+}
