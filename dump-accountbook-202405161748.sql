@@ -1,0 +1,199 @@
+-- MySQL dump 10.13  Distrib 8.0.19, for Win64 (x86_64)
+--
+-- Host: localhost    Database: accountbook
+-- ------------------------------------------------------
+-- Server version	11.3.2-MariaDB
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!50503 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `code_tb`
+--
+
+DROP TABLE IF EXISTS `code_tb`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `code_tb` (
+  `code` varchar(10) NOT NULL,
+  `upper_code` varchar(10) NOT NULL,
+  `code_name` varchar(50) DEFAULT NULL,
+  `owner` varchar(50) DEFAULT NULL,
+  `use_yn` varchar(10) DEFAULT NULL,
+  `sort` int(10) DEFAULT NULL,
+  `create_date` datetime(6) DEFAULT NULL,
+  `create_user` varchar(100) DEFAULT NULL,
+  `modify_date` datetime(6) DEFAULT NULL,
+  `modify_user` varchar(100) DEFAULT NULL,
+  PRIMARY KEY (`upper_code`,`code`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `code_tb`
+--
+
+LOCK TABLES `code_tb` WRITE;
+/*!40000 ALTER TABLE `code_tb` DISABLE KEYS */;
+INSERT INTO `code_tb` VALUES ('C01','COMPANY','제작업체','owner01','Y',0,'2024-04-24 15:34:43.552407','admin','2024-04-24 15:34:43.552407','admin'),('C02','COMPANY','납품업체','owner01','Y',1,'2024-04-24 15:34:52.913654','admin','2024-04-24 15:34:52.913654','admin'),('C03','COMPANY','와우프레스(임시)','owner01','Y',3,'2024-04-25 15:29:20.744336','admin','2024-04-25 15:29:20.744336','admin'),('C04','COMPANY','애즈랜드(임시)','owner01','Y',4,'2024-04-25 15:29:28.892259','admin','2024-04-25 15:29:28.892259','admin'),('P00','PRODUCT','씰스티커','owner01','Y',0,NULL,'admin','2024-04-23 14:33:53.494889','admin'),('P01','PRODUCT','스티커팩','owner01','Y',1,NULL,'admin','2024-04-30 10:08:59.470788','admin'),('P02','PRODUCT','떡메모지','owner01','Y',2,'2024-04-19 13:58:16.370928','admin','2024-04-19 13:58:16.370928','admin'),('P03','PRODUCT','엽서','owner01','Y',3,'2024-04-19 13:59:05.076912','admin','2024-04-19 13:59:05.076912','admin'),('P04','PRODUCT','키링','owner01','Y',4,'2024-04-19 13:59:29.692264','admin','2024-04-19 13:59:29.692264','admin'),('P05','PRODUCT','마스킹테이프','owner01','Y',5,NULL,'admin','2024-04-23 14:34:02.538486','admin'),('P06','PRODUCT','패키지','owner01','Y',6,NULL,'admin','2024-04-30 10:09:57.092191','admin'),('P07','PRODUCT','페이퍼팩','owner01','Y',7,'2024-04-19 14:00:37.499039','admin','2024-04-19 14:00:37.499039','admin'),('COMPANY','ROOT','업체분류','owner01','Y',2,NULL,'admin','2024-04-24 15:31:55.543519','admin'),('PRODUCT','ROOT','제품분류','owner01','Y',1,NULL,'admin','2024-04-24 15:31:48.965130','admin'),('ROOT','ROOT','최상위분류','owner01','Y',0,NULL,'admin','2024-04-24 15:31:41.911864','admin'),('SPEC','ROOT','제작사양분류','owner01','Y',0,NULL,'admin','2024-04-25 13:59:29.123299','admin'),('TEXTURE','ROOT','재질분류','owner01','Y',3,NULL,'admin','2024-04-24 15:32:02.110173','admin'),('S01','SPEC','핫딜스티커 사각','owner01','Y',1,NULL,'admin','2024-05-13 10:35:57.463100','admin'),('S02','SPEC','도무송','owner01','Y',1,'2024-04-25 17:18:23.869468','admin','2024-04-25 17:18:23.869468','admin'),('S03','SPEC','양면 5도 엽서','owner01','Y',2,'2024-04-25 17:18:36.954534','admin','2024-04-25 17:18:36.954534','admin'),('T00','TEXTURE','아트지(무광)','owner01','Y',0,'2024-04-25 13:54:56.792093','admin','2024-04-25 13:54:56.792093','admin'),('T01','TEXTURE','아트지(유광)','owner01','Y',1,'2024-04-25 13:55:07.831472','admin','2024-04-25 13:55:07.831472','admin'),('T02','TEXTURE','모조지','owner01','Y',2,'2024-04-25 13:55:35.923797','admin','2024-04-25 13:55:35.923797','admin');
+/*!40000 ALTER TABLE `code_tb` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `goods_detail_tb`
+--
+
+DROP TABLE IF EXISTS `goods_detail_tb`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `goods_detail_tb` (
+  `goods_code` varchar(20) NOT NULL,
+  `goods_detail_code` varchar(20) NOT NULL,
+  `size` varchar(50) DEFAULT NULL,
+  `texture` varchar(50) DEFAULT NULL,
+  `detail_cnt` int(10) DEFAULT NULL,
+  `each_price` int(20) DEFAULT NULL,
+  `config_cnt` int(10) DEFAULT NULL,
+  `sub_company_code` varchar(10) DEFAULT NULL,
+  `product_code` varchar(10) DEFAULT NULL,
+  `spec` varchar(10) DEFAULT NULL,
+  `use_yn` varchar(10) DEFAULT 'Y',
+  `delete_yn` varchar(10) DEFAULT 'N',
+  `create_date` datetime DEFAULT NULL,
+  `create_user` varchar(100) DEFAULT NULL,
+  `modify_date` datetime DEFAULT NULL,
+  `modify_user` varchar(100) DEFAULT NULL,
+  PRIMARY KEY (`goods_detail_code`,`goods_code`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `goods_detail_tb`
+--
+
+LOCK TABLES `goods_detail_tb` WRITE;
+/*!40000 ALTER TABLE `goods_detail_tb` DISABLE KEYS */;
+INSERT INTO `goods_detail_tb` VALUES ('M202405P000003','S001','50*70','모조지',1000,500,1,'C03','','핫딜스티커 사각',NULL,'N',NULL,'admin','2024-05-10 15:35:46','admin'),('M202405P020000','S001','12431','아트지(유광)',1000,500,1,'C04','','양면 5도 엽서',NULL,'Y',NULL,'admin','2024-05-10 16:11:22','admin'),('M202405P000003','S002','50*70','아트지(유광)',1000,5000,1,'C04','','양면 5도 엽서',NULL,'N',NULL,'admin','2024-05-10 15:35:46','admin'),('M202405P020000','S002','50*70','모조지',1000,500,1,'C03','','핫딜스티커 사각',NULL,'Y',NULL,'admin','2024-05-10 16:11:22','admin'),('M202405P000003','S003','50*70','아트지(무광)',1000,50000,1,'C02','','도무송',NULL,'N',NULL,'admin','2024-05-10 15:35:46','admin'),('M202405P000003','S004','50*50','아트지(무광)',1000,2000,1,'C03','','test',NULL,'N',NULL,'admin','2024-05-10 15:35:46','admin'),('M202405P000003','S005','1234','아트지(무광)',2000,4000,1,'C02','','도무송',NULL,'N',NULL,'admin','2024-05-10 15:35:46','admin'),('M202405P000003','S006','500*700','아트지(무광)',1000,100000,1,'C04','','도무송',NULL,'N',NULL,'admin','2024-05-10 15:35:46','admin'),('M202405P000003','S007','50*70','모조지',1000,500,1,'C03','','핫딜스티커 사각',NULL,'N',NULL,'admin','2024-05-10 15:35:46','admin'),('M202405P000003','S008','50*70','아트지(무광)',1000,5000,1,'C01','','도무송',NULL,'N',NULL,'admin','2024-05-10 15:35:46','admin'),('M202405P000003','S009','50*70','모조지',1000,500,1,'C01','','핫딜스티커 사각',NULL,'N','2024-05-09 16:55:58','admin','2024-05-10 15:35:46','admin'),('M202405P000003','S010','50*70','모조지',1000,500,1,'C01','','핫딜스티커 사각','Y','N','2024-05-09 16:55:58','admin','2024-05-10 15:35:46','admin'),('M202405P000003','S011','500*700','아트지(무광)',1000,100000,1,'C04','','도무송','Y','N',NULL,'admin','2024-05-10 15:35:46','admin');
+/*!40000 ALTER TABLE `goods_detail_tb` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `goods_tb`
+--
+
+DROP TABLE IF EXISTS `goods_tb`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `goods_tb` (
+  `goods_code` varchar(20) NOT NULL,
+  `goods_name` varchar(50) DEFAULT NULL,
+  `manufacture_date` varchar(10) DEFAULT NULL,
+  `barcode` bigint(20) DEFAULT NULL,
+  `product_code` varchar(10) DEFAULT NULL,
+  `config_package` varchar(50) DEFAULT NULL,
+  `main_company_code` varchar(10) DEFAULT NULL,
+  `design_cnt` int(10) DEFAULT NULL,
+  `goods_cnt` int(10) DEFAULT NULL,
+  `total_prod_cnt` int(10) DEFAULT NULL,
+  `total_prod_price` int(10) DEFAULT NULL,
+  `goods_price` int(10) DEFAULT NULL,
+  `use_yn` varchar(10) DEFAULT 'Y',
+  `delete_yn` varchar(10) DEFAULT 'N',
+  `create_date` datetime DEFAULT NULL,
+  `create_user` varchar(100) DEFAULT NULL,
+  `modify_date` datetime DEFAULT NULL,
+  `modify_user` varchar(100) DEFAULT NULL,
+  PRIMARY KEY (`goods_code`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `goods_tb`
+--
+
+LOCK TABLES `goods_tb` WRITE;
+/*!40000 ALTER TABLE `goods_tb` DISABLE KEYS */;
+INSERT INTO `goods_tb` VALUES ('M202404P000000','Love is','2024.04',8802112000000,'P00','11th all in one','C02',3,10,100,50000,70000,'Y','N',NULL,NULL,NULL,NULL),('M202404P000001','goods2','2024.04',8802112000001,'P00','12th all in one','C03',3,5,245,5588,1117,'Y','N',NULL,NULL,'2024-05-02 14:15:29',NULL),('M202405P000003','test','2024.05',8802112000003,'P00','test','C03',3,500,3000,6000,12,'Y','N',NULL,NULL,'2024-05-10 15:35:46',NULL),('M202405P000007','test','2024.05',8802112000007,'P00','test','C03',3,500,3000,80000,160,'Y','Y','2024-05-02 10:52:31',NULL,'2024-05-10 16:11:43','admin'),('M202405P020000','떡메모지 테스트','2024.05',8802112020000,'P02','패키지22','C03',2,500,2000,1000,2,'Y','Y',NULL,'admin','2024-05-10 16:11:22','admin');
+/*!40000 ALTER TABLE `goods_tb` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `menu_tb`
+--
+
+DROP TABLE IF EXISTS `menu_tb`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `menu_tb` (
+  `menu_tb_pk` int(11) NOT NULL AUTO_INCREMENT COMMENT 'PK',
+  `type` int(11) DEFAULT NULL COMMENT '구분자(1: top menu, 2: left menu)',
+  `menu_name` varchar(100) DEFAULT NULL COMMENT '메뉴명',
+  `upper_menu_code` varchar(100) DEFAULT NULL COMMENT '상위 메뉴 코드',
+  `menu_code` varchar(100) DEFAULT NULL COMMENT '메뉴 코드',
+  `link` varchar(100) DEFAULT NULL,
+  `use_yn` varchar(10) DEFAULT 'Y',
+  `user_id` varchar(100) DEFAULT NULL,
+  `user_name` varchar(100) DEFAULT NULL,
+  PRIMARY KEY (`menu_tb_pk`),
+  KEY `menu_info_menu_info_pk_IDX` (`menu_tb_pk`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='메뉴 정보';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `menu_tb`
+--
+
+LOCK TABLES `menu_tb` WRITE;
+/*!40000 ALTER TABLE `menu_tb` DISABLE KEYS */;
+INSERT INTO `menu_tb` VALUES (1,0,'대메뉴','ROOT','ROOT','/','Y',NULL,NULL),(2,1,'매입관리','ROOT','T01','/','Y',NULL,NULL),(3,1,'매출관리','ROOT','T02','/','Y',NULL,NULL),(4,1,'재고관리','ROOT','T03','/','Y',NULL,NULL),(5,2,'상품등록','T03','L31','/stock/goods/goodsList','Y',NULL,NULL),(6,2,'재고현황','T03','L32','/','Y',NULL,NULL),(7,2,'매입등록','T01','L11','/','Y',NULL,NULL),(8,1,'기타관리','ROOT','T04','/','Y',NULL,NULL),(9,2,'코드관리','T04','L41','/etc/code/codeList','Y',NULL,NULL),(10,2,'메뉴관리','T04','L42','/etc/menu/menuList','Y',NULL,NULL);
+/*!40000 ALTER TABLE `menu_tb` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `user_tb`
+--
+
+DROP TABLE IF EXISTS `user_tb`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `user_tb` (
+  `user_tb_pk` int(11) NOT NULL AUTO_INCREMENT COMMENT 'PK',
+  `user_id` varchar(100) NOT NULL COMMENT '사용자 계정',
+  `user_pwd` varchar(100) NOT NULL COMMENT '사용자 비밀번호',
+  `user_name` varchar(100) NOT NULL COMMENT '사용자 이름',
+  PRIMARY KEY (`user_tb_pk`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='사용자 정보';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `user_tb`
+--
+
+LOCK TABLES `user_tb` WRITE;
+/*!40000 ALTER TABLE `user_tb` DISABLE KEYS */;
+INSERT INTO `user_tb` VALUES (1,'admin','0000','관리자');
+/*!40000 ALTER TABLE `user_tb` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Dumping routines for database 'accountbook'
+--
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed on 2024-05-16 17:48:02
