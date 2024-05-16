@@ -13,11 +13,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.server.ResponseStatusException;
-import com.account.accountbook.dto.etc.code.CodeDto;
+
+import com.account.accountbook.dto.etc.menu.MenuDto;
 import com.account.accountbook.dto.etc.menu.MenuListDto;
 import com.account.accountbook.service.common.JwtService;
-import com.account.accountbook.service.etc.code.CodeService;
 import com.account.accountbook.service.etc.menu.MenuService;
 
 @RestController
@@ -63,12 +62,12 @@ public class MenuController {
     //     return new ResponseEntity<>(code, HttpStatus.OK);
     // }
 
-    // @GetMapping("/getUpperCode")
-    // public ResponseEntity getUpperCode(@RequestParam("upperCode") String upperCode) {
-    //     List<CodeDto> upperCodeList = commonService.getUpperCode(upperCode);
+    @GetMapping("/getUpperMenuCode")
+    public ResponseEntity getUpperMenuCode(@RequestParam("upperMenuCode") String upperMenuCode) {
+        List<MenuDto> upperCodeList = menuService.getUpperMenuCode(upperMenuCode);
 
-    //     return new ResponseEntity<>(upperCodeList, HttpStatus.OK);
-    // }
+        return new ResponseEntity<>(upperCodeList, HttpStatus.OK);
+    }
 
     // @PostMapping("/registCode")
     // public ResponseEntity save(@RequestBody CodeDto code) { 

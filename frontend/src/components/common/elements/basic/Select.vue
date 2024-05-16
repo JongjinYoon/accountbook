@@ -7,7 +7,7 @@
           :readonly="props.readonly"
           :disabled="props.readonly" 
           @change="handleChange">
-      <option v-if="props.isAll" value="ALL">전체</option>
+      <option v-if="props.isAll" value="">전체</option>
       <option v-for="(item, index) in props.items" :key="index" :value="item.value">{{ item.label }}</option>
   </select>
 </template>
@@ -21,7 +21,7 @@
 
   interface selectItem {
     label: string,
-    value: string
+    value: string | number
   }
 
   const data = defineModel()

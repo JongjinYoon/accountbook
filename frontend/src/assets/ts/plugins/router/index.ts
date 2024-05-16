@@ -7,6 +7,7 @@ import RegistGoods from '@/components/contents/stock/goods/RegistGoods.vue';
 import RegistCode from "@/components/contents/etc/code/RegistCode.vue";
 import CodeList from "@/components/contents/etc/code/CodeList.vue";
 import MenuList from "@/components/contents/etc/menu/MenuList.vue";
+import RegistMenu from "@/components/contents/etc/menu/RegistMenu.vue";
 
 const router = createRouter({  
     history: createWebHistory(""),  
@@ -58,8 +59,7 @@ const router = createRouter({
             name: 'registCode',
             components: { 
                 default: RegistCode
-            },
-            props: true
+            }
         },
         {
             path: '/etc/code/codeList',
@@ -74,6 +74,13 @@ const router = createRouter({
             components: { 
                 default: MenuList
             } 
+        },
+        {
+            path: '/etc/menu/registMenu',
+            name: 'registMenu',
+            components: { 
+                default: RegistMenu
+            }
         },
         {
             path: '/:pathMatch(.*)*',

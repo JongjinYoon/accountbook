@@ -11,6 +11,7 @@ import com.account.accountbook.utils.QUtils;
 import com.querydsl.core.types.ExpressionUtils;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.Projections;
+import com.querydsl.core.types.dsl.CaseBuilder;
 import com.querydsl.jpa.JPAExpressions;
 import com.querydsl.jpa.impl.JPAQueryFactory;
 import jakarta.transaction.Transactional;
@@ -37,7 +38,10 @@ public class MenuCustomRepositoryImpl implements MenuCustomRepository {
             .select(Projections
                     .fields(MenuListDto.class,
                             menu.menuTbPk,
-                            menu.type,
+                            new CaseBuilder()
+                                .when(menu.type.eq(2))
+                                .then("소메뉴")
+                                .otherwise("대메뉴").as("type"),
                             menu.menuName,
                             menu.upperMenuCode,
                             ExpressionUtils
@@ -51,6 +55,7 @@ public class MenuCustomRepositoryImpl implements MenuCustomRepository {
                     ))
             .from(menu)
             .where(upperMenuCodePredicate, menuNamePredicate)
+            .orderBy(menu.type.asc(), menu.menuCode.asc())
             .fetch();
 
             return result;

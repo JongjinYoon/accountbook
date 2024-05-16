@@ -1,11 +1,16 @@
 package com.account.accountbook.service.etc.menu;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestParam;
+
+import com.account.accountbook.dto.etc.code.CodeDto;
+import com.account.accountbook.dto.etc.menu.MenuDto;
 import com.account.accountbook.dto.etc.menu.MenuListDto;
+import com.account.accountbook.entity.etc.menu.Menu;
 import com.account.accountbook.repository.etc.menu.MenuRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -19,7 +24,6 @@ public class MenuService {
     MenuRepository menuRepository;  
     
     public List<MenuListDto> getMenuList(@RequestParam HashMap<String, String> params) {
-        System.out.println("awqssss");
         List<MenuListDto> menuList = menuRepository.getMenuList(params);
  
         return menuList; 
@@ -35,17 +39,19 @@ public class MenuService {
     //     return codeDto;
     // }
 
-    // public List<CodeDto> getUpperCode(String upperCode) {
+    public List<MenuDto> getUpperMenuCode(String upperMenuCode) {
+        List<Menu> upperMenuCodeList = menuRepository.findByUpperMenuCodeOrderByType(upperMenuCode);
 
-    //     List<Code> upperCodeList = codeRepository.findByUpperCodeOrderBySort(upperCode);
-    //     List<CodeDto> upperCodeDtoList = new ArrayList<CodeDto>();
-    //     for(Code temp: upperCodeList) {
-    //         CodeDto upperCodeDto = CodeDto.of(temp);
-    //         upperCodeDtoList.add(upperCodeDto);
-    //     }
+        List<MenuDto> upperCodeDtoList = new ArrayList<MenuDto>();
 
-    //     return upperCodeDtoList;
-    // }
+        for(Menu temp: upperMenuCodeList) {
+            MenuDto upperMenuCodeDto = MenuDto.of(temp);
+
+            upperCodeDtoList.add(upperMenuCodeDto);
+        }
+
+        return upperCodeDtoList;
+    }
 
     // public String save(CodeDto code) {
     //     String result = "";

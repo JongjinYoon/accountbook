@@ -5,10 +5,10 @@
         <template v-slot:InputGroup>
           <div class="col-md-3">
             <Select v-model="state.form.upperMenuCode" 
-                    :items="upperCodeList" 
+                    :items="upperMenuCodeList" 
                     :label="'상위메뉴'" 
                     :id="'upperMenuCode'" 
-                    :isAll="false" 
+                    :isAll="true" 
                     :required="true" 
                     @change="search"
             />
@@ -23,7 +23,7 @@
         </template>
         <template v-slot:ButtonGroup>
           <div class="col-auto">
-            <RouterButton :link="'/etc/registCode'" 
+            <RouterButton :link="'/etc/menu/registMenu'" 
                           :buttonName="'신규등록'" 
             />
           </div>
@@ -94,7 +94,7 @@
 
   const state = reactive({
     form: {
-      upperMenuCode: "ROOT",
+      upperMenuCode: "",
       menuName: ""
     }
   })
@@ -112,7 +112,7 @@
     {key: "useYn", value: "사용여부"},
   ])
   const rowCount = ref(0)
-  const upperCodeList = ref<selectItem[]>([])
+  const upperMenuCodeList = ref<selectItem[]>([])
   const searchParams: Array<string> = ['menuTbPk']  
 
   function setViewList(viewList: Array<Item>) {
@@ -138,40 +138,38 @@
     })
   }
 
-  function getUpperCode() {
-    getApi("/etc/code/getUpperCode", { upperCode: "ROOT" }).then((res) => {
+  function getUpperMenuCode() {
+    getApi("/etc/menu/getUpperMenuCode", { upperMenuCode: "ROOT" }).then((res) => {
       for(let i = 0; i < res.data.length; i++) {
         const obj: selectItem = {
           label:"",
           value:""
         }
 
-        obj.label = res.data[i].codeName
+        obj.label = res.data[i].menuName
 
-        obj.value = res.data[i].code
+        obj.value = res.data[i].menuCode
 
-        upperCodeList.value.push(obj)
+        upperMenuCodeList.value.push(obj)
       }
     })
   }
 
   function deleteAll() {
     postApi("/etc/code/deleteAll", checkedlist.value).then(() => {
-      getUpperCode()
+      getUpperMenuCode()
       search()
     })
   }
 
   function reset() {
-    state.form.upperMenuCode = "ROOT"
-
-    state.form.menuName = ""
+    state.form = common.reset(state.form)
 
     search()
   }
 
   onMounted(() => {
-    getUpperCode()
+    getUpperMenuCode()
 
     search()
   })
