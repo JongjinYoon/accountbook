@@ -2,6 +2,7 @@ package com.account.accountbook.dto.etc.menu;
 
 import org.modelmapper.ModelMapper;
 
+import com.account.accountbook.entity.etc.code.Code;
 import com.account.accountbook.entity.etc.menu.Menu;
 
 import lombok.AllArgsConstructor;
@@ -32,6 +33,20 @@ public class MenuDto {
     private String userName;
 
     private String useYn;
+
+    public Menu toEntity() {
+    return Menu.builder()
+            .menuTbPk(menuTbPk)
+            .type(type)
+            .menuName(menuName)
+            .upperMenuCode(upperMenuCode)
+            .menuCode(menuCode)
+            .link(link)
+            .userId(userId)
+            .userName(userName)
+            .useYn(useYn)
+            .build();
+  }
 
     private static ModelMapper modelMapper = new ModelMapper();
 

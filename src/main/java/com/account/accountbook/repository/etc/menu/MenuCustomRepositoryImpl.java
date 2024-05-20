@@ -38,10 +38,11 @@ public class MenuCustomRepositoryImpl implements MenuCustomRepository {
             .select(Projections
                     .fields(MenuListDto.class,
                             menu.menuTbPk,
+                            menu.type,
                             new CaseBuilder()
                                 .when(menu.type.eq(2))
                                 .then("소메뉴")
-                                .otherwise("대메뉴").as("type"),
+                                .otherwise("대메뉴").as("typeName"),
                             menu.menuName,
                             menu.upperMenuCode,
                             ExpressionUtils

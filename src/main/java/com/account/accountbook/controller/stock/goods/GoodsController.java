@@ -21,6 +21,7 @@ import com.account.accountbook.dto.stock.goods.GoodsDto;
 import com.account.accountbook.dto.stock.goods.GoodsListDto;
 import com.account.accountbook.service.common.JwtService;
 import com.account.accountbook.service.stock.goods.GoodsService;
+import com.account.accountbook.utils.CommonUtils;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
 @RestController
@@ -89,26 +90,20 @@ public class GoodsController {
     public ResponseEntity save(@RequestBody ObjectNode state) {   
         String result = goodsService.save(state); 
 
-        if(result != "") return new ResponseEntity<>(result, HttpStatus.OK);
-        
-        return new ResponseEntity<>(result, HttpStatus.BAD_REQUEST);
+        return CommonUtils.getHttpResponseEntity(result);
     }
 
     @PostMapping("/deleteRow")
     public ResponseEntity deleteRow(@RequestBody GoodsDetailDto goodsDetail) { 
         String result = goodsService.deleteRow(goodsDetail); 
 
-        if(result != "") return new ResponseEntity<>(result, HttpStatus.OK);
-
-        return new ResponseEntity<>(result, HttpStatus.BAD_REQUEST);
+        return CommonUtils.getHttpResponseEntity(result);
     }
 
     @PostMapping("/deleteAll")
     public ResponseEntity deleteAll(@RequestBody List<GoodsDto> goodsList) { 
         String result = goodsService.deleteAll(goodsList); 
 
-        if(result != "") return new ResponseEntity<>(result, HttpStatus.OK);
- 
-        return new ResponseEntity<>(result, HttpStatus.BAD_REQUEST);        
+        return CommonUtils.getHttpResponseEntity(result);       
     }
 }

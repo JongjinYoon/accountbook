@@ -17,7 +17,9 @@ public class MenuListDto {
     
     private int menuTbPk;
 
-    private String type;
+    private int type;
+
+    private String typeName;
 
     private String menuName;
 

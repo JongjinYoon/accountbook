@@ -27,14 +27,14 @@ public class CodeDto {
   private int sort;
 
   public Code toEntity() {
-  return Code.builder()
-          .code(code)
-          .upperCode(upperCode)
-          .codeName(codeName)
-          .owner(owner)
-          .useYn(useYn)
-          .sort(sort)
-          .build();
+    return Code.builder()
+            .code(code)
+            .upperCode(upperCode)
+            .codeName(codeName)
+            .owner(owner)
+            .useYn(useYn)
+            .sort(sort)
+            .build();
   }
   
   private static ModelMapper modelMapper = new ModelMapper();

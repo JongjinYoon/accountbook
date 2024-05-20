@@ -8,17 +8,17 @@
             <Select v-model="state.form.type" 
                     :items="typeList" 
                     :label="'메뉴분류'" 
-                    :id="'upperCode'" 
+                    :id="'type'" 
                     :isAll="false" 
                     :required="true"
                     :readonly="readonly"
             />
           </div>
           <div class="col-sm-6">
-            <Input v-model="state.form.code" 
-                   :label="'코드'" 
-                   :id="'code'" 
-                   :placeholder="'ex) T01'" 
+            <Input v-model="state.form.menuName" 
+                   :label="'메뉴명'" 
+                   :id="'menuName'" 
+                   :placeholder="'ex) 상품등록'" 
                    :required="true"
                    :readonly="readonly"
             />
@@ -26,24 +26,33 @@
         </div>
         <div class="my-3 row g-3">
           <div class="col-sm-6">
-            <Input v-model="state.form.codeName" 
-                   :label="'코드명'" 
-                   :id="'codeName'" 
-                   :placeholder="'ex) 메모지'" 
-                   :required="true"
+            <Select v-model="state.form.upperMenuCode" 
+                    :items="upperMenuCodeList" 
+                    :label="'상위메뉴'" 
+                    :id="'upperMenuCode'" 
+                    :isAll="false" 
+                    :required="true"
+                    :readonly="readonly"
             />
           </div>
           <div class="col-sm-6">  
-            <Input v-model="state.form.sort" 
-                   :label="'정렬순서'" 
-                   :id="'sort'" 
-                   :placeholder="'ex) 1'" 
+            <Input v-model="state.form.menuCode" 
+                   :label="'메뉴코드'" 
+                   :id="'menuCode'" 
+                   :placeholder="'ex) L31'" 
                    :required="true" 
-                   :type="'number'"
             />               
           </div>  
         </div>        
         <div class="row g-3">
+          <div class="col-sm-6">  
+            <Input v-model="state.form.link" 
+                   :label="'링크'" 
+                   :id="'link'" 
+                   :placeholder="'ex) /stock/goods/goodsList'" 
+                   :required="true" 
+            />               
+          </div> 
           <div class="col-sm-6">
             <div class="my-5">   
               <Radio v-model="state.form.useYn" 
@@ -82,11 +91,10 @@
   import { onMounted, reactive, ref } from 'vue';
   import { useRouter } from 'vue-router';
   import { useStore } from '@/assets/ts/plugins/store';
-  import common from '@/assets/ts/lib/common';
 
   interface selectItem {
     label: string,
-    value: number
+    value: number | string
   }
 
   const router = useRouter()
@@ -96,7 +104,7 @@
   const state = reactive({
     form: {
       menuTbPk: "",
-      type: 0,
+      type: 1,
       menuCode:"",
       upperMenuCode:"ROOT",
       menuName:"",
@@ -104,7 +112,7 @@
       link: ""
     }
   })
-
+  const upperMenuCodeList = ref<selectItem[]>([])
   const typeList = ref<selectItem[]>([
     {
       label: "대메뉴",
@@ -117,32 +125,47 @@
   ])
   const readonly = ref(false)
 
-  function getUpperCode() {
-    getApi("/etc/code/getUpperCode", { upperCode: "ROOT" }).then((res) => {
-      upperCodeList.value = common.setSelectItems(res.data)
+  function getUpperMenuCode() {
+    getApi("/etc/menu/getUpperMenuCode", { upperMenuCode: "ROOT" }).then((res) => {
+      for(let i = 0; i < res.data.length; i++) {
+        const obj: selectItem = {
+          label:"",
+          value:""
+        }
+
+        obj.label = res.data[i].menuName
+
+        obj.value = res.data[i].menuCode
+
+        upperMenuCodeList.value.push(obj)
+      }
     })
   }
 
   function search() {
-    getApi("/etc/code/getCodeDetail", data.value).then((res) => {
-      state.form.upperCode = res.data.upperCode
+    getApi("/etc/menu/getMenuDetail", data.value).then((res) => {
+      state.form.menuTbPk = res.data.menuTbPk
 
-      state.form.codeName = res.data.codeName
+      state.form.type = res.data.type
 
-      state.form.code = res.data.code
+      state.form.menuCode = res.data.menuCode
+
+      state.form.upperMenuCode = res.data.upperMenuCode
+
+      state.form.menuName = res.data.menuName
+
+      state.form.link = res.data.link
 
       state.form.useYn = res.data.useYn
-
-      state.form.sort = res.data.sort
     })
   }
-
+ 
   function save() {
-    postApi("/etc/code/registCode", state.form)
+    postApi("/etc/menu/registMenu", state.form)
   }
 
   function deleteData() {
-    postApi("/etc/code/deleteCode", state.form).then(() => {
+    postApi("/etc/menu/deleteMenu", state.form).then(() => {
       back()
     })    
   }
@@ -162,7 +185,7 @@
       search()
     }
     
-    getUpperCode()
+    getUpperMenuCode()
   })
 </script>
 

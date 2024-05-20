@@ -19,6 +19,7 @@ import org.springframework.web.server.ResponseStatusException;
 import com.account.accountbook.dto.etc.code.CodeDto;
 import com.account.accountbook.service.common.JwtService;
 import com.account.accountbook.service.etc.code.CodeService;
+import com.account.accountbook.utils.CommonUtils;
 
 @RestController
 @SuppressWarnings("rawtypes")
@@ -74,26 +75,20 @@ public class CodeController {
     public ResponseEntity save(@RequestBody CodeDto code) { 
         String result = commonService.save(code); 
 
-        if(result != "") return new ResponseEntity<>(result, HttpStatus.OK);
-
-        return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        return CommonUtils.getHttpResponseEntity(result);
     }
     
     @PostMapping("/deleteCode")
     public ResponseEntity delete(@RequestBody CodeDto code) { 
         String result = commonService.delete(code); 
 
-        if(result != "") return new ResponseEntity<>(result, HttpStatus.OK);
-
-        return new ResponseEntity<>(result, HttpStatus.BAD_REQUEST);
+        return CommonUtils.getHttpResponseEntity(result);
     }
 
     @PostMapping("/deleteAll")
     public ResponseEntity deleteAll(@RequestBody List<CodeDto> codeList) { 
         String result = commonService.deleteAll(codeList); 
 
-        if(result != "") return new ResponseEntity<>(result, HttpStatus.OK);
- 
-        return new ResponseEntity<>(result, HttpStatus.BAD_REQUEST);        
+        return CommonUtils.getHttpResponseEntity(result);     
     }
 }

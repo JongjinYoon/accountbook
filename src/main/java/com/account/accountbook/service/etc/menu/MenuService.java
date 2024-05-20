@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestParam;
 
@@ -29,15 +30,13 @@ public class MenuService {
         return menuList; 
     }
 
-    // public CodeDto getCodeDetail(HashMap<String, String> params) {
-
-    //     String code = params.get("code");
-    //     String upperCode = params.get("upperCode");
+    public MenuDto getMenuDetail(HashMap<String, String> params) {
+        int menuTbPk = Integer.parseInt(params.get("menuTbPk"));
         
-    //     CodeDto codeDto = CodeDto.of(codeRepository.findByUpperCodeAndCode(upperCode, code));
+        MenuDto menuDto = MenuDto.of(menuRepository.findByMenuTbPk(menuTbPk));
 
-    //     return codeDto;
-    // }
+        return menuDto;
+    }
 
     public List<MenuDto> getUpperMenuCode(String upperMenuCode) {
         List<Menu> upperMenuCodeList = menuRepository.findByUpperMenuCodeOrderByType(upperMenuCode);
@@ -53,51 +52,52 @@ public class MenuService {
         return upperCodeDtoList;
     }
 
-    // public String save(CodeDto code) {
-    //     String result = "";
+    public String save(MenuDto menu) {
+        String result = "";
 
-    //     code.setOwner("owner01");
+        try {
+            Menu menuEntity = menu.toEntity();
 
-    //     try {
-    //         Code codeEntity = code.toEntity();
-
-    //         codeRepository.save(codeEntity);
+            menuRepository.save(menuEntity);
             
-    //         result = "insert";
-    //     } catch (DataAccessException e) {
-    //         e.printStackTrace();
-    //     }
+            result = "insert";
+        } catch (DataAccessException e) {
+            e.printStackTrace();
+        }
         
-    //     return result;
-    // }
+        return result;
+    }
 
-    // public String delete(CodeDto code) {
-    //     String result = "";
-    //     try {
-    //         Code codeEntity = code.toEntity();
+    public String delete(MenuDto menu) {
+        String result = "";
+        try {
+            Menu menuEntity = menu.toEntity();
 
-    //         codeRepository.delete(codeEntity);
+            menuRepository.delete(menuEntity);
 
-    //         result = "delete";
-    //     } catch (DataAccessException e) {
-    //         e.printStackTrace();
-    //     }
+            result = "delete";
+        } catch (DataAccessException e) {
+            e.printStackTrace();
+        }
         
-    //     return result;
-    // }
+        return result;
+    }
 
-    // public String deleteAll(List<CodeDto> code) {
-    //     String result = "";
-    //     try {
-    //         for(CodeDto temp: code) {
-    //             Code codeEntity = temp.toEntity();
-    //             if(temp != null) codeRepository.deleteByUpperCodeAndCode(codeEntity);
-    //         }
-    //         result = "delete";
-    //     } catch (DataAccessException e) {
-    //         e.printStackTrace();
-    //     }
+    public String deleteAll(List<MenuListDto> menu) {
+        String result = "";
+        try {
+            for(MenuListDto temp: menu) {
+                if(temp != null) {
+                    int id = temp.getMenuTbPk();
+
+                    menuRepository.deleteById(id);
+                }
+            }
+            result = "delete";
+        } catch (DataAccessException e) {
+            e.printStackTrace();
+        }
         
-    //     return result;
-    // }
+        return result;
+    }
 }

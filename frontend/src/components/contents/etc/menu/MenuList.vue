@@ -42,7 +42,7 @@
   </div>
   <div class="vh-75 w-100">
     <Table :list="list"
-                :link="'/etc/registCode'" 
+                :link="'/etc/menu/registMenu'" 
                 :searchParams="searchParams" 
                 :header="header" 
                 :rowCount="rowCount"
@@ -70,8 +70,8 @@
   import Select from '@/components/common/elements/basic/Select.vue';
 
   interface Item {
-    menuTbPk: string,
-    type: string,
+    menuTbPk: number,
+    type: number,
     menuName: string,
     upperMenuCode: string,
     upperMenuCodeName: string,
@@ -103,7 +103,7 @@
   const list = ref<Item[]>([])
   const checkedlist = ref<Item[]>([])
   const header = ref<Header[]>([
-    {key: "type", value: "메뉴타입"},
+    {key: "typeName", value: "메뉴타입"},
     {key: "menuName", value: "메뉴명"},
     {key: "upperMenuCode", value: "상위메뉴코드"},
     {key: "upperMenuCodeName", value: "상위메뉴명"},
@@ -119,7 +119,6 @@
     list.value.splice(0)
 
     list.value = viewList
-
   }
   
   function setCheckBox(param: Array<Item>) {
@@ -156,7 +155,7 @@
   }
 
   function deleteAll() {
-    postApi("/etc/code/deleteAll", checkedlist.value).then(() => {
+    postApi("/etc/menu/deleteAll", checkedlist.value).then(() => {
       getUpperMenuCode()
       search()
     })
@@ -175,7 +174,4 @@
   })
 
 </script>
-
-<style scoped>    
-</style>
     

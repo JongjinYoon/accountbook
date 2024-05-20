@@ -18,6 +18,7 @@ import com.account.accountbook.dto.etc.menu.MenuDto;
 import com.account.accountbook.dto.etc.menu.MenuListDto;
 import com.account.accountbook.service.common.JwtService;
 import com.account.accountbook.service.etc.menu.MenuService;
+import com.account.accountbook.utils.CommonUtils;
 
 @RestController
 @SuppressWarnings("rawtypes")
@@ -55,44 +56,38 @@ public class MenuController {
         return new ResponseEntity<>(menuList, HttpStatus.OK);
     }
 
-    // @GetMapping("/getCodeDetail")
-    // public ResponseEntity getCodeDetail(@RequestParam HashMap<String, String> params) {
-    //     CodeDto code = commonService.getCodeDetail(params);
+    @GetMapping("/getMenuDetail")
+    public ResponseEntity getMenuDetail(@RequestParam HashMap<String, String> params) {
+        MenuDto menu = menuService.getMenuDetail(params);
 
-    //     return new ResponseEntity<>(code, HttpStatus.OK);
-    // }
+        return new ResponseEntity<>(menu, HttpStatus.OK);
+    }
 
     @GetMapping("/getUpperMenuCode")
     public ResponseEntity getUpperMenuCode(@RequestParam("upperMenuCode") String upperMenuCode) {
-        List<MenuDto> upperCodeList = menuService.getUpperMenuCode(upperMenuCode);
+        List<MenuDto> upperMenuCodeList = menuService.getUpperMenuCode(upperMenuCode);
 
-        return new ResponseEntity<>(upperCodeList, HttpStatus.OK);
+        return new ResponseEntity<>(upperMenuCodeList, HttpStatus.OK);
     }
 
-    // @PostMapping("/registCode")
-    // public ResponseEntity save(@RequestBody CodeDto code) { 
-    //     String result = commonService.save(code); 
+    @PostMapping("/registMenu")
+    public ResponseEntity save(@RequestBody MenuDto menu) { 
+        String result = menuService.save(menu); 
 
-    //     if(result != "") return new ResponseEntity<>(result, HttpStatus.OK);
-
-    //     return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
-    // }
+        return CommonUtils.getHttpResponseEntity(result);
+    }
     
-    // @PostMapping("/deleteCode")
-    // public ResponseEntity delete(@RequestBody CodeDto code) { 
-    //     String result = commonService.delete(code); 
+    @PostMapping("/deleteMenu")
+    public ResponseEntity delete(@RequestBody MenuDto menu) { 
+        String result = menuService.delete(menu); 
 
-    //     if(result != "") return new ResponseEntity<>(result, HttpStatus.OK);
+        return CommonUtils.getHttpResponseEntity(result);
+    }
 
-    //     return new ResponseEntity<>(result, HttpStatus.BAD_REQUEST);
-    // }
+    @PostMapping("/deleteAll")
+    public ResponseEntity deleteAll(@RequestBody List<MenuListDto> menuList) {
+        String result = menuService.deleteAll(menuList); 
 
-    // @PostMapping("/deleteAll")
-    // public ResponseEntity deleteAll(@RequestBody List<CodeDto> codeList) { 
-    //     String result = commonService.deleteAll(codeList); 
-
-    //     if(result != "") return new ResponseEntity<>(result, HttpStatus.OK);
- 
-    //     return new ResponseEntity<>(result, HttpStatus.BAD_REQUEST);        
-    // }
+        return CommonUtils.getHttpResponseEntity(result);
+    }
 }

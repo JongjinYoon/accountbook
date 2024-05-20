@@ -94,8 +94,10 @@ public class CodeService {
         String result = "";
         try {
             for(CodeDto temp: code) {
-                Code codeEntity = temp.toEntity();
-                if(temp != null) codeRepository.deleteByUpperCodeAndCode(codeEntity);
+                if(temp != null) {                    
+                    Code codeEntity = temp.toEntity();
+                    codeRepository.deleteByUpperCodeAndCode(codeEntity);
+                } 
             }
             result = "delete";
         } catch (DataAccessException e) {
