@@ -8,7 +8,7 @@
       </li>
       
       <li v-for="(paging, index) in splicePage" :key="index" :class="{ 'page-item': true, 'active': active == paging }">
-        <a class="page-link" @click="goPage(startPage + index, paging)" href="#">
+        <a class="page-link" @click="goPage(startPage + index, paging)" style="cursor:pointer;">
           {{ startPage + index }}
         </a>
       </li>

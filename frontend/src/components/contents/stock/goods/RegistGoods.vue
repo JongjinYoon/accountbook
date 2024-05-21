@@ -348,23 +348,23 @@
     modalForm: initModalForm
   })
   const header = ref<Header[]>([
-    {key: "size", value: "사이즈"},
-    {key: "texture", value: "재질"},
-    {key: "detailCnt", value: "수량"},
-    {key: "eachPrice", value: "개별단가"},
-    {key: "configCnt", value: "구성수량"},
-    {key: "subCompanyCodeName", value: "제작업체"},
-    {key: "spec", value: "제작사양"}
+    { key: "size", value: "사이즈" },
+    { key: "texture", value: "재질" },
+    { key: "detailCnt", value: "수량" },
+    { key: "eachPrice", value: "개별단가"} ,
+    { key: "configCnt", value: "구성수량" },
+    { key: "subCompanyCodeName", value: "제작업체" },
+    { key: "spec", value: "제작사양" }
   ])
   const gridHeader = ref<GridHeaderItf[]>([
     { label: '번호', col: "1" }, 
-    { label: '사이즈'}, 
-    { label: '재질'}, 
-    { label: '수량'}, 
-    { label: '개별단가'},
-    { label: '구성수량'}, 
-    { label: '제작업체'}, 
-    { label: '제작사양'},
+    { label: '사이즈' }, 
+    { label: '재질' }, 
+    { label: '수량' }, 
+    { label: '개별단가' },
+    { label: '구성수량' }, 
+    { label: '제작업체' }, 
+    { label: '제작사양' },
     { label: '삭제', col: "1" }
   ])
   const productCodeList = ref<SelectItem[]>([])

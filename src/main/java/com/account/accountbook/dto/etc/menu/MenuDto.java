@@ -1,10 +1,7 @@
 package com.account.accountbook.dto.etc.menu;
 
 import org.modelmapper.ModelMapper;
-
-import com.account.accountbook.entity.etc.code.Code;
 import com.account.accountbook.entity.etc.menu.Menu;
-
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

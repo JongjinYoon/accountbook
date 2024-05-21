@@ -11,7 +11,6 @@
                     :id="'type'" 
                     :isAll="false" 
                     :required="true"
-                    :readonly="readonly"
             />
           </div>
           <div class="col-sm-6">
@@ -20,7 +19,6 @@
                    :id="'menuName'" 
                    :placeholder="'ex) 상품등록'" 
                    :required="true"
-                   :readonly="readonly"
             />
           </div>
         </div>
@@ -32,7 +30,6 @@
                     :id="'upperMenuCode'" 
                     :isAll="false" 
                     :required="true"
-                    :readonly="readonly"
             />
           </div>
           <div class="col-sm-6">  

@@ -3,7 +3,7 @@ import lodash from '@/assets/ts/plugins/lodash';
 import qs from "qs";
 
 const axiosInstance = axios.create({
-    baseURL: 'http://localhost:8080/',
+    baseURL: process.env.VUE_APP_API_URL,
     headers: {
         'Content-Type': 'application/json',
     },
@@ -59,7 +59,6 @@ axiosInstance.interceptors.request.use(function (config) {
   }
 
   function postApi(url:string, param?: Object | Array<any> | string | number) {
-    console.log(param)
     return axiosInstance.post(url, param)
   }
 
