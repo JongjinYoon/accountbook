@@ -29,6 +29,10 @@ import lombok.ToString;
 @IdClass(CodePK.class)
 @Table(name = "code_tb")
 public class Code extends BaseEntity {
+
+  @Id
+  @Column(name = "owner_code")
+  private String ownerCode;
   
   @Id
   @Column(name = "code")

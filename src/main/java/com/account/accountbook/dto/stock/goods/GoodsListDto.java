@@ -13,6 +13,8 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class GoodsListDto {
+
+  private String ownerCode;
     
   private String goodsCode;
 

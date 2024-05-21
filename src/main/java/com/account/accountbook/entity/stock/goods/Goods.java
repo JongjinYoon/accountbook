@@ -2,10 +2,13 @@ package com.account.accountbook.entity.stock.goods;
 
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 import com.account.accountbook.entity.common.BaseEntity;
+import com.account.accountbook.entity.primaryKey.GoodsPK;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EntityListeners;
 import jakarta.persistence.Id;
+import jakarta.persistence.IdClass;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -23,8 +26,13 @@ import lombok.ToString;
 @NoArgsConstructor
 @AllArgsConstructor
 @EntityListeners(AuditingEntityListener.class)
+@IdClass(GoodsPK.class)
 @Table(name = "goods_tb")
 public class Goods extends BaseEntity {  
+
+  @Id
+  @Column(name = "owner_code")
+  private String ownerCode;
 
   @Id
   @Column(name = "goods_code")

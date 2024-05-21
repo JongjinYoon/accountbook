@@ -27,6 +27,9 @@ public class User {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   @Column(name = "user_tb_pk")
   private int userTbPk;
+  
+  @Column(name = "owner_code")
+  private String ownerCode;
 
   @Column(name = "user_id", length = 100)
   private String userId;

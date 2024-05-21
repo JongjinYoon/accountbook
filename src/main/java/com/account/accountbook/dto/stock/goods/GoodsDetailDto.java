@@ -13,6 +13,8 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class GoodsDetailDto {
+
+  private String ownerCode;
     
   private String goodsDetailCode;
 
@@ -40,6 +42,7 @@ public class GoodsDetailDto {
 
   public GoodsDetail toEntity() {
     return GoodsDetail.builder()
+            .ownerCode(ownerCode)
             .goodsDetailCode(goodsDetailCode)
             .goodsCode(goodsCode)
             .size(size)

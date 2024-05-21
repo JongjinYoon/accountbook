@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @EqualsAndHashCode
 public class CodePK implements Serializable {
+    private String ownerCode;
     private String code;
-
     private String upperCode;
 }
