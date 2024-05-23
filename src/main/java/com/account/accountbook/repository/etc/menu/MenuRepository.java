@@ -10,4 +10,6 @@ public interface MenuRepository extends JpaRepository<Menu, Integer>, MenuCustom
     public List<Menu> findByUpperMenuCodeOrderByType(String upperMenuCode);
 
     public Menu findByMenuTbPk(int menuTbPk);
+
+    List<Menu> findByType(int type); 
 }

@@ -9,12 +9,23 @@
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <li v-for = "(item, index) in items" :key="item.menuInfoPk" class="nav-item" @click="setSelected(index)">
-                            <a class="fw-bolder" :class="{ 'nav-link': true, 'active': selected == index}" @click="setMenuCode(item.menuCode, item.menuName)" href="#">{{ item.menuName }}</a>
+                            <a class="fw-bolder" :class="{ 'nav-link': true, 'active': selected == index}" @click="setMenuCode(item.menuCode, item.menuName)">{{ item.menuName }}</a>
                         </li>
                     </ul>
                 </div>
             </div>
-        </nav>
+            <div class="mt-3">
+                <ul class="nav flex-column mb-auto">
+                    <li class="nav-item">
+                    <a class="nav-link d-flex align-items-center gap-2" href="#">
+                        <svg class="bi"><use xlink:href="#door-closed"/></svg>
+                        <router-link v-if="store.state.userId == 0" to="/user/login">Login</router-link>
+                        <a v-else @click="logout()">Logout</a>
+                    </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>        
     </header>    
 </template>
 
@@ -22,7 +33,7 @@
     import { defineComponent } from 'vue';
     import axios from "axios";
     import svgIcon from '@/layouts/svgIcon.vue'
-    import store from '@/assets/ts/plugins/store';
+    import store, { useStore } from '@/assets/ts/plugins/store';
 
     interface menu {
         menuInfoPk: number,
@@ -38,6 +49,11 @@
             svgIcon
         },
         emits: ['setMenuCode'],
+        setup() {
+            const store = useStore()
+
+            return { store }
+        },
         data() {
             return {
                 items: [] as Array<menu>,
@@ -52,6 +68,12 @@
                 store.commit('setUpperMenuName', menuName)
                 store.commit('setCurrentMenuName', "")
                 this.$emit('setMenuCode', menuCode)
+            },
+            logout() {
+                // 추후 로그아웃 여부 alert 추가
+                axios.post("/user/logout").then(() => {
+                    this.$router.push("/user/login")
+                })
             }
         },
         mounted() {

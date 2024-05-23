@@ -1,31 +1,121 @@
 <template>  
   <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
     <div class="position-sticky pt-3" style="height: 100vh;">
-      <div class="w-100 h-75 d-inline-block">
+      <div class="w-100 h-25 d-inline-block">
       <ul class="nav flex-column">
         <li v-for = "(item, index) in selectedMenu" :key="item.menuInfoPk" class="nav-item" @click="setSelected(index)">
-          <router-link :to="item.link" :class="{ 'nav-link': true, 'active': store.state.activeMenu == index}" @click="setStoreMenuCode(item.upperMenuCode ,item.menuCode, item.menuName)">
-            <svg class="bi"><use xlink:href="#file-earmark"/></svg>
+          <router-link :to="item.link" :class="{ 'fs-6': true, 'nav-link': true, 'active': store.state.activeMenu == index}" @click="setStoreMenuCode(item.upperMenuCode ,item.menuCode, item.menuName)">
+            <svg class="bi" style="vertical-align: baseline;"><use xlink:href="#list"/></svg>
             <span data-feather="{{ item.menuName }}"></span>
             {{ item.menuName }} 
           </router-link>
         </li>
       </ul>
       </div>
-      <div class="mt-3">
-      <ul class="nav flex-column mb-auto">
-        <li class="nav-item">
-          <a class="nav-link d-flex align-items-center gap-2" href="#">
-            <svg class="bi"><use xlink:href="#door-closed"/></svg>
-              <router-link v-if="store.state.userId == 0" to="/user/login">Login</router-link>
-              <a v-else @click="logout()">Logout</a>
-          </a>
-        </li>
-      </ul>
-      </div>
+      <div class="accordion accordion-flush mt-3 w-100 h-25 d-inline-block border-top border-end border-1" id="accordionFlushExample">
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="flush-headingOne">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne" style="background-color: rgb(249, 249, 249);">
+              <svg class="bi"><use xlink:href="#bookmarks"/></svg>
+              즐겨찾는 메뉴
+            </button>
+          </h2>
+          <div id="flush-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample">
+            <div class="accordion-body" style="background-color: rgb(249, 249, 249);">
+              <ul class="nav flex-column mb-auto">
+                <li v-for = "(item, index) in favoriteMenuList" :key="item.favoriteMenuTbPk" class="nav-item" @click="setSelected(index)">
+                  <router-link :to="item.link" class="nav-link fs-6" @click="setStoreMenuCode(item.upperMenuCode ,item.menuCode, item.menuName)">
+                    <svg class="bi" style="vertical-align: baseline;"><use xlink:href="#bookmark-star-fill"/></svg>
+                    <span data-feather="{{ item.menuName }}"></span>
+                    {{ item.menuName }} 
+                  </router-link>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>      
     </div>
   </nav>
 </template>
+
+<script lang="ts">
+  import { defineComponent } from 'vue';
+  import { useStore } from '@/assets/ts/plugins/store';
+  import axios from 'axios'
+  import { AxiosResponse } from 'axios';
+  
+  interface menu {
+    menuInfoPk: number,
+    type: number,
+    menuName: string,
+    upperMenuCode: string,
+    menuCode: string,  
+    link:string    
+  }
+
+  interface favoriteMenu {
+    favoriteMenuTbPk: number,
+    userTbPk: number,
+    userId: string,
+    menuTbPk: string,
+    upperMenuCode: string,  
+    menuCode:string,
+    menuName: string, 
+    link: string 
+  }
+
+  export default defineComponent({
+    name: 'SideMenu',
+    setup() {
+      const store = useStore()
+
+      return { store }
+    },
+    data() {
+        return {
+          menuList: [] as Array<menu>,
+          selectedMenu: [] as Array<menu>,
+          favoriteMenuList: [] as Array<favoriteMenu>
+        }
+    },
+    props: {
+      upperMenuCode: String
+    },
+    watch: {
+      upperMenuCode: function() {
+        this.selectedMenu.splice(0)
+        for(var key in this.menuList) {
+          if(this.menuList[key].upperMenuCode == this.upperMenuCode){
+            this.selectedMenu.push(this.menuList[key])
+          }              
+        }
+      }
+    },
+    methods: {
+        setMenuCode(menuCode: String) {
+          this.$emit('setMenuCode', menuCode); 
+        },
+        setSelected(index: number) {
+          this.store.commit('setActiveMenu', index)
+        },
+        setStoreMenuCode(upperMenuCode: String, currentMenuCode: String, menuName: String) {
+          this.store.commit('setUpperMenuCode', upperMenuCode)
+          this.store.commit('setCurrentMenuCode', currentMenuCode)
+          this.store.commit('setCurrentMenuName', menuName)
+        }
+    },
+    mounted() {
+        axios.get("/main/menuList/menuInfo", { params: { type: 2 } }).then((res: AxiosResponse) => {          
+            this.menuList = res.data
+            this.setMenuCode(this.store.state.upperMenuCode)
+        }),
+        axios.get("/main/menuList/favoriteMenuList", { params: { userTbPk: 2, userId: "21dossi" } }).then((res: AxiosResponse) => {          
+            this.favoriteMenuList = res.data
+        })
+    }
+  })
+</script>
 
 <style scoped>
   .sidebar {
@@ -70,110 +160,3 @@
     font-size: .75rem;
   }
 </style> 
-
-<script lang="ts">
-  import { defineComponent } from 'vue';
-  import { useStore } from '@/assets/ts/plugins/store';
-  import axios from 'axios'
-  import { AxiosResponse } from 'axios';
-  
-  interface menu {
-    menuInfoPk: number,
-    type: number,
-    menuName: String,
-    upperMenuCode: String,
-    menuCode: String,  
-    link:string    
-  }
-
-  export default defineComponent({
-    name: 'SideMenu',
-    setup() {
-      const store = useStore()
-
-      return { store }
-    },
-    data() {
-        return {
-          menuList: [] as Array<menu>,
-          selectedMenu: [] as Array<menu>
-        }
-    },
-    props: {
-      upperMenuCode: String
-    },
-    watch: {
-      upperMenuCode: function() {
-        this.selectedMenu.splice(0)
-        for(var key in this.menuList) {
-          if(this.menuList[key].upperMenuCode == this.upperMenuCode){
-            this.selectedMenu.push(this.menuList[key])
-          }              
-        }
-      }
-    },
-    methods: {
-        setMenuCode(menuCode: String) {
-          this.$emit('setMenuCode', menuCode); 
-        },
-        setSelected(index: number) {
-          this.store.commit('setActiveMenu', index)
-        },
-        setStoreMenuCode(upperMenuCode: String, currentMenuCode: String, menuName: String) {
-          this.store.commit('setUpperMenuCode', upperMenuCode)
-          this.store.commit('setCurrentMenuCode', currentMenuCode)
-          this.store.commit('setCurrentMenuName', menuName)
-        },
-        logout() {
-          // 추후 로그아웃 여부 alert 추가
-          axios.post("/user/logout").then(() => {
-            this.$router.push("/user/login")
-          })
-        }
-    },
-    mounted() {
-        axios.get("/main/menuList/menuInfo", { params: { type: 2 } }).then((res: AxiosResponse) => {          
-            this.menuList = res.data
-            this.setMenuCode(this.store.state.upperMenuCode)
-        })
-    }
-  })
-</script>
-
-
-
-
-<!-- <script setup lang="ts">
-    import { onMounted, watch } from 'vue'
-    import axios from "axios";
-
-    interface menu {
-      menu_info_pk: number,
-      type: number,
-      menu_name: String,
-      upper_menu_code: String,
-      menu_code: String,      
-    }
-    const props = defineProps({
-      upperMenuCode: String
-    })
-
-    const menuList: Array<menu> = []     // left menu 전체
-    const selectedMenu: Array<menu> = []  // top menu에 맞는 left menu
-    
-    watch(() => props.upperMenuCode, () => {
-      selectedMenu.splice(0)
-        for(var key in menuList) {
-          if(menuList[key].upper_menu_code == props.upperMenuCode){
-            selectedMenu.push(menuList[key])
-          }              
-        }
-      })
-    onMounted(() => {
-      axios.get("/main/menuList/menuInfo", { params: { type: 2 } }).then((res) => {
-        menuList.values = res.data
-        //this.$parent.setMenuCode('T01') // 초기 left menu 세팅
-        this.$emit('setMenuCode', 'T01'); 
-      }) 
-    })    
-</script> -->

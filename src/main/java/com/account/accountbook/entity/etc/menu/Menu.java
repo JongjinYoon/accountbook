@@ -43,12 +43,6 @@ public class Menu {
   @Column(name = "link")
   private String link;
 
-  @Column(name = "user_id")
-  private String userId;
-
-  @Column(name = "user_name")
-  private String userName;
-
   @Column(name = "use_yn")
   private String useYn;
 

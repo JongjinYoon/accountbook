@@ -31,10 +31,6 @@ public class MenuListDto {
     
     private String link;
 
-    private String userId;
-
-    private String userName;
-
     private String useYn;
 
     private static ModelMapper modelMapper = new ModelMapper();
