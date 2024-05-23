@@ -15,8 +15,6 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class GoodsDto {
-
-  private String ownerCode;
     
   private String goodsCode;
 
@@ -48,7 +46,6 @@ public class GoodsDto {
 
   public Goods toEntity() {
     return Goods.builder()
-            .ownerCode(ownerCode)
             .goodsCode(goodsCode)
             .goodsName(goodsName)
             .manufactureDate(manufactureDate)

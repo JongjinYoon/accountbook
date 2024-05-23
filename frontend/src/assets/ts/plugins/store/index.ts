@@ -5,9 +5,10 @@ import createPersistedState from 'vuex-persistedstate';
 export interface State {
     userId: number
     routeName: string
+    activeMenu: number
     upperMenuCode: string
     upperMenuName: string
-    currentMenu: string
+    currentMenuCode: string
     currentMenuName: string
     isRouteBack: boolean
 }
@@ -20,9 +21,10 @@ export default createStore<State>({
     return {
       userId: 0,
       routeName: 's',
+      activeMenu: 0,
       upperMenuCode: 'T01',
       upperMenuName: '매입관리',
-      currentMenu: 'L11',
+      currentMenuCode: 'L11',
       currentMenuName: '매입등록',
       isRouteBack: false
     };
@@ -40,21 +42,24 @@ export default createStore<State>({
     setUpperMenuName(state, upperMenuName: any) {
       state.upperMenuName = upperMenuName
     },
-    setCurrentMenu(state, currentMenu: any) {
-      state.currentMenu = currentMenu
+    setCurrentMenuCode(state, currentMenuCode: any) {
+      state.currentMenuCode = currentMenuCode
     },
     setCurrentMenuName(state, currentMenuName: any) {
       state.currentMenuName = currentMenuName
     },
     setIsRouteBack(state, isRouteBack: boolean): any {
       state.isRouteBack = isRouteBack
-    }       
+    },
+    setActiveMenu(state, activeMenu: number): any {
+      state.activeMenu = activeMenu
+    }
   },
   getters: {
   },
   plugins: [
     createPersistedState({
-      paths: ['userId', 'currentMenu','upperMenuName', 'upperMenuCode', 'currentMenuName']
+      paths: ['userId', 'activeMenu', 'currentMenuCode','upperMenuName', 'upperMenuCode', 'currentMenuName']
     })
   ]
 });

@@ -28,25 +28,25 @@ public class Menu {
   @Column(name = "menu_tb_pk")
   private int menuTbPk;
 
-  @Column(name = "type", length = 11)
+  @Column(name = "type")
   private int type;
 
-  @Column(name = "menu_name", length = 100)
+  @Column(name = "menu_name")
   private String menuName;
 
-  @Column(name = "upper_menu_code", length = 100)
+  @Column(name = "upper_menu_code")
   private String upperMenuCode;
 
-  @Column(name = "menu_code", length = 100)
+  @Column(name = "menu_code")
   private String menuCode;
 
-  @Column(name = "link", length = 100)
+  @Column(name = "link")
   private String link;
 
-  @Column(name = "user_id", length = 100)
+  @Column(name = "user_id")
   private String userId;
 
-  @Column(name = "user_name", length = 100)
+  @Column(name = "user_name")
   private String userName;
 
   @Column(name = "use_yn")

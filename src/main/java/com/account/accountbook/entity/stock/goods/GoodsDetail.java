@@ -30,10 +30,6 @@ import lombok.ToString;
 public class GoodsDetail extends BaseEntity {  
 
   @Id
-  @Column(name = "owner_code")
-  private String ownerCode;
-
-  @Id
   @Column(name = "goods_detail_code")
   private String goodsDetailCode;
 

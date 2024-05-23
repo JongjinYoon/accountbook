@@ -28,16 +28,13 @@ public class User {
   @Column(name = "user_tb_pk")
   private int userTbPk;
   
-  @Column(name = "owner_code")
-  private String ownerCode;
-
-  @Column(name = "user_id", length = 100)
+  @Column(name = "user_id")
   private String userId;
 
-  @Column(name = "user_pwd", length = 100)
+  @Column(name = "user_pwd")
   private String userPwd;
 
-  @Column(name = "user_name", length = 100)
+  @Column(name = "user_name")
   private String userName;
 
 }

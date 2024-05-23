@@ -8,8 +8,6 @@ import lombok.Setter;
 @Getter
 @Setter
 public class CodeDto {  
-  
-  private String ownerCode;
 
   private String code;
 
@@ -25,7 +23,6 @@ public class CodeDto {
 
   public Code toEntity() {
     return Code.builder()
-            .ownerCode(ownerCode)
             .code(code)
             .upperCode(upperCode)
             .codeName(codeName)

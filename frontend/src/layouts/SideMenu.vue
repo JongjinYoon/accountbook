@@ -4,7 +4,7 @@
       <div class="w-100 h-75 d-inline-block">
       <ul class="nav flex-column">
         <li v-for = "(item, index) in selectedMenu" :key="item.menuInfoPk" class="nav-item" @click="setSelected(index)">
-          <router-link :to="item.link" :aria-current="{'page': item.menuCode == store.state.currentMenu}" :class="{ 'nav-link': true, 'active': active == index}" @click="storeMenuCode(item.upperMenuCode ,item.menuCode, item.menuName)">
+          <router-link :to="item.link" :class="{ 'nav-link': true, 'active': store.state.activeMenu == index}" @click="setStoreMenuCode(item.upperMenuCode ,item.menuCode, item.menuName)">
             <svg class="bi"><use xlink:href="#file-earmark"/></svg>
             <span data-feather="{{ item.menuName }}"></span>
             {{ item.menuName }} 
@@ -96,8 +96,7 @@
     data() {
         return {
           menuList: [] as Array<menu>,
-          selectedMenu: [] as Array<menu>,
-          active: 0 as number
+          selectedMenu: [] as Array<menu>
         }
     },
     props: {
@@ -111,19 +110,18 @@
             this.selectedMenu.push(this.menuList[key])
           }              
         }
-        this.active == 0
       }
     },
     methods: {
         setMenuCode(menuCode: String) {
-            this.$emit('setMenuCode', menuCode); 
+          this.$emit('setMenuCode', menuCode); 
         },
         setSelected(index: number) {
-          this.active = index
+          this.store.commit('setActiveMenu', index)
         },
-        storeMenuCode(upperMenuCode: String, currentMenuCode: String, menuName: String) {
+        setStoreMenuCode(upperMenuCode: String, currentMenuCode: String, menuName: String) {
           this.store.commit('setUpperMenuCode', upperMenuCode)
-          this.store.commit('setCurrentMenu', currentMenuCode)
+          this.store.commit('setCurrentMenuCode', currentMenuCode)
           this.store.commit('setCurrentMenuName', menuName)
         },
         logout() {

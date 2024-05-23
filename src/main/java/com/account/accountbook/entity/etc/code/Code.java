@@ -1,10 +1,8 @@
 package com.account.accountbook.entity.etc.code;
 
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
-
 import com.account.accountbook.entity.common.BaseEntity;
 import com.account.accountbook.entity.primaryKey.CodePK;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EntityListeners;
@@ -29,10 +27,6 @@ import lombok.ToString;
 @IdClass(CodePK.class)
 @Table(name = "code_tb")
 public class Code extends BaseEntity {
-
-  @Id
-  @Column(name = "owner_code")
-  private String ownerCode;
   
   @Id
   @Column(name = "code")
