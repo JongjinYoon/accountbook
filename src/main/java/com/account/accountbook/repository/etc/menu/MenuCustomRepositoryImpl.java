@@ -52,7 +52,8 @@ public class MenuCustomRepositoryImpl implements MenuCustomRepository {
                                 .where(innerMenu.menuCode.eq(menu.upperMenuCode)),"upperMenuCodeName"),
                             menu.menuCode,
                             menu.link,
-                            menu.useYn
+                            menu.useYn,
+                            menu.sort
                     ))
             .from(menu)
             .where(upperMenuCodePredicate, menuNamePredicate)

@@ -110,6 +110,7 @@
     {key: "menuCode", value: "메뉴코드"},
     {key: "link", value: "링크"},
     {key: "useYn", value: "사용여부"},
+    {key: "sort", value: "정렬순서"}
   ])
   const rowCount = ref(0)
   const upperMenuCodeList = ref<selectItem[]>([])

@@ -49,6 +49,13 @@
                    :placeholder="'ex) /stock/goods/goodsList'" 
                    :required="true" 
             />               
+          </div>
+          <div class="col-sm-6">  
+            <Input v-model="state.form.sort" 
+                   :label="'정렬순서'" 
+                   :id="'sort'" 
+                   :required="true" 
+            />               
           </div> 
           <div class="col-sm-6">
             <div class="my-5">   
@@ -106,7 +113,8 @@
       upperMenuCode:"ROOT",
       menuName:"",
       useYn:"Y",
-      link: ""
+      link: "",
+      sort: 0
     }
   })
   const upperMenuCodeList = ref<selectItem[]>([])
@@ -154,6 +162,8 @@
       state.form.link = res.data.link
 
       state.form.useYn = res.data.useYn
+
+      state.form.sort = res.data.sort
     })
   }
  

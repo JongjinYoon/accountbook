@@ -3,8 +3,8 @@
     <div class="position-sticky pt-3" style="height: 100vh;">
       <div class="w-100 h-25 d-inline-block">
       <ul class="nav flex-column">
-        <li v-for = "(item, index) in selectedMenu" :key="item.menuInfoPk" class="nav-item" @click="setSelected(index)">
-          <router-link :to="item.link" :class="{ 'fs-6': true, 'nav-link': true, 'active': store.state.activeMenu == index}" @click="setStoreMenuCode(item.upperMenuCode ,item.menuCode, item.menuName, item.sort)">
+        <li v-for = "item in selectedMenu" :key="item.menuInfoPk" class="nav-item" @click="setSelected(item.sort)">
+          <router-link :to="item.link" :class="{ 'fs-6': true, 'nav-link': true, 'active': store.state.activeMenu == item.sort}" @click="setStoreMenuCode(item.upperMenuCode ,item.menuCode, item.menuName, item.sort)">
             <svg class="bi" style="vertical-align: baseline;"><use xlink:href="#list"/></svg>
             <span data-feather="{{ item.menuName }}"></span>
             {{ item.menuName }} 
@@ -23,7 +23,7 @@
           <div id="flush-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample">
             <div class="accordion-body" style="background-color: rgb(249, 249, 249);">
               <ul class="nav flex-column mb-auto">
-                <li v-for = "(item, index) in favoriteMenuList" :key="item.favoriteMenuTbPk" class="nav-item">
+                <li v-for = "item in favoriteMenuList" :key="item.favoriteMenuTbPk" class="nav-item">
                   <router-link :to="item.link" class="nav-link fs-6" @click="setStoreMenuCode(item.upperMenuCode ,item.menuCode, item.menuName, item.sort)">
                     <svg class="bi" style="vertical-align: baseline;"><use xlink:href="#bookmark-star-fill"/></svg>
                     <span data-feather="{{ item.menuName }}"></span>
