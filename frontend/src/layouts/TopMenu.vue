@@ -9,7 +9,7 @@
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <li v-for = "(item, index) in items" :key="item.menuInfoPk" class="nav-item" @click="setSelected(index)">
-                            <a class="fw-bolder" style="cursor:pointer;" :class="{ 'nav-link': true, 'active': selected == index}" @click="setMenuCode(item.menuCode, item.menuName)">{{ item.menuName }}</a>
+                            <a class="fw-bolder" style="cursor:pointer;" :class="{ 'nav-link': true, 'active': selected == index}" @click="setTopMenu(item.menuCode, item.menuName)">{{ item.menuName }}</a>
                         </li>
                     </ul>
                 </div>
@@ -31,16 +31,17 @@
 
 <script lang="ts">
     import { defineComponent } from 'vue';
-    import axios from "axios";
+    import axios, { AxiosResponse } from "axios";
     import svgIcon from '@/layouts/svgIcon.vue'
-    import store, { useStore } from '@/assets/ts/plugins/store';
+    import { useStore } from '@/assets/ts/plugins/store';
+    import { getApi } from '@/assets/ts/plugins/axios';
 
     interface menu {
         menuInfoPk: number,
         type: number,
-        menuName: String,
-        upperMenuCode: String,
-        menuCode: String,       
+        menuName: string,
+        upperMenuCode: string,
+        menuCode: string,       
     }
 
     export default defineComponent({
@@ -48,7 +49,7 @@
         components: {
             svgIcon
         },
-        emits: ['setMenuCode'],
+        emits: ['setTopMenu'],
         setup() {
             const store = useStore()
 
@@ -61,14 +62,24 @@
             }
         },
         methods: {
+            /**
+             * 선택한 대메뉴의 active 여부를 설정한다.
+             * @param index 
+             */
             setSelected(index: number) {
                 this.selected = index
             },
-            setMenuCode(menuCode: String, menuName: String) {
-                store.commit('setUpperMenuName', menuName)
-                store.commit('setCurrentMenuName', "")
-                this.$emit('setMenuCode', menuCode)
+            /**
+             * 선택된 대메뉴의 코드와 이름을 App.vue에 전달한다.
+             * @param menuCode 대메뉴 코드
+             * @param menuName 대메뉴 이름 
+             */
+            setTopMenu(menuCode: string, menuName: string) {
+                this.$emit('setTopMenu', menuCode, menuName)
             },
+            /**
+             * logout
+             */
             logout() {
                 // 추후 로그아웃 여부 alert 추가
                 axios.post("/user/logout").then(() => {
@@ -77,8 +88,8 @@
             }
         },
         mounted() {
-            axios.get("/main/menuList/menuInfo", { params: { type: 1 } }).then((res) => {
-                this.items = res.data;
+            getApi("/main/menuList/menuInfo", { upperManuCode: "", menuName: "", type: 1 }).then((res: AxiosResponse) => {          
+                this.items = res.data
             })
         }
     })

@@ -4,7 +4,7 @@
       <div class="w-100 h-25 d-inline-block">
       <ul class="nav flex-column">
         <li v-for = "item in selectedMenu" :key="item.menuInfoPk" class="nav-item" @click="setSelected(item.sort)">
-          <router-link :to="item.link" :class="{ 'fs-6': true, 'nav-link': true, 'active': store.state.activeMenu == item.sort}" @click="setStoreMenuCode(item.upperMenuCode ,item.menuCode, item.menuName, item.sort)">
+          <router-link :to="item.link" :class="{ 'fs-6': true, 'nav-link': true, 'active': store.state.activeMenu == item.sort}" @click="setStoreMenuCode(item)">
             <svg class="bi" style="vertical-align: baseline;"><use xlink:href="#list"/></svg>
             <span data-feather="{{ item.menuName }}"></span>
             {{ item.menuName }} 
@@ -24,7 +24,7 @@
             <div class="accordion-body" style="background-color: rgb(249, 249, 249);">
               <ul class="nav flex-column mb-auto">
                 <li v-for = "item in favoriteMenuList" :key="item.favoriteMenuTbPk" class="nav-item">
-                  <router-link :to="item.link" class="nav-link fs-6" @click="setStoreMenuCode(item.upperMenuCode ,item.menuCode, item.menuName, item.sort)">
+                  <router-link :to="item.link" class="nav-link fs-6" @click="setStoreMenuCode(item)">
                     <svg class="bi" style="vertical-align: baseline;"><use xlink:href="#bookmark-star-fill"/></svg>
                     <span data-feather="{{ item.menuName }}"></span>
                     {{ item.menuName }}
@@ -42,14 +42,15 @@
 <script lang="ts">
   import { defineComponent } from 'vue';
   import { useStore } from '@/assets/ts/plugins/store';
-  import axios from 'axios'
   import { AxiosResponse } from 'axios';
+  import { getApi } from '@/assets/ts/plugins/axios';
   
   interface menu {
     menuInfoPk: number,
     type: number,
     menuName: string,
     upperMenuCode: string,
+    upperMenuCodeName: string,  
     menuCode: string,  
     link:string,
     sort: number 
@@ -60,7 +61,8 @@
     userTbPk: number,
     userId: string,
     menuTbPk: string,
-    upperMenuCode: string,  
+    upperMenuCode: string,
+    upperMenuCodeName: string,   
     menuCode:string,
     menuName: string, 
     link: string,
@@ -82,9 +84,13 @@
         }
     },
     props: {
-      upperMenuCode: String
+      upperMenuCode: String,
+      upperMenuName: String
     },
     watch: {
+      /**
+       * App.vue에서 설정한 upperMenuCode의 변경을 감지하여 변경된 대메뉴에 해당하는 소메뉴를 설정한다.
+       */
       upperMenuCode: function() {
         this.setSelected(0)
         this.selectedMenu.splice(0)
@@ -96,19 +102,17 @@
       }
     },
     methods: {
-        setMenuCode(menuCode: String) {
-          this.$emit('setMenuCode', menuCode); 
-        },
+        /**
+         * 선택한 메뉴의 active 여부를 설정한다.
+         * @param index 
+         */
         setSelected(index: number) {
           this.store.commit('setActiveMenu', index)
         },
-        setStoreMenuCode(upperMenuCode: String, currentMenuCode: String, menuName: String, sort: number) {
-          this.store.commit('setUpperMenuCode', upperMenuCode)
-          this.store.commit('setCurrentMenuCode', currentMenuCode)
-          this.store.commit('setCurrentMenuName', menuName)
-          this.setSelected(sort)
-          this.setSelectedMenu(upperMenuCode)
-        },
+        /**
+         * 선택된 대분류에 해당하는 소메뉴를 설정한다.
+         * @param upperMenuCode 상위메뉴코드
+         */
         setSelectedMenu(upperMenuCode: String) {
           this.selectedMenu.splice(0)
           for(var key in this.menuList) {
@@ -116,16 +120,45 @@
               this.selectedMenu.push(this.menuList[key])
             }              
           }
+        },
+        /**
+         * 선택된 대메뉴와 소메뉴의 정보를 store에 저장한다.
+         * @param upperMenuCode 상위메뉴코드
+         * @param currentMenuCode 현재메뉴코드
+         * @param menuName 현재메뉴이름
+         * @param sort 정렬순서
+         */
+        setStoreMenuCode(item: menu | favoriteMenu) {
+          this.store.commit('setUpperMenuCode', item.upperMenuCode)
+          this.store.commit('setUpperMenuName', item.upperMenuCodeName)
+          this.store.commit('setCurrentMenuCode', item.menuCode)
+          this.store.commit('setCurrentMenuName', item.menuName)
+          this.checkBookmark(item.upperMenuCode, item.menuCode)
+          this.setSelected(item.sort)
+          this.setSelectedMenu(item.upperMenuCode)
+        },
+        checkBookmark(upperMenuCode: String, currentMenuCode: String) {
+          this.store.commit('setIsBookmark', false)
+          this.favoriteMenuList.forEach(element => {
+            if(element.upperMenuCode == upperMenuCode && element.menuCode == currentMenuCode) this.store.commit('setIsBookmark', true)
+          })
         }
     },
     mounted() {
-        axios.get("/main/menuList/menuInfo", { params: { type: 2 } }).then((res: AxiosResponse) => {          
-            this.menuList = res.data
-            this.setMenuCode(this.store.state.upperMenuCode)
-        }),
-        axios.get("/main/menuList/favoriteMenuList", { params: { userTbPk: 2, userId: "21dossi" } }).then((res: AxiosResponse) => {          
-            this.favoriteMenuList = res.data
-        })
+      getApi("/main/menuList/menuInfo", { upperManuCode: "", menuName: "", type: 2 }).then((res: AxiosResponse) => {          
+        this.menuList = res.data
+        this.setSelectedMenu(this.store.state.upperMenuCode)
+      }),
+      getApi("/main/menuList/favoriteMenuList", { userTbPk: 2, userId: "21dossi" }).then((res: AxiosResponse) => {          
+        this.favoriteMenuList = res.data
+      })
+      // axios.get("/main/menuList/menuInfo", { params: { type: 2 } }).then((res: AxiosResponse) => {          
+      //     this.menuList = res.data
+      //     this.setSelectedMenu(this.store.state.upperMenuCode)
+      // }),
+      // axios.get("/main/menuList/favoriteMenuList", { params: { userTbPk: 2, userId: "21dossi" } }).then((res: AxiosResponse) => {          
+      //     this.favoriteMenuList = res.data
+      // })
     }
   })
 </script>

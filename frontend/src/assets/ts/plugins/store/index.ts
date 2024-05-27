@@ -11,6 +11,7 @@ export interface State {
     currentMenuCode: string
     currentMenuName: string
     isRouteBack: boolean
+    isBookmark: boolean
 }
 
 export const key: InjectionKey<Store<State>> = Symbol();
@@ -26,7 +27,8 @@ export default createStore<State>({
       upperMenuName: '매입관리',
       currentMenuCode: 'L11',
       currentMenuName: '매입등록',
-      isRouteBack: false
+      isRouteBack: false,
+      isBookmark: false
     };
   },
   mutations: {
@@ -51,6 +53,9 @@ export default createStore<State>({
     setIsRouteBack(state, isRouteBack: boolean): any {
       state.isRouteBack = isRouteBack
     },
+    setIsBookmark(state, isBookmark: boolean): any {
+      state.isBookmark = isBookmark
+    },
     setActiveMenu(state, activeMenu: number): any {
       state.activeMenu = activeMenu
     }
@@ -59,7 +64,7 @@ export default createStore<State>({
   },
   plugins: [
     createPersistedState({
-      paths: ['userId', 'activeMenu', 'currentMenuCode','upperMenuName', 'upperMenuCode', 'currentMenuName']
+      paths: ['userId', 'activeMenu', 'currentMenuCode','upperMenuName', 'upperMenuCode', 'currentMenuName', 'isBookmark']
     })
   ]
 });

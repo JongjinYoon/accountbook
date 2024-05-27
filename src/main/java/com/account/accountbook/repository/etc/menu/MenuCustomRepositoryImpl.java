@@ -28,11 +28,17 @@ public class MenuCustomRepositoryImpl implements MenuCustomRepository {
 
     @Override
     public List<MenuListDto> getMenuList(@RequestParam HashMap<String, String> params) {
-        QMenu innerMenu = QMenu.menu;
+        QMenu innerMenu = new QMenu("innerMenu");
 
         Predicate upperMenuCodePredicate = QUtils.eq(menu.upperMenuCode, params.get("upperMenuCode"));
 
         Predicate menuNamePredicate = QUtils.contains(menu.menuName, params.get("menuName"));
+
+        Predicate typePredicate = null;
+
+        if(params.get("type") != null) {
+            typePredicate = menu.type.eq(Integer.parseInt(params.get("type")));
+        }        
         
         List<MenuListDto> result = jpaQueryFactory
             .select(Projections
@@ -47,7 +53,7 @@ public class MenuCustomRepositoryImpl implements MenuCustomRepository {
                             menu.upperMenuCode,
                             ExpressionUtils
                             .as(JPAExpressions
-                                .select(menu.menuName)
+                                .select(innerMenu.menuName)
                                 .from(innerMenu)
                                 .where(innerMenu.menuCode.eq(menu.upperMenuCode)),"upperMenuCodeName"),
                             menu.menuCode,
@@ -56,7 +62,7 @@ public class MenuCustomRepositoryImpl implements MenuCustomRepository {
                             menu.sort
                     ))
             .from(menu)
-            .where(upperMenuCodePredicate, menuNamePredicate)
+            .where(upperMenuCodePredicate, menuNamePredicate, typePredicate, menu.useYn.eq("Y"))
             .orderBy(menu.type.asc(), menu.menuCode.asc())
             .fetch();
 

@@ -7,16 +7,24 @@
     <router-view name="login"></router-view>
   </div> -->
   <div v-else>
-    <TopMenu v-on:setMenuCode="setMenuCode"/>
+    <TopMenu v-on:setTopMenu="setTopMenu"/>
     <div class="container-fluid vh-100" style="background-color: #F9F9F9">
       <div class="row">
-        <SideMenu v-bind:upperMenuCode="upperMenuCode" v-on:setMenuCode="setMenuCode"/>      
+        <SideMenu v-bind:upperMenuCode="upperMenuCode" v-bind:upperMenuName="upperMenuName"/>      
         <main class="col-md-9 ms-sm-auto col-lg-10 px-md-5">
           <nav class="mt-5" style="--bs-breadcrumb-divider: url(&#34;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='currentColor'/%3E%3C/svg%3E&#34;);" aria-label="breadcrumb">
             <ol class="breadcrumb">
               <li class="breadcrumb-item"><router-link to="/home">Home</router-link></li>              
               <li class="breadcrumb-item">{{ store.state.upperMenuName }}</li>
-              <li class="breadcrumb-item active" aria-current="page">{{ store.state.currentMenuName }}</li>
+              <li class="breadcrumb-item active" aria-current="page">
+                <a style="cursor:pointer;">
+                  {{ store.state.currentMenuName }}
+                  <svg class="bi" style="vertical-align: middle;">
+                    <use v-if="store.state.isBookmark" xlink:href="#bookmark-star-fill"/>
+                    <use v-else xlink:href="#bookmark-star"/>
+                  </svg>
+                </a>
+              </li>
             </ol>
           </nav>
           <router-view></router-view>
@@ -40,7 +48,7 @@
     setup() {
       const store = useStore()
       
-      const loginCheck = () => {
+      const checkLogin = () => {
         axios.get("/user/check").then(({data}) => {
           store.commit("setUserId", data || 0)
         })
@@ -50,7 +58,7 @@
 
       watch(route, () => { // 라우터로 인해 컴포넌트가 변할 경우 추적
         store.commit("setRouteName", route.name)
-        loginCheck();
+        checkLogin();
       })
 
       return { store }
@@ -61,12 +69,19 @@
     },
     data() {
       return {
-        upperMenuCode: 'ROOT' as string
+        upperMenuCode: 'ROOT' as string,
+        upperMenuName: '' as string
        }
     },
     methods: {
-      setMenuCode(menuCode: string) {
-        this.upperMenuCode = menuCode
+      /**
+       * TopMenu.vue에서 받아온 메뉴코드와 메뉴이름을 설정한다.
+       * @param menuCode 대메뉴 코드
+       * @param menuName 대메뉴 이름
+       */
+      setTopMenu(menuCode: string, menuName: string) {
+        this.upperMenuCode = menuCode == "" ? this.store.state.upperMenuCode : menuCode
+        this.upperMenuName = menuName == "" ? this.store.state.upperMenuName : menuName
       }
     },
     mounted() {

@@ -21,6 +21,8 @@ public class FavoriteMenuListDto {
 
     private String upperMenuCode;
 
+    private String upperMenuCodeName;
+
     private String menuCode;
 
     private String menuName;

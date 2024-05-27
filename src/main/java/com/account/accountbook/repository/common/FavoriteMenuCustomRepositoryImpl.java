@@ -9,8 +9,10 @@ import com.account.accountbook.dto.common.FavoriteMenuListDto;
 import com.account.accountbook.entity.common.QFavoriteMenu;
 import com.account.accountbook.entity.etc.menu.QMenu;
 import com.account.accountbook.utils.QUtils;
+import com.querydsl.core.types.ExpressionUtils;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.Projections;
+import com.querydsl.jpa.JPAExpressions;
 import com.querydsl.jpa.impl.JPAQueryFactory;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -27,6 +29,7 @@ public class FavoriteMenuCustomRepositoryImpl implements FavoriteMenuCustomRepos
 
     @Override
     public List<FavoriteMenuListDto> getFavoriteMenuList(@RequestParam HashMap<String, String> params) {
+        QMenu innerMenu = QMenu.menu;
         
         Predicate userTbPkPredicate = favoriteMenu.userTbPk.eq(Integer.parseInt(params.get("userTbPk")));
 
@@ -41,6 +44,11 @@ public class FavoriteMenuCustomRepositoryImpl implements FavoriteMenuCustomRepos
                             favoriteMenu.menuTbPk,
                             favoriteMenu.upperMenuCode,
                             favoriteMenu.menuCode,
+                            ExpressionUtils
+                            .as(JPAExpressions
+                                .select(innerMenu.menuName)
+                                .from(innerMenu)
+                                .where(innerMenu.menuCode.eq(favoriteMenu.upperMenuCode)),"upperMenuCodeName"),
                             menu.menuName,
                             menu.link,
                             menu.sort

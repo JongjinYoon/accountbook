@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import com.account.accountbook.dto.common.FavoriteMenuListDto;
-import com.account.accountbook.dto.etc.menu.MenuDto;
+import com.account.accountbook.dto.etc.menu.MenuListDto;
 import com.account.accountbook.service.common.MainService;
 
 @RestController
@@ -20,8 +20,8 @@ public class MainController {
     MainService mainService;
 
     @GetMapping("/menuList/menuInfo")
-    public List<MenuDto> getMenuList(@RequestParam("type")int type) {
-        List<MenuDto> menuList = mainService.getMenuInfo(type);
+    public List<MenuListDto> getMenuList(@RequestParam HashMap<String, String> params) {
+        List<MenuListDto> menuList = mainService.getMenuList(params);
         
         return menuList;
     }
