@@ -27,6 +27,8 @@ public class FavoriteMenuListDto {
 
     private String link;
 
+    private int sort;
+
     private static ModelMapper modelMapper = new ModelMapper();
 
     public static FavoriteMenuListDto of(User user) {

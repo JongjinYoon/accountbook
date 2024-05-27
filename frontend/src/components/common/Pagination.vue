@@ -2,7 +2,7 @@
   <nav aria-label="Page navigation example" class="fixed">
     <ul class="pagination justify-content-center" :class="{ 'pagination-sm': props.isSmall}">
       <li :class="{'page-item': true, 'disabled': isPreDisabled}">
-        <a class="page-link" @click="goPre()" href="#" aria-label="Previous">
+        <a class="page-link" @click="goPre()" style="cursor:pointer;" aria-label="Previous">
           <span aria-hidden="true">&laquo;</span>
         </a>
       </li>
@@ -14,7 +14,7 @@
       </li>
       
       <li :class="{'page-item': true, 'disabled': isNextDisabled}">
-        <a class="page-link" @click="goNext()" href="#" aria-label="Next">
+        <a class="page-link" @click="goNext()" style="cursor:pointer;" aria-label="Next">
           <span aria-hidden="true">&raquo;</span>
         </a>
       </li>

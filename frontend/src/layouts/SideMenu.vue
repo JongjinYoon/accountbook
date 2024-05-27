@@ -4,7 +4,7 @@
       <div class="w-100 h-25 d-inline-block">
       <ul class="nav flex-column">
         <li v-for = "(item, index) in selectedMenu" :key="item.menuInfoPk" class="nav-item" @click="setSelected(index)">
-          <router-link :to="item.link" :class="{ 'fs-6': true, 'nav-link': true, 'active': store.state.activeMenu == index}" @click="setStoreMenuCode(item.upperMenuCode ,item.menuCode, item.menuName)">
+          <router-link :to="item.link" :class="{ 'fs-6': true, 'nav-link': true, 'active': store.state.activeMenu == index}" @click="setStoreMenuCode(item.upperMenuCode ,item.menuCode, item.menuName, item.sort)">
             <svg class="bi" style="vertical-align: baseline;"><use xlink:href="#list"/></svg>
             <span data-feather="{{ item.menuName }}"></span>
             {{ item.menuName }} 
@@ -23,11 +23,11 @@
           <div id="flush-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample">
             <div class="accordion-body" style="background-color: rgb(249, 249, 249);">
               <ul class="nav flex-column mb-auto">
-                <li v-for = "(item, index) in favoriteMenuList" :key="item.favoriteMenuTbPk" class="nav-item" @click="setSelected(index)">
-                  <router-link :to="item.link" class="nav-link fs-6" @click="setStoreMenuCode(item.upperMenuCode ,item.menuCode, item.menuName)">
+                <li v-for = "(item, index) in favoriteMenuList" :key="item.favoriteMenuTbPk" class="nav-item">
+                  <router-link :to="item.link" class="nav-link fs-6" @click="setStoreMenuCode(item.upperMenuCode ,item.menuCode, item.menuName, item.sort)">
                     <svg class="bi" style="vertical-align: baseline;"><use xlink:href="#bookmark-star-fill"/></svg>
                     <span data-feather="{{ item.menuName }}"></span>
-                    {{ item.menuName }} 
+                    {{ item.menuName }}
                   </router-link>
                 </li>
               </ul>
@@ -51,7 +51,8 @@
     menuName: string,
     upperMenuCode: string,
     menuCode: string,  
-    link:string    
+    link:string,
+    sort: number 
   }
 
   interface favoriteMenu {
@@ -62,7 +63,8 @@
     upperMenuCode: string,  
     menuCode:string,
     menuName: string, 
-    link: string 
+    link: string,
+    sort: number
   }
 
   export default defineComponent({
@@ -84,6 +86,7 @@
     },
     watch: {
       upperMenuCode: function() {
+        this.setSelected(0)
         this.selectedMenu.splice(0)
         for(var key in this.menuList) {
           if(this.menuList[key].upperMenuCode == this.upperMenuCode){
@@ -99,10 +102,20 @@
         setSelected(index: number) {
           this.store.commit('setActiveMenu', index)
         },
-        setStoreMenuCode(upperMenuCode: String, currentMenuCode: String, menuName: String) {
+        setStoreMenuCode(upperMenuCode: String, currentMenuCode: String, menuName: String, sort: number) {
           this.store.commit('setUpperMenuCode', upperMenuCode)
           this.store.commit('setCurrentMenuCode', currentMenuCode)
           this.store.commit('setCurrentMenuName', menuName)
+          this.setSelected(sort)
+          this.setSelectedMenu(upperMenuCode)
+        },
+        setSelectedMenu(upperMenuCode: String) {
+          this.selectedMenu.splice(0)
+          for(var key in this.menuList) {
+            if(this.menuList[key].upperMenuCode == upperMenuCode){
+              this.selectedMenu.push(this.menuList[key])
+            }              
+          }
         }
     },
     mounted() {

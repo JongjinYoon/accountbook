@@ -42,7 +42,8 @@ public class FavoriteMenuCustomRepositoryImpl implements FavoriteMenuCustomRepos
                             favoriteMenu.upperMenuCode,
                             favoriteMenu.menuCode,
                             menu.menuName,
-                            menu.link
+                            menu.link,
+                            menu.sort
                     ))
             .from(favoriteMenu, menu)
             .where(userTbPkPredicate,

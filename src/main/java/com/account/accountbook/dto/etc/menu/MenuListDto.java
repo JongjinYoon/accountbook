@@ -33,6 +33,8 @@ public class MenuListDto {
 
     private String useYn;
 
+    private int sort;
+
     private static ModelMapper modelMapper = new ModelMapper();
 
     public static MenuListDto of(Menu menuInfo) {

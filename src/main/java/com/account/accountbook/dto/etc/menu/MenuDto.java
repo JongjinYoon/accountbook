@@ -27,6 +27,8 @@ public class MenuDto {
 
     private String useYn;
 
+    private int sort;
+
     public Menu toEntity() {
     return Menu.builder()
             .menuTbPk(menuTbPk)
@@ -36,6 +38,7 @@ public class MenuDto {
             .menuCode(menuCode)
             .link(link)
             .useYn(useYn)
+            .sort(sort)
             .build();
   }
 

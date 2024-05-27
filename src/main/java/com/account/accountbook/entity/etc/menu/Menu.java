@@ -46,4 +46,7 @@ public class Menu {
   @Column(name = "use_yn")
   private String useYn;
 
+  @Column(name = "sort")
+  private int sort;
+
 }

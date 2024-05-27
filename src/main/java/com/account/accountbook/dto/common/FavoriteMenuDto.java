@@ -23,6 +23,8 @@ public class FavoriteMenuDto {
 
     private String menuCode;
 
+    private int sort;
+
     private static ModelMapper modelMapper = new ModelMapper();
 
     public static FavoriteMenuDto of(User user) {
