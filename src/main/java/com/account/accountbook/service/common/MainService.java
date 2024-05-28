@@ -39,9 +39,7 @@ public class MainService {
         return bookmarkMenuList;
     }
 
-    public String setBookmark(BookmarkMenuDto param) {
-        String result = "";
-
+    public void setBookmark(BookmarkMenuDto param) {
         try {
             int userTbPk = param.getUserTbPk();
 
@@ -55,8 +53,6 @@ public class MainService {
 
             if(checkBookmark != null) {
                 bookmarkMenuRepository.delete(checkBookmark);
-
-                result = "delete";
             } else {
                 BookmarkMenu bookmarkMenu = new BookmarkMenu();
                 Menu menu = menuRepository.findByUpperMenuCodeAndMenuCode(upperMenuCode, menuCode);   
@@ -68,8 +64,6 @@ public class MainService {
                 bookmarkMenu.setMenuCode(menuCode);
 
                 bookmarkMenuRepository.save(bookmarkMenu);
-
-                result = "insert";
             }
             
         } catch (IllegalArgumentException e) {
@@ -77,7 +71,5 @@ public class MainService {
         } catch (Exception e) {
             e.printStackTrace();
         }
-            
-        return result;
     }
 }
