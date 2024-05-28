@@ -15,15 +15,15 @@
       <div class="accordion accordion-flush mt-3 w-100 h-25 d-inline-block border-top border-end border-1" id="accordionFlushExample">
         <div class="accordion-item">
           <h2 class="accordion-header" id="flush-headingOne">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne" style="background-color: rgb(249, 249, 249);">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="true" aria-controls="flush-collapseOne" style="background-color: rgb(249, 249, 249);">
               <svg class="bi"><use xlink:href="#bookmarks"/></svg>
               즐겨찾는 메뉴
             </button>
           </h2>
-          <div id="flush-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample">
+          <div id="flush-collapseOne" class="accordion-collapse collapse show" aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample">
             <div class="accordion-body" style="background-color: rgb(249, 249, 249);">
               <ul class="nav flex-column mb-auto">
-                <li v-for = "item in favoriteMenuList" :key="item.favoriteMenuTbPk" class="nav-item">
+                <li v-for = "item in bookmarkMenuList" :key="item.bookmarkMenuTbPk" class="nav-item">
                   <router-link :to="item.link" class="nav-link fs-6" @click="setStoreMenuCode(item)">
                     <svg class="bi" style="vertical-align: baseline;"><use xlink:href="#bookmark-star-fill"/></svg>
                     <span data-feather="{{ item.menuName }}"></span>
@@ -56,8 +56,8 @@
     sort: number 
   }
 
-  interface favoriteMenu {
-    favoriteMenuTbPk: number,
+  interface bookmarkMenu {
+    bookmarkMenuTbPk: number,
     userTbPk: number,
     userId: string,
     menuTbPk: string,
@@ -80,7 +80,7 @@
         return {
           menuList: [] as Array<menu>,
           selectedMenu: [] as Array<menu>,
-          favoriteMenuList: [] as Array<favoriteMenu>
+          bookmarkMenuList: [] as Array<bookmarkMenu>
         }
     },
     props: {
@@ -128,7 +128,7 @@
          * @param menuName 현재메뉴이름
          * @param sort 정렬순서
          */
-        setStoreMenuCode(item: menu | favoriteMenu) {
+        setStoreMenuCode(item: menu | bookmarkMenu) {
           this.store.commit('setUpperMenuCode', item.upperMenuCode)
           this.store.commit('setUpperMenuName', item.upperMenuCodeName)
           this.store.commit('setCurrentMenuCode', item.menuCode)
@@ -139,26 +139,19 @@
         },
         checkBookmark(upperMenuCode: String, currentMenuCode: String) {
           this.store.commit('setIsBookmark', false)
-          this.favoriteMenuList.forEach(element => {
+          this.bookmarkMenuList.forEach(element => {
             if(element.upperMenuCode == upperMenuCode && element.menuCode == currentMenuCode) this.store.commit('setIsBookmark', true)
           })
         }
     },
     mounted() {
-      getApi("/main/menuList/menuInfo", { upperManuCode: "", menuName: "", type: 2 }).then((res: AxiosResponse) => {          
+      getApi("/main/menu/menuList", { upperManuCode: "", menuName: "", type: 2 }).then((res: AxiosResponse) => {          
         this.menuList = res.data
         this.setSelectedMenu(this.store.state.upperMenuCode)
       }),
-      getApi("/main/menuList/favoriteMenuList", { userTbPk: 2, userId: "21dossi" }).then((res: AxiosResponse) => {          
-        this.favoriteMenuList = res.data
+      getApi("/main/bookmark/bookmarkMenuList", { userTbPk: 2, userId: "21dossi" }).then((res: AxiosResponse) => {          
+        this.bookmarkMenuList = res.data
       })
-      // axios.get("/main/menuList/menuInfo", { params: { type: 2 } }).then((res: AxiosResponse) => {          
-      //     this.menuList = res.data
-      //     this.setSelectedMenu(this.store.state.upperMenuCode)
-      // }),
-      // axios.get("/main/menuList/favoriteMenuList", { params: { userTbPk: 2, userId: "21dossi" } }).then((res: AxiosResponse) => {          
-      //     this.favoriteMenuList = res.data
-      // })
     }
   })
 </script>

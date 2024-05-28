@@ -19,7 +19,7 @@
                     <li class="nav-item">
                     <a class="nav-link d-flex align-items-center gap-2" href="#">
                         <svg class="bi"><use xlink:href="#door-closed"/></svg>
-                        <router-link v-if="store.state.userId == 0" to="/user/login">Login</router-link>
+                        <router-link v-if="store.state.userId == ''" to="/user/login">Login</router-link>
                         <a v-else @click="logout()">Logout</a>
                     </a>
                     </li>
@@ -88,7 +88,7 @@
             }
         },
         mounted() {
-            getApi("/main/menuList/menuInfo", { upperManuCode: "", menuName: "", type: 1 }).then((res: AxiosResponse) => {          
+            getApi("/main/menu/menuList", { upperManuCode: "", menuName: "", type: 1 }).then((res: AxiosResponse) => {          
                 this.items = res.data
             })
         }

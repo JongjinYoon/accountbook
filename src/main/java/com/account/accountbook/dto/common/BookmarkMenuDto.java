@@ -9,9 +9,9 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class FavoriteMenuListDto {
+public class BookmarkMenuDto {
 
-    private int favoriteMenuTbPk;
+    private int bookmarkMenuTbPk;
 
     private int userTbPk;
 
@@ -21,19 +21,13 @@ public class FavoriteMenuListDto {
 
     private String upperMenuCode;
 
-    private String upperMenuCodeName;
-
     private String menuCode;
-
-    private String menuName;
-
-    private String link;
 
     private int sort;
 
     private static ModelMapper modelMapper = new ModelMapper();
 
-    public static FavoriteMenuListDto of(User user) {
-        return modelMapper.map(user, FavoriteMenuListDto.class);
+    public static BookmarkMenuDto of(User user) {
+        return modelMapper.map(user, BookmarkMenuDto.class);
     }
 }

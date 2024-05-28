@@ -7,9 +7,11 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import com.account.accountbook.entity.etc.menu.Menu;
 
 public interface MenuRepository extends JpaRepository<Menu, Integer>, MenuCustomRepository {
-    public List<Menu> findByUpperMenuCodeOrderByType(String upperMenuCode);
+    List<Menu> findByUpperMenuCodeOrderByType(String upperMenuCode);
 
-    public Menu findByMenuTbPk(int menuTbPk);
+    Menu findByMenuTbPk(int menuTbPk);
+
+    Menu findByUpperMenuCodeAndMenuCode(String upperMenuCode, String menuCode);
 
     List<Menu> findByType(int type); 
 }

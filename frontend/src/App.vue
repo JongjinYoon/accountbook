@@ -10,14 +10,14 @@
     <TopMenu v-on:setTopMenu="setTopMenu"/>
     <div class="container-fluid vh-100" style="background-color: #F9F9F9">
       <div class="row">
-        <SideMenu v-bind:upperMenuCode="upperMenuCode" v-bind:upperMenuName="upperMenuName"/>      
+        <SideMenu v-bind:upperMenuCode="upperMenuCode" v-bind:upperMenuName="upperMenuName" :key="key"/>      
         <main class="col-md-9 ms-sm-auto col-lg-10 px-md-5">
           <nav class="mt-5" style="--bs-breadcrumb-divider: url(&#34;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='currentColor'/%3E%3C/svg%3E&#34;);" aria-label="breadcrumb">
             <ol class="breadcrumb">
               <li class="breadcrumb-item"><router-link to="/home">Home</router-link></li>              
               <li class="breadcrumb-item">{{ store.state.upperMenuName }}</li>
               <li class="breadcrumb-item active" aria-current="page">
-                <a style="cursor:pointer;">
+                <a style="cursor:pointer;" @click="setBookmark()">
                   {{ store.state.currentMenuName }}
                   <svg class="bi" style="vertical-align: middle;">
                     <use v-if="store.state.isBookmark" xlink:href="#bookmark-star-fill"/>
@@ -42,6 +42,7 @@
   import TopMenu from '@/layouts/TopMenu.vue';
   import SideMenu from './layouts/SideMenu.vue';
   import axios from 'axios';
+  import { postApi } from './assets/ts/plugins/axios';
 
   export default defineComponent({
     name: 'App',
@@ -70,7 +71,8 @@
     data() {
       return {
         upperMenuCode: 'ROOT' as string,
-        upperMenuName: '' as string
+        upperMenuName: '' as string,
+        key: 0 as number
        }
     },
     methods: {
@@ -82,6 +84,17 @@
       setTopMenu(menuCode: string, menuName: string) {
         this.upperMenuCode = menuCode == "" ? this.store.state.upperMenuCode : menuCode
         this.upperMenuName = menuName == "" ? this.store.state.upperMenuName : menuName
+      },
+      setBookmark() {
+        postApi('/main/bookmark/setBookmark', {
+          userTbPk: 2, // this.store.state.userTbPk
+          userId: "21dossi", // this.store.state.userId
+          upperMenuCode: this.store.state.upperMenuCode,  
+          menuCode: this.store.state.currentMenuCode,
+        }).then(() => {
+          this.store.commit('setIsBookmark', !this.store.state.isBookmark)
+          this.key++
+        })
       }
     },
     mounted() {

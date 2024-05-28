@@ -20,13 +20,13 @@ import lombok.ToString;
 @ToString
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "favorite_menu_tb")
-public class FavoriteMenu extends BaseEntity {
+@Table(name = "bookmark_menu_tb")
+public class BookmarkMenu extends BaseEntity {
   
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  @Column(name = "favorite_menu_tb_pk")
-  private int favoriteMenuTbPk;
+  @Column(name = "bookmark_menu_tb_pk")
+  private int bookmarkMenuTbPk;
 
   @Column(name = "user_tb_pk")
   private int userTbPk;
