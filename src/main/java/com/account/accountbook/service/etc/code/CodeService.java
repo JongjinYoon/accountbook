@@ -17,7 +17,7 @@ import lombok.RequiredArgsConstructor;
 
 @Transactional
 @RequiredArgsConstructor
-@Service("commonService")
+@Service("codeService")
 public class CodeService {
     
     @Autowired

@@ -8,6 +8,8 @@ import RegistCode from "@/components/contents/etc/code/RegistCode.vue";
 import CodeList from "@/components/contents/etc/code/CodeList.vue";
 import MenuList from "@/components/contents/etc/menu/MenuList.vue";
 import RegistMenu from "@/components/contents/etc/menu/RegistMenu.vue";
+import CompanyList from "@/components/contents/etc/company/CompanyList.vue";
+import RegistCompany from "@/components/contents/etc/company/RegistCompany.vue";
 
 const router = createRouter({  
     history: createWebHistory(""),  
@@ -80,6 +82,20 @@ const router = createRouter({
             name: 'registMenu',
             components: { 
                 default: RegistMenu
+            }
+        },
+        {
+            path: '/etc/company/companyList',
+            name: 'companyList',
+            components: { 
+                default: CompanyList
+            } 
+        },
+        {
+            path: '/etc/company/registCompany',
+            name: 'registCompany',
+            components: { 
+                default: RegistCompany
             }
         },
         {
