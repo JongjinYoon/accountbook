@@ -22,7 +22,7 @@
         </template>
         <template v-slot:ButtonGroup>
           <div class="col-auto">
-            <RouterButton :link="'/etc/code/registCode'" 
+            <RouterButton :link="'/etc/company/registCompany'" 
                           :buttonName="'신규등록'" 
             />
           </div>
@@ -41,7 +41,7 @@
   </div>
   <div class="vh-75 w-100">
     <Table :list="list"
-                :link="'/etc/code/registCode'" 
+                :link="'/etc/company/registCompany'" 
                 :searchParams="searchParams" 
                 :header="header" 
                 :rowCount="rowCount"
@@ -97,7 +97,7 @@
   const checkedlist = ref<Item[]>([])
   const header = ref<Header[]>([
     {key: "companyName", value: "업체명"},
-    {key: "comapnyType", value: "업체분류"},
+    {key: "comapnyTypeName", value: "업체분류"},
     {key: "useYn", value: "사용여부"}
   ])
   const rowCount = ref(0)
@@ -145,14 +145,14 @@
   }
 
   function deleteAll() {
-    postApi("/etc/code/deleteAll", checkedlist.value).then(() => {
+    postApi("/etc/company/deleteAll", checkedlist.value).then(() => {
       getUpperCode()
       search()
     })
   }
 
   function reset() {
-    common.reset(state.form)
+    state.form = common.reset(state.form)
 
     search()
   }

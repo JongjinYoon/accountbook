@@ -6,6 +6,7 @@ import java.util.List;
 import org.springframework.stereotype.Repository;
 import com.account.accountbook.dto.etc.company.CompanyDto;
 import com.account.accountbook.entity.etc.code.QCode;
+import com.account.accountbook.entity.etc.company.Company;
 import com.account.accountbook.entity.etc.company.QCompany;
 import com.account.accountbook.utils.QUtils;
 import com.querydsl.core.types.ExpressionUtils;
@@ -65,14 +66,12 @@ public class CompanyCustomRepositoryImpl implements CompanyCustomRepository {
     //         .fetch();
     // }
 
-    // @Override
-    // public void deleteByUpperCodeAndCode(Code params) {
-    //     Predicate codePredicate = QUtils.eq(code.code, params.getCode());
+    @Override
+    public void deleteByCompanyCode(Company params) {
+        Predicate codePredicate = QUtils.eq(company.companyCode, params.getCompanyCode());
 
-    //     Predicate upperCodePredicate = QUtils.eq(code.upperCode, params.getUpperCode());
-
-    //     jpaQueryFactory.delete(code)
-    //         .where(codePredicate, upperCodePredicate)
-    //         .execute();
-    // }
+        jpaQueryFactory.delete(company)
+            .where(codePredicate)
+            .execute();
+    }
 }

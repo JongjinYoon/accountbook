@@ -5,20 +5,19 @@
       <form class="needs-validation" novalidate @submit.prevent>
         <div class="row g-3">
           <div class="col-sm-6">
-            <Select v-model="state.form.upperCode" 
-                    :items="upperCodeList" 
-                    :label="'코드분류'" 
-                    :id="'upperCode'" 
+            <Select v-model="state.form.companyType" 
+                    :items="comapnyTypeList" 
+                    :label="'업체분류'" 
+                    :id="'companyType'" 
                     :isAll="false" 
                     :required="true"
                     :readonly="readonly"
             />
           </div>
           <div class="col-sm-6">
-            <Input v-model="state.form.code" 
-                   :label="'코드'" 
-                   :id="'code'" 
-                   :placeholder="'ex) T01'" 
+            <Input v-model="state.form.companyCode" 
+                   :label="'업체코드'" 
+                   :id="'companyCode'" 
                    :required="true"
                    :readonly="readonly"
             />
@@ -26,22 +25,12 @@
         </div>
         <div class="my-3 row g-3">
           <div class="col-sm-6">
-            <Input v-model="state.form.codeName" 
-                   :label="'코드명'" 
-                   :id="'codeName'" 
-                   :placeholder="'ex) 메모지'" 
+            <Input v-model="state.form.companyName" 
+                   :label="'업체명'" 
+                   :id="'companyName'" 
                    :required="true"
             />
           </div>
-          <div class="col-sm-6">  
-            <Input v-model="state.form.sort" 
-                   :label="'정렬순서'" 
-                   :id="'sort'" 
-                   :placeholder="'ex) 1'" 
-                   :required="true" 
-                   :type="'number'"
-            />               
-          </div>  
         </div>        
         <div class="row g-3">
           <div class="col-sm-6">
@@ -95,43 +84,41 @@
   const data = ref({})
   const state = reactive({
     form: {
-      upperCode:"ROOT",
-      codeName:"",
-      code:"",
-      useYn:"Y",
-      sort: 0
+      companyCode:"",
+      companyName:"",
+      companyType:"",
+      useYn:"Y"
     }
   })
-
-  const upperCodeList = ref<selectItem[]>([])
+  
+  const comapnyTypeList = ref<selectItem[]>([])
   const readonly = ref(false)
 
   function getUpperCode() {
-    getApi("/etc/code/getUpperCode", { upperCode: "ROOT" }).then((res) => {
-      upperCodeList.value = common.setSelectItems(res.data)
+    getApi("/etc/code/getUpperCode", { upperCode: "COMPANY" }).then((res) => {
+      comapnyTypeList.value = common.setSelectItems(res.data)
     })
   }
 
   function search() {
-    getApi("/etc/code/getCodeDetail", data.value).then((res) => {
-      state.form.upperCode = res.data.upperCode
+    getApi("/etc/comapny/getComapnyDetail", data.value).then((res) => {
+      state.form.companyCode = res.data.companyCode
 
-      state.form.codeName = res.data.codeName
+      state.form.companyName = res.data.companyName
 
-      state.form.code = res.data.code
+      state.form.companyType = res.data.companyType
 
       state.form.useYn = res.data.useYn
 
-      state.form.sort = res.data.sort
     })
   }
 
   function save() {
-    postApi("/etc/code/registCode", state.form)
+    postApi("/etc/comapny/registComapny", state.form)
   }
 
   function deleteData() {
-    postApi("/etc/code/deleteCode", state.form).then(() => {
+    postApi("/etc/comapny/deleteComapny", state.form).then(() => {
       back()
     })    
   }

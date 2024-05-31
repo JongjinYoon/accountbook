@@ -3,8 +3,10 @@ package com.account.accountbook.service.etc.company;
 import java.util.HashMap;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
 import com.account.accountbook.dto.etc.company.CompanyDto;
+import com.account.accountbook.entity.etc.company.Company;
 import com.account.accountbook.repository.etc.company.CompanyRepository;
 
 import jakarta.transaction.Transactional;
@@ -80,20 +82,20 @@ public class CompanyService {
     //     return result;
     // }
 
-    // public String deleteAll(List<CodeDto> code) {
-    //     String result = "";
-    //     try {
-    //         for(CodeDto temp: code) {
-    //             if(temp != null) {                    
-    //                 Code codeEntity = temp.toEntity();
-    //                 codeRepository.deleteByUpperCodeAndCode(codeEntity);
-    //             } 
-    //         }
-    //         result = "delete";
-    //     } catch (DataAccessException e) {
-    //         e.printStackTrace();
-    //     }
+    public String deleteAll(List<CompanyDto> company) {
+        String result = "";
+        try {
+            for(CompanyDto temp: company) {
+                if(temp != null) {                    
+                    Company companyEntity = temp.toEntity();
+                    companyRepository.deleteByCompanyCode(companyEntity);
+                } 
+            }
+            result = "delete";
+        } catch (DataAccessException e) {
+            e.printStackTrace();
+        }
         
-    //     return result;
-    // }
+        return result;
+    }
 }

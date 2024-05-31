@@ -7,12 +7,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import com.account.accountbook.dto.etc.company.CompanyDto;
 import com.account.accountbook.service.common.JwtService;
 import com.account.accountbook.service.etc.company.CompanyService;
+import com.account.accountbook.utils.CommonUtils;
 
 @RestController
 @SuppressWarnings("rawtypes")
@@ -78,10 +81,10 @@ public class CompanyController {
     //     return CommonUtils.getHttpResponseEntity(result);
     // }
 
-    // @PostMapping("/deleteAll")
-    // public ResponseEntity deleteAll(@RequestBody List<CodeDto> codeList) { 
-    //     String result = commonService.deleteAll(codeList); 
+    @PostMapping("/deleteAll")
+    public ResponseEntity deleteAll(@RequestBody List<CompanyDto> companyList) { 
+        String result = companyService.deleteAll(companyList); 
 
-    //     return CommonUtils.getHttpResponseEntity(result);     
-    // }
+        return CommonUtils.getHttpResponseEntity(result);     
+    }
 }
