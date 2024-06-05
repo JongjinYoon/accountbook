@@ -200,7 +200,7 @@
             <button class="w-10 btn btn-outline-danger" type="submit" @click="deleteData()">삭제</button>
           </div>
           <div class="col-auto">
-            <button class="w-10 btn btn-outline-secondary" @click="back()">뒤로가기</button>
+            <button class="w-10 btn btn-outline-secondary" @click="common.back">뒤로가기</button>
           </div>
         </div>
       </form>
@@ -243,8 +243,6 @@
 <script setup lang="ts">
   import { getApi, postApi } from '@/assets/ts/plugins/axios';
   import { onMounted, reactive, ref, watchEffect } from 'vue';
-  import { useRouter } from 'vue-router';
-  import { useStore } from '@/assets/ts/plugins/store';
   import Input from '@/components/common/elements/basic/Input.vue';
   import Select from '@/components/common/elements/basic/Select.vue';
   import GridHeader from '@/components/common/elements/custom/grid/GridHeader.vue';
@@ -290,8 +288,6 @@
   const items           = ref<Item[]>([])
   const list            = ref<Item[]>([])
   const checkedData     = ref<Item>()
-  const router          = useRouter()
-  const store           = useStore()
   const data            = ref({})
   const rowCount        = ref(0)
   const tableRowCount   = ref(0)
@@ -561,20 +557,14 @@
 
   function save() {
     postApi("/stock/goods/regist", state).then(() => {
-      back()
+      common.back
     })
   }
 
   function deleteData() {
     postApi("/stock/goods/deleteGoods", state.masterForm).then(() => {
-      back()
+      common.back
     })    
-  }
-
-  function back() {
-    store.commit('setIsRouteBack', true)
-
-    router.back()
   }
 
   onMounted(() => {

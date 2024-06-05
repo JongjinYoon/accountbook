@@ -51,7 +51,7 @@
               <button class="w-10 btn btn-outline-danger" type="submit" @click="deleteData()">삭제</button>
             </div>
             <div class="col-auto">
-              <button class="w-10 btn btn-outline-secondary" @click="back()">뒤로가기</button>
+              <button class="w-10 btn btn-outline-secondary" @click="common.back">뒤로가기</button>
             </div>
           </div>
       </form>
@@ -69,17 +69,12 @@
   import Select from '@/components/common/elements/basic/Select.vue';
   import Radio from '@/components/common/elements/basic/Radio.vue';
   import { onMounted, reactive, ref } from 'vue';
-  import { useRouter } from 'vue-router';
-  import { useStore } from '@/assets/ts/plugins/store';
   import common from '@/assets/ts/lib/common';
 
   interface selectItem {
     label: string,
     value: string
   }
-
-  const router = useRouter()
-  const store = useStore()
 
   const data = ref({})
   const state = reactive({
@@ -119,14 +114,8 @@
 
   function deleteData() {
     postApi("/etc/comapny/deleteComapny", state.form).then(() => {
-      back()
+      common.back
     })    
-  }
-
-  function back() {
-    store.commit('setIsRouteBack', true)
-
-    router.back()
   }
 
   onMounted(() => {

@@ -1,5 +1,6 @@
 import _ from "lodash"
 import store from "../plugins/store"
+import { useRouter } from "vue-router"
 
 interface item {
   [key: string]: number | string | boolean
@@ -19,6 +20,7 @@ interface selectItf {
   [key: string]: string
 }
 
+const router = useRouter()
 
 export default {
     install(app: any) {
@@ -109,6 +111,12 @@ export default {
       }
 
       return codeList
+    },
+
+    back() {
+      store.commit('setIsRouteBack', true)
+  
+      router.back()
     }
     
 }
