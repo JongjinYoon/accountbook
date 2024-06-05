@@ -81,19 +81,13 @@
     form: {
       companyCode:"",
       companyName:"",
-      companyType:"",
+      companyType:"C01",
       useYn:"Y"
     }
   })
   
   const comapnyTypeList = ref<selectItem[]>([])
   const readonly = ref(false)
-
-  function getUpperCode() {
-    getApi("/etc/code/getUpperCode", { upperCode: "COMPANY" }).then((res) => {
-      comapnyTypeList.value = common.setSelectItems(res.data)
-    })
-  }
 
   function search() {
     getApi("/etc/comapny/getComapnyDetail", data.value).then((res) => {
@@ -104,7 +98,6 @@
       state.form.companyType = res.data.companyType
 
       state.form.useYn = res.data.useYn
-
     })
   }
 
@@ -126,11 +119,8 @@
 
       search()
     }
+    comapnyTypeList.value.splice(0)
     
-    getUpperCode()
+    comapnyTypeList.value = common.getSelectCode("COMPANY")
   })
 </script>
-
-<style>
-
-</style>
