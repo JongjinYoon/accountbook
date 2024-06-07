@@ -43,6 +43,7 @@
   import SideMenu from './layouts/SideMenu.vue';
   import axios from 'axios';
   import { postApi } from './assets/ts/plugins/axios';
+  import common from './assets/ts/lib/common';
 
   export default defineComponent({
     name: 'App',
@@ -98,6 +99,7 @@
       }
     },
     mounted() {
+     common.setCommonCode()
     }
   })
 </script>

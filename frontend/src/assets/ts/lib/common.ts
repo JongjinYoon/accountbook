@@ -120,10 +120,31 @@ function back() {
   router.back()
 }
 
-function getSelectCode(code: string): any {
-  getApi("/etc/code/getUpperCode", { upperCode: code }).then((res) => {
-    return setSelectItems(res.data)
-  })      
+function getSelectCode(code: string): Array<selectItem> {
+  const commonCodeList = store.state.commonCode
+
+  const result: Array<selectItem> = []
+
+  let i = 0
+  
+  commonCodeList.forEach((Element) => {
+    if(Element.upperCode == code) {
+      result[i].label = Element.code
+
+      result[i].value = Element.codeName
+    }
+    
+    i++
+  })
+
+  return result
+}
+
+function setCommonCode() {
+  getApi("/etc/code/getCode").then((res) => {
+    store.commit('setCommonCode', res.data)
+    console.log("bbb : " , store.state.commonCode)
+  })
 }
 
 export default {
@@ -134,6 +155,7 @@ export default {
     sessionStorageInit,    
     setSelectItems,
     back,    
-    getSelectCode
+    getSelectCode,
+    setCommonCode
 }
 

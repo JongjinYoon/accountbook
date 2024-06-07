@@ -32,7 +32,7 @@ public class CodeCustomRepositoryImpl implements CodeCustomRepository {
         Predicate upperCodePredicate = QUtils.eq(code.upperCode, params.get("upperCode"));
 
         return jpaQueryFactory.selectFrom(code)
-            .where(codeNamePredicate, codePredicate, upperCodePredicate)
+            .where(codeNamePredicate, codePredicate, upperCodePredicate, code.useYn.eq("Y"))
             .orderBy(code.sort.asc())
             .fetch();
     }  

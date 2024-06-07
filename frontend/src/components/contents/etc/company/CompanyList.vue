@@ -5,7 +5,7 @@
         <template v-slot:InputGroup>
           <div class="col-md-3">
             <Select v-model="state.form.comapnyType" 
-                    :items="comapnyTypeList" 
+                    :items="companyTypeList" 
                     :label="'업체분류'" 
                     :id="'comapnyType'"
                     :required="true" 
@@ -101,7 +101,7 @@
     {key: "useYn", value: "사용여부"}
   ])
   const rowCount = ref(0)
-  const comapnyTypeList = ref<selectItem[]>([])
+  const companyTypeList = ref<selectItem[]>([])
   const searchParams: Array<string> = ['companyCode']  
 
   function setViewList(viewList: Array<Item>) {
@@ -139,7 +139,7 @@
 
         obj.value = res.data[i].code
 
-        comapnyTypeList.value.push(obj)
+        companyTypeList.value.push(obj)
       }
     })
   }

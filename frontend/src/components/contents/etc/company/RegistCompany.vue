@@ -6,7 +6,7 @@
         <div class="row g-3">
           <div class="col-sm-6">
             <Select v-model="state.form.companyType" 
-                    :items="comapnyTypeList" 
+                    :items="companyTypeList" 
                     :label="'업체분류'" 
                     :id="'companyType'" 
                     :isAll="false" 
@@ -86,7 +86,7 @@
     }
   })
   
-  const comapnyTypeList = ref<selectItem[]>([])
+  const companyTypeList = ref<selectItem[]>([])
   const readonly = ref(false)
 
   function search() {
@@ -110,7 +110,7 @@
       common.back
     })    
   }
-
+  
   onMounted(() => {
     if(history.state.searchParams != null && history.state.searchParams != 'undefined') {    
       data.value = JSON.parse(history.state.searchParams)
@@ -119,8 +119,10 @@
 
       search()
     }
-    comapnyTypeList.value.splice(0)
-    
-    comapnyTypeList.value = common.getSelectCode("COMPANY")
+    companyTypeList.value.splice(0)
+
+    companyTypeList.value = common.getSelectCode("COMPANY")
+
+    console.log(companyTypeList.value)
   })
 </script>
