@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.account.accountbook.dto.etc.menu.MenuDto;
 import com.account.accountbook.dto.etc.menu.MenuListDto;
+import com.account.accountbook.dto.etc.menu.MenuToCodeDto;
 import com.account.accountbook.service.common.JwtService;
 import com.account.accountbook.service.etc.menu.MenuService;
 import com.account.accountbook.utils.CommonUtils;
@@ -62,8 +63,8 @@ public class MenuController {
     }
 
     @GetMapping("/getUpperMenuCode")
-    public ResponseEntity getUpperMenuCode(@RequestParam("upperMenuCode") String upperMenuCode) {
-        List<MenuDto> upperMenuCodeList = menuService.getUpperMenuCode(upperMenuCode);
+    public ResponseEntity getUpperMenuCode(@RequestParam("upperCode") String upperMenuCode) {
+        List<MenuToCodeDto> upperMenuCodeList = menuService.getUpperMenuCode(upperMenuCode);
 
         return new ResponseEntity<>(upperMenuCodeList, HttpStatus.OK);
     }

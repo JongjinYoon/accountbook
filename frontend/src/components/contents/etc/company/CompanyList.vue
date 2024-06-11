@@ -5,7 +5,7 @@
         <template v-slot:InputGroup>
           <div class="col-md-3">
             <Select v-model="state.form.comapnyType" 
-                    :items="companyTypeList" 
+                    :code="'COMPANY'" 
                     :label="'업체분류'" 
                     :id="'comapnyType'"
                     :required="true" 
@@ -75,11 +75,6 @@
     useYn: string
   }
 
-  interface selectItem {
-    label: string,
-    value: string
-  }
-
   interface Header {
     key: string,
     value: string
@@ -101,7 +96,6 @@
     {key: "useYn", value: "사용여부"}
   ])
   const rowCount = ref(0)
-  const companyTypeList = ref<selectItem[]>([])
   const searchParams: Array<string> = ['companyCode']  
 
   function setViewList(viewList: Array<Item>) {
@@ -125,28 +119,10 @@
 
       rowCount.value = items.value.length
     })
-  }
-
-  function getUpperCode() {
-    getApi("/etc/code/getUpperCode", { upperCode: "COMPANY" }).then((res) => {
-      for(let i = 0; i < res.data.length; i++) {
-        const obj: selectItem = {
-          label:"",
-          value:""
-        }
-
-        obj.label = res.data[i].codeName
-
-        obj.value = res.data[i].code
-
-        companyTypeList.value.push(obj)
-      }
-    })
-  }
+  }  
 
   function deleteAll() {
     postApi("/etc/company/deleteAll", checkedlist.value).then(() => {
-      getUpperCode()
       search()
     })
   }
@@ -158,7 +134,6 @@
   }
 
   onMounted(() => {
-    getUpperCode()
 
     search()
   })

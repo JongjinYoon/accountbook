@@ -6,7 +6,7 @@
         <div class="row g-3">
           <div class="col-sm-6">
             <Select v-model="state.form.companyType" 
-                    :items="companyTypeList" 
+                    :code="'COMPANY'" 
                     :label="'업체분류'" 
                     :id="'companyType'" 
                     :isAll="false" 
@@ -71,11 +71,6 @@
   import { onMounted, reactive, ref } from 'vue';
   import common from '@/assets/ts/lib/common';
 
-  interface selectItem {
-    label: string,
-    value: string
-  }
-
   const data = ref({})
   const state = reactive({
     form: {
@@ -84,9 +79,7 @@
       companyType:"C01",
       useYn:"Y"
     }
-  })
-  
-  const companyTypeList = ref<selectItem[]>([])
+  })  
   const readonly = ref(false)
 
   function search() {
@@ -119,10 +112,5 @@
 
       search()
     }
-    companyTypeList.value.splice(0)
-
-    companyTypeList.value = common.getSelectCode("COMPANY")
-
-    console.log(companyTypeList.value)
   })
 </script>

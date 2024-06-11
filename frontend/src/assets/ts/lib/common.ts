@@ -1,7 +1,6 @@
 import _ from "lodash"
 import store from "../plugins/store"
-import { useRouter } from "vue-router"
-import { getApi } from "../plugins/axios"
+import router from "../plugins/router"
 
 interface item {
   [key: string]: number | string | boolean
@@ -20,8 +19,6 @@ interface selectItem {
 interface selectItf {
   [key: string]: string
 }
-
-const router = useRouter()
 
 /**
  * param으로 넘어온 데이터를 key:value 쌍으로 반환한다.
@@ -120,33 +117,6 @@ function back() {
   router.back()
 }
 
-function getSelectCode(code: string): Array<selectItem> {
-  const commonCodeList = store.state.commonCode
-
-  const result: Array<selectItem> = []
-
-  let i = 0
-  
-  commonCodeList.forEach((Element) => {
-    if(Element.upperCode == code) {
-      result[i].label = Element.code
-
-      result[i].value = Element.codeName
-    }
-    
-    i++
-  })
-
-  return result
-}
-
-function setCommonCode() {
-  getApi("/etc/code/getCode").then((res) => {
-    store.commit('setCommonCode', res.data)
-    console.log("bbb : " , store.state.commonCode)
-  })
-}
-
 export default {
     install(app: any) {
     },
@@ -154,8 +124,6 @@ export default {
     reset,    
     sessionStorageInit,    
     setSelectItems,
-    back,    
-    getSelectCode,
-    setCommonCode
+    back
 }
 

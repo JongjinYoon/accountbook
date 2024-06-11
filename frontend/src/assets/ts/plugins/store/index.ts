@@ -2,12 +2,6 @@ import type { InjectionKey } from "vue";
 import { createStore, useStore as baseUseStore, Store } from "vuex";
 import createPersistedState from 'vuex-persistedstate';
 
-interface code {
-  upperCode: string,
-  code: string,
-  codeName: string
-}
-
 export interface State {
     userTbPk: number
     userId: string
@@ -19,7 +13,6 @@ export interface State {
     currentMenuName: string
     isRouteBack: boolean
     isBookmark: boolean
-    commonCode: Array<code>
 }
 
 export const key: InjectionKey<Store<State>> = Symbol();
@@ -37,8 +30,7 @@ export default createStore<State>({
       currentMenuCode: 'L11',
       currentMenuName: '매입등록',
       isRouteBack: false,
-      isBookmark: false,
-      commonCode: []
+      isBookmark: false
     };
   },
   mutations: {
@@ -71,16 +63,13 @@ export default createStore<State>({
     },
     setActiveMenu(state, activeMenu: number): any {
       state.activeMenu = activeMenu
-    },
-    setCommonCode(state, commonCode: Array<code>): any {
-      state.commonCode = commonCode
     }
   },
   getters: {
   },
   plugins: [
     createPersistedState({
-      paths: ['userTbPk', 'userId', 'activeMenu', 'currentMenuCode','upperMenuName', 'upperMenuCode', 'currentMenuName', 'isBookmark', 'commonCode']
+      paths: ['userTbPk', 'userId', 'activeMenu', 'currentMenuCode','upperMenuName', 'upperMenuCode', 'currentMenuName', 'isBookmark']
     })
   ]
 });

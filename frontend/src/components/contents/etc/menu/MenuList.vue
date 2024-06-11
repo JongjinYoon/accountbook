@@ -4,8 +4,9 @@
       <SearchGroup @search="search">
         <template v-slot:InputGroup>
           <div class="col-md-3">
-            <Select v-model="state.form.upperMenuCode" 
-                    :items="upperMenuCodeList" 
+            <Select v-model="state.form.upperMenuCode"
+                    :link="'/etc/menu/getUpperMenuCode'"
+                    :code="'ROOT'" 
                     :label="'상위메뉴'" 
                     :id="'upperMenuCode'" 
                     :isAll="true" 
@@ -82,11 +83,6 @@
     useYn: string
   }
 
-  interface selectItem {
-    label: string,
-    value: string
-  }
-
   interface Header {
     key: string,
     value: string
@@ -113,7 +109,6 @@
     {key: "sort", value: "정렬순서"}
   ])
   const rowCount = ref(0)
-  const upperMenuCodeList = ref<selectItem[]>([])
   const searchParams: Array<string> = ['menuTbPk']  
 
   function setViewList(viewList: Array<Item>) {
@@ -138,26 +133,8 @@
     })
   }
 
-  function getUpperMenuCode() {
-    getApi("/etc/menu/getUpperMenuCode", { upperMenuCode: "ROOT" }).then((res) => {
-      for(let i = 0; i < res.data.length; i++) {
-        const obj: selectItem = {
-          label:"",
-          value:""
-        }
-
-        obj.label = res.data[i].menuName
-
-        obj.value = res.data[i].menuCode
-
-        upperMenuCodeList.value.push(obj)
-      }
-    })
-  }
-
   function deleteAll() {
     postApi("/etc/menu/deleteAll", checkedlist.value).then(() => {
-      getUpperMenuCode()
       search()
     })
   }
@@ -169,8 +146,6 @@
   }
 
   onMounted(() => {
-    getUpperMenuCode()
-
     search()
   })
 

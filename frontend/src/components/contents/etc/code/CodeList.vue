@@ -5,7 +5,7 @@
         <template v-slot:InputGroup>
           <div class="col-md-3">
             <Select v-model="state.form.upperCode" 
-                    :items="upperCodeList" 
+                    :code="'ROOT'" 
                     :label="'코드분류'" 
                     :id="'upperCode'" 
                     :isAll="false" 
@@ -77,11 +77,6 @@
     useYn: string
   }
 
-  interface selectItem {
-    label: string,
-    value: string
-  }
-
   interface Header {
     key: string,
     value: string
@@ -106,7 +101,6 @@
     {key: "useYn", value: "사용여부"}
   ])
   const rowCount = ref(0)
-  const upperCodeList = ref<selectItem[]>([])
   const searchParams: Array<string> = ['upperCode', 'code']  
 
   function setViewList(viewList: Array<Item>) {
@@ -132,26 +126,8 @@
     })
   }
 
-  function getUpperCode() {
-    getApi("/etc/code/getUpperCode", { upperCode: "ROOT" }).then((res) => {
-      for(let i = 0; i < res.data.length; i++) {
-        const obj: selectItem = {
-          label:"",
-          value:""
-        }
-
-        obj.label = res.data[i].codeName
-
-        obj.value = res.data[i].code
-
-        upperCodeList.value.push(obj)
-      }
-    })
-  }
-
   function deleteAll() {
     postApi("/etc/code/deleteAll", checkedlist.value).then(() => {
-      getUpperCode()
       search()
     })
   }
@@ -165,8 +141,6 @@
   }
 
   onMounted(() => {
-    getUpperCode()
-
     search()
   })
 

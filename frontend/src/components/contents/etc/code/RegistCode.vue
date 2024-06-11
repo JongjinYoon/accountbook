@@ -6,7 +6,7 @@
         <div class="row g-3">
           <div class="col-sm-6">
             <Select v-model="state.form.upperCode" 
-                    :items="upperCodeList" 
+                    :code="'ROOT'"  
                     :label="'코드분류'" 
                     :id="'upperCode'" 
                     :isAll="false" 
@@ -62,7 +62,7 @@
               <button class="w-10 btn btn-outline-danger" type="submit" @click="deleteData()">삭제</button>
             </div>
             <div class="col-auto">
-              <button class="w-10 btn btn-outline-secondary" @click="common.back">뒤로가기</button>
+              <button class="w-10 btn btn-outline-secondary" @click="common.back()">뒤로가기</button>
             </div>
           </div>
       </form>
@@ -82,10 +82,10 @@
   import { onMounted, reactive, ref } from 'vue';
   import common from '@/assets/ts/lib/common';
 
-  interface selectItem {
-    label: string,
-    value: string
-  }
+  // interface selectItem {
+  //   label: string,
+  //   value: string
+  // }
 
   const data = ref({})
   const state = reactive({
@@ -98,14 +98,14 @@
     }
   })
 
-  const upperCodeList = ref<selectItem[]>([])
+  //const upperCodeList = ref<selectItem[]>([])
   const readonly = ref(false)
 
-  function getUpperCode() {
-    getApi("/etc/code/getUpperCode", { upperCode: "ROOT" }).then((res) => {
-      upperCodeList.value = common.setSelectItems(res.data)
-    })
-  }
+  // function getUpperCode() {
+  //   getApi("/etc/code/getUpperCode", { upperCode: "ROOT" }).then((res) => {
+  //     upperCodeList.value = common.setSelectItems(res.data)
+  //   })
+  // }
 
   function search() {
     getApi("/etc/code/getCodeDetail", data.value).then((res) => {
@@ -127,7 +127,7 @@
 
   function deleteData() {
     postApi("/etc/code/deleteCode", state.form).then(() => {
-      common.back
+      common.back()
     })    
   }
 
@@ -140,7 +140,7 @@
       search()
     }
     
-    getUpperCode()
+    //getUpperCode()
   })
 </script>
 

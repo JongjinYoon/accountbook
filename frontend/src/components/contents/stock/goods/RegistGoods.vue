@@ -31,7 +31,7 @@
           </div>
           <div class="col-sm-6">
             <Select v-model="state.masterForm.productCode" 
-                    :items="productCodeList" 
+                    :code="'PRODUCT'" 
                     :label="'제품구분'" 
                     :id="'productCode'" 
                     :isAll="false" 
@@ -61,7 +61,7 @@
           <h4 class="mb-1">제작 업체 정보</h4> 
           <div class="col-sm-4">
             <Select v-model="state.masterForm.mainCompanyCode" 
-                    :items="companyCodeList" 
+                    :code="'COMPANY'" 
                     :label="'메인업체'" 
                     :id="'mainCompanyCode'" 
                     :isAll="false" 
@@ -170,7 +170,7 @@
               </div>
               <div class="col text-center border-bottom border-end border-secondary">
                 <GridSelect v-model="state.detailForm[index].subCompanyCode" 
-                            :items="companyCodeList" 
+                            :code="'COMPANY'" 
                             :id="'subCompanyCode'" 
                             :isAll="false" 
                             :required="true"
@@ -210,10 +210,10 @@
     <template v-slot:searchGroup>
       <ModalSearchGroup @searchModal="searchModal">      
         <div class="col-md-3">
-          <ModalSelect v-model="state.modalForm.productCode" :items="productCodeList" :label="'제품구분'" :id="'productCode'" />
+          <ModalSelect v-model="state.modalForm.productCode" :code="'PRODUCT'" :label="'제품구분'" :id="'productCode'" />
         </div>  
         <div class="col-md-3">
-          <ModalSelect v-model="state.modalForm.subCompanyCode" :items="companyCodeList" :label="'제작업체'" :id="'subCompanyCode'" />
+          <ModalSelect v-model="state.modalForm.subCompanyCode" :code="'COMPANY'" :label="'제작업체'" :id="'subCompanyCode'" />
         </div>     
         <div class="col-md-3">
           <ModalInput v-model="state.modalForm.goodsCode" :type="'text'" :id="'goodsCode'" :placeholder="'상품코드'"/>
@@ -363,8 +363,6 @@
     { label: '제작사양' },
     { label: '삭제', col: "1" }
   ])
-  const productCodeList = ref<SelectItem[]>([])
-  const companyCodeList = ref<SelectItem[]>([])
   const textureCodeList = ref<SelectItem[]>([])
   const specCodeList    = ref<SelectItem[]>([])
   const barcodeSeq      = ref("")
@@ -404,28 +402,11 @@
 
       search()
     }
-    
-    getProductCode() // 제품코드
-
-    getCompanyCode() // 제작업체코드
-
     getTextureCode() // 재질코드
 
     getSpec()        // 제품사양코드
 
     getBarcodeSeq()  // 바코드 끝 4자리
-  }
-
-  function getProductCode() {
-    getApi("/etc/code/getUpperCode", { upperCode: "PRODUCT" }).then((res) => {     
-      productCodeList.value = common.setSelectItems(res.data)
-    })
-  }
-
-  function getCompanyCode() {
-    getApi("/etc/code/getUpperCode", { upperCode: "COMPANY" }).then((res) => {     
-      companyCodeList.value = common.setSelectItems(res.data)
-    })
   }
 
   function getTextureCode() {

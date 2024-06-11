@@ -5,13 +5,11 @@
       <form class="needs-validation" novalidate @submit.prevent>
         <div class="row g-3">
           <div class="col-sm-6">
-            <Select v-model="state.form.type" 
-                    :items="typeList" 
-                    :label="'메뉴분류'" 
-                    :id="'type'" 
-                    :isAll="false" 
-                    :required="true"
-            />
+            <label class="form-label">메뉴분류</label>
+            <select class="form-select">
+              <option value="1">대메뉴</option>
+              <option value="2">소메뉴</option>
+            </select>
           </div>
           <div class="col-sm-6">
             <Input v-model="state.form.menuName" 
@@ -25,7 +23,8 @@
         <div class="my-3 row g-3">
           <div class="col-sm-6">
             <Select v-model="state.form.upperMenuCode" 
-                    :items="upperMenuCodeList" 
+                    :link="'/etc/menu/getUpperMenuCode'"
+                    :code="'ROOT'" 
                     :label="'상위메뉴'" 
                     :id="'upperMenuCode'" 
                     :isAll="false" 
@@ -95,11 +94,6 @@
   import { onMounted, reactive, ref } from 'vue';
   import common from '@/assets/ts/lib/common';
 
-  interface selectItem {
-    label: string,
-    value: number | string
-  }
-
   const data = ref({})
   const state = reactive({
     form: {
@@ -113,35 +107,7 @@
       sort: 0
     }
   })
-  const upperMenuCodeList = ref<selectItem[]>([])
-  const typeList = ref<selectItem[]>([
-    {
-      label: "대메뉴",
-      value: 1
-    },
-    {
-      label: "소메뉴",
-      value: 2
-    }
-  ])
   const readonly = ref(false)
-
-  function getUpperMenuCode() {
-    getApi("/etc/menu/getUpperMenuCode", { upperMenuCode: "ROOT" }).then((res) => {
-      for(let i = 0; i < res.data.length; i++) {
-        const obj: selectItem = {
-          label:"",
-          value:""
-        }
-
-        obj.label = res.data[i].menuName
-
-        obj.value = res.data[i].menuCode
-
-        upperMenuCodeList.value.push(obj)
-      }
-    })
-  }
 
   function search() {
     getApi("/etc/menu/getMenuDetail", data.value).then((res) => {
@@ -181,8 +147,6 @@
 
       search()
     }
-    
-    getUpperMenuCode()
   })
 </script>
 

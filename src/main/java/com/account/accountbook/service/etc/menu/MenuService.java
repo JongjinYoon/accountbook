@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestParam;
 import com.account.accountbook.dto.etc.menu.MenuDto;
 import com.account.accountbook.dto.etc.menu.MenuListDto;
+import com.account.accountbook.dto.etc.menu.MenuToCodeDto;
 import com.account.accountbook.entity.etc.menu.Menu;
 import com.account.accountbook.repository.etc.menu.MenuRepository;
 import jakarta.transaction.Transactional;
@@ -36,18 +37,10 @@ public class MenuService {
         return menuDto;
     }
 
-    public List<MenuDto> getUpperMenuCode(String upperMenuCode) {
-        List<Menu> upperMenuCodeList = menuRepository.findByUpperMenuCodeOrderByType(upperMenuCode);
+    public List<MenuToCodeDto> getUpperMenuCode(String upperMenuCode) {
+        List<MenuToCodeDto> upperMenuCodeList = menuRepository.getUpperMenuCode(upperMenuCode);
 
-        List<MenuDto> upperCodeDtoList = new ArrayList<MenuDto>();
-
-        for(Menu temp: upperMenuCodeList) {
-            MenuDto upperMenuCodeDto = MenuDto.of(temp);
-
-            upperCodeDtoList.add(upperMenuCodeDto);
-        }
-
-        return upperCodeDtoList;
+        return upperMenuCodeList;
     }
 
     public String save(MenuDto menu) {
