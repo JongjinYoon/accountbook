@@ -117,6 +117,20 @@ function back() {
   router.back()
 }
 
+/**
+ * 상세보기로 들어온 페이지일 경우 true를 반환한다.
+ * @returns boolean
+ */
+function isUpdate(): boolean {
+  let result = false
+
+  if(history.state.searchParams != null && history.state.searchParams != 'undefined') {
+    result = true
+  }
+
+  return result
+}
+
 export default {
     install(app: any) {
     },
@@ -124,6 +138,7 @@ export default {
     reset,    
     sessionStorageInit,    
     setSelectItems,
-    back
+    back,
+    isUpdate
 }
 

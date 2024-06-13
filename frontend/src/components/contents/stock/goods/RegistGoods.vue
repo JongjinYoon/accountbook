@@ -137,7 +137,7 @@
                 <div class="col text-center border-bottom border-end border-secondary rounded-end">
                 <DropdownInput v-model="state.detailForm[index].texture"  
                                :id="'textureCode'"
-                               :items="textureCodeList"
+                               :code="'TEXTURE'" 
                                :index="index"
                                :required="true"
                                @update="setTextureCode"
@@ -179,7 +179,7 @@
               <div class="col col text-center border-bottom border-end border-secondary">
                 <DropdownInput v-model="state.detailForm[index].spec" 
                                :id="'spec'"
-                               :items="specCodeList"
+                               :code="'SPEC'" 
                                :index="index"
                                :required="true"
                                @update="setSpec"
@@ -275,11 +275,6 @@
     value: string
   }
 
-  interface SelectItem {
-    label: string,
-    value: string
-  }
-
   interface GridHeaderItf {
     label: string,
     col?: string
@@ -363,8 +358,6 @@
     { label: '제작사양' },
     { label: '삭제', col: "1" }
   ])
-  const textureCodeList = ref<SelectItem[]>([])
-  const specCodeList    = ref<SelectItem[]>([])
   const barcodeSeq      = ref("")
   const readonly        = ref(false)
   // update 초기값을 false로 해놓을 경우 search() 전에 watchEffect가 먼저 실행되어 바코드와 상품코드가 신규코드로 생성되므로 초기값 true로 설정
@@ -402,23 +395,7 @@
 
       search()
     }
-    getTextureCode() // 재질코드
-
-    getSpec()        // 제품사양코드
-
     getBarcodeSeq()  // 바코드 끝 4자리
-  }
-
-  function getTextureCode() {
-    getApi("/etc/code/getUpperCode", { upperCode: "TEXTURE" }).then((res) => {     
-      textureCodeList.value = common.setSelectItems(res.data)
-    })
-  }
-
-  function getSpec() {
-    getApi("/etc/code/getUpperCode", { upperCode: "SPEC" }).then((res) => {     
-      specCodeList.value = common.setSelectItems(res.data)
-    })
   }
 
   function getBarcodeSeq() {
@@ -538,13 +515,13 @@
 
   function save() {
     postApi("/stock/goods/regist", state).then(() => {
-      common.back
+      common.back()
     })
   }
 
   function deleteData() {
     postApi("/stock/goods/deleteGoods", state.masterForm).then(() => {
-      common.back
+      common.back()
     })    
   }
 

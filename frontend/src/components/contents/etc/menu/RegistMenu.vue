@@ -74,7 +74,7 @@
               <button class="w-10 btn btn-outline-danger" type="submit" @click="deleteData()">삭제</button>
             </div>
             <div class="col-auto">
-              <button class="w-10 btn btn-outline-secondary" @click="common.back">뒤로가기</button>
+              <button class="w-10 btn btn-outline-secondary" @click="common.back()">뒤로가기</button>
             </div>
           </div>
       </form>
@@ -135,7 +135,7 @@
 
   function deleteData() {
     postApi("/etc/menu/deleteMenu", state.form).then(() => {
-      common.back
+      common.back()
     })    
   }
 

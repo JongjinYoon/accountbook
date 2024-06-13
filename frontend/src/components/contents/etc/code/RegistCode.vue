@@ -82,12 +82,6 @@
   import { onMounted, reactive, ref } from 'vue';
   import common from '@/assets/ts/lib/common';
 
-  // interface selectItem {
-  //   label: string,
-  //   value: string
-  // }
-
-  const data = ref({})
   const state = reactive({
     form: {
       upperCode:"ROOT",
@@ -98,17 +92,10 @@
     }
   })
 
-  //const upperCodeList = ref<selectItem[]>([])
   const readonly = ref(false)
 
-  // function getUpperCode() {
-  //   getApi("/etc/code/getUpperCode", { upperCode: "ROOT" }).then((res) => {
-  //     upperCodeList.value = common.setSelectItems(res.data)
-  //   })
-  // }
-
   function search() {
-    getApi("/etc/code/getCodeDetail", data.value).then((res) => {
+    getApi("/etc/code/getCodeDetail", JSON.parse(history.state.searchParams)).then((res) => {
       state.form.upperCode = res.data.upperCode
 
       state.form.codeName = res.data.codeName
@@ -132,18 +119,9 @@
   }
 
   onMounted(() => {
-    if(history.state.searchParams != null && history.state.searchParams != 'undefined') {    
-      data.value = JSON.parse(history.state.searchParams)
-
+    if(common.isUpdate()) {
       readonly.value = true
-
       search()
     }
-    
-    //getUpperCode()
   })
 </script>
-
-<style>
-
-</style>
