@@ -49,23 +49,21 @@ public class CompanyService {
     //     return upperCodeDtoList;
     // }
 
-    // public String save(CodeDto code) {
-    //     String result = "";
+    public String save(CompanyDto company) {
+        String result = "";
 
-    //     code.setOwner("owner01");
+        try {
+            Company companyEntity = company.toEntity();
 
-    //     try {
-    //         Code codeEntity = code.toEntity();
-
-    //         codeRepository.save(codeEntity);
+            companyRepository.save(companyEntity);
             
-    //         result = "insert";
-    //     } catch (DataAccessException e) {
-    //         e.printStackTrace();
-    //     }
+            result = "insert";
+        } catch (DataAccessException e) {
+            e.printStackTrace();
+        }
         
-    //     return result;
-    // }
+        return result;
+    }
 
     // public String delete(CodeDto code) {
     //     String result = "";

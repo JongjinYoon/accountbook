@@ -510,19 +510,46 @@
         items.value = res.data
         
         tableRowCount.value = items.value.length
-      })
+    })
   }
 
   function save() {
-    postApi("/stock/goods/regist", state).then(() => {
-      common.back()
-    })
+    if(validate()) {
+      postApi("/stock/goods/regist", state).then(() => {
+        common.back()
+      })
+    }    
   }
 
   function deleteData() {
     postApi("/stock/goods/deleteGoods", state.masterForm).then(() => {
       common.back()
     })    
+  }
+
+  function validate() {
+    // 수정화면인 경우 상품코드와 바코드의 중복값을 체크하지 않는다.
+    if(isUpdate.value) {
+      getApi("/stock/goods/validate", { goodsCode: state.masterForm.goodsCode, barcode: state.masterForm.barcode }).then((res) => {
+        console.log(res.data.goodsCode)
+        if(!!res.data.goodsCode) {
+          alert(res.data.goodsCode)
+          return false
+        }
+
+        if(!!res.data.barcode) {
+          alert(res.data.barcode)
+          return false
+        }
+      })      
+    }
+
+    if(!state.masterForm.goodsName) {
+      alert("상품명을 입력해주세요.")
+      return false
+    }
+
+    return true
   }
 
   onMounted(() => {

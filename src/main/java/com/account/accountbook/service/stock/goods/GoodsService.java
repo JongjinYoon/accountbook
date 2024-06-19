@@ -33,9 +33,26 @@ public class GoodsService {
     GoodsDetailRepository goodsDetailRepository;
 
     StringUtil stringUtil;   
-
+    
     public List<GoodsListDto> getList(HashMap<String, String> params) {
         List<GoodsListDto> result = goodsRepository.getGoodsList(params);
+        return result;
+    }
+
+    public HashMap<String, String> validate(String goodsCode, Long barcode) {
+        HashMap<String, String> result = new HashMap<>();
+
+        String validateGoodsCode = goodsRepository.validateGoodsCode(goodsCode);
+
+        String validatebarcode = goodsRepository.validatebarcode(barcode).toString();
+        System.out.println("1111 : " + validateGoodsCode);
+        if(validateGoodsCode != "" && validateGoodsCode != null) {
+            result.put("goodsCode", "상품코드가 중복되었습니다.");
+        }
+        if(validatebarcode != "" && validatebarcode != null) {
+            result.put("barcode", "바코드가 중복되었습니다.");
+        }
+        
         return result;
     }
 
@@ -105,8 +122,7 @@ public class GoodsService {
                     int suffix = (maxValue == null ? 0 : Integer.parseInt(maxValue.substring(1, 4)));
 
                     detailForm.setGoodsDetailCode("S" + String.format("%03d", suffix + 1));
-                }
-                    
+                }                    
 
                 goodsDetailRepository.save(detailForm);
             }

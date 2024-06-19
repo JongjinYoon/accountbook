@@ -122,7 +122,6 @@
   }
 
   function deleteAll() {
-    console.log(checkedlist.value)
     postApi("/stock/goods/deleteAll", checkedlist.value).then(() => {
       search()
     })

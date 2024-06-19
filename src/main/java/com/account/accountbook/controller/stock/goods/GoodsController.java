@@ -3,6 +3,7 @@ package com.account.accountbook.controller.stock.goods;
 import java.util.HashMap;
 import java.util.List;
 
+import org.hibernate.mapping.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -50,6 +51,13 @@ public class GoodsController {
         return new ResponseEntity<>(goodsList, HttpStatus.OK);
     }
 
+    @GetMapping("/validate")
+    public ResponseEntity validate(@RequestParam("goodsCode") String goodsCode, @RequestParam("barcode") Long barcode) {
+        HashMap<String, String> result = goodsService.validate(goodsCode, barcode);
+
+        return new ResponseEntity<>(result, HttpStatus.OK);
+    }
+
     @GetMapping("/getGoodsDetail")
     public ResponseEntity getGoodsDetail(@RequestParam("goodsCode") String goodsCode) {
         GoodsDto goodsMaster = goodsService.getGoodsMaster(goodsCode);
@@ -86,6 +94,13 @@ public class GoodsController {
     @PostMapping("/regist")
     public ResponseEntity save(@RequestBody ObjectNode state) {   
         String result = goodsService.save(state); 
+
+        return CommonUtils.getHttpResponseEntity(result);
+    }
+
+    @PostMapping("/deleteGoods")
+    public ResponseEntity delete(@RequestBody GoodsDto goods) { 
+        String result = goodsService.delete(goods); 
 
         return CommonUtils.getHttpResponseEntity(result);
     }

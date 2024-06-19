@@ -10,4 +10,8 @@ public interface GoodsCustomRepository {
     public List<GoodsListDto> getGoodsList(HashMap<String, String> params);
 
     public Long getBarcodeSeq(String productCode);
+
+    public String validateGoodsCode(String goodsCode);
+
+    public Long validatebarcode(Long barcode);
 }

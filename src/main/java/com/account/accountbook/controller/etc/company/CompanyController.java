@@ -67,12 +67,12 @@ public class CompanyController {
     //     return new ResponseEntity<>(upperCodeList, HttpStatus.OK);
     // }
 
-    // @PostMapping("/registCompany")
-    // public ResponseEntity save(@RequestBody CodeDto code) { 
-    //     String result = commonService.save(code); 
+    @PostMapping("/registCompany")
+    public ResponseEntity save(@RequestBody CompanyDto company) { 
+        String result = companyService.save(company); 
 
-    //     return CommonUtils.getHttpResponseEntity(result);
-    // }
+        return CommonUtils.getHttpResponseEntity(result);
+    }
     
     // @PostMapping("/deleteCompany")
     // public ResponseEntity delete(@RequestBody CodeDto code) { 

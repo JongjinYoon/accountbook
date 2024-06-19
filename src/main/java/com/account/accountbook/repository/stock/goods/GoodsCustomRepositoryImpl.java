@@ -67,4 +67,22 @@ public class GoodsCustomRepositoryImpl implements GoodsCustomRepository {
             .fetchFirst();
         return result;
     }
+
+    @Override
+    public String validateGoodsCode(String goodsCode) {
+        String result = jpaQueryFactory.select(goods.goodsCode)
+            .from(goods)
+            .where(goods.goodsCode.eq(goodsCode))
+            .fetchFirst();
+        return result;
+    }
+
+    @Override
+    public Long validatebarcode(Long barcode) {
+        Long result = jpaQueryFactory.select(goods.barcode)
+            .from(goods)
+            .where(goods.barcode.eq(barcode))
+            .fetchFirst();
+        return result;
+    }
 }
