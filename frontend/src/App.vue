@@ -27,7 +27,8 @@
               </li>
             </ol>
           </nav>
-          <router-view></router-view>
+          <router-view @showAlertModal="showAlertModal"></router-view>
+          <AlertModal :msg="msg" :visible="modalVisible" />
         </main>
       </div>
       <div class="row mt-5"></div>
@@ -43,6 +44,7 @@
   import SideMenu from './layouts/SideMenu.vue';
   import axios from 'axios';
   import { postApi } from './assets/ts/plugins/axios';
+  import AlertModal from '@/components/common/elements/custom/modal/AlertModal.vue';
 
   export default defineComponent({
     name: 'App',
@@ -66,13 +68,16 @@
     },
     components: {
       TopMenu,
-      SideMenu
+      SideMenu,
+      AlertModal
     },
     data() {
       return {
         upperMenuCode: 'ROOT' as string,
         upperMenuName: '' as string,
-        key: 0 as number
+        key: 0 as number,
+        modalVisible: false as boolean,
+        msg: '' as string
        }
     },
     methods: {
@@ -95,6 +100,12 @@
           this.store.commit('setIsBookmark', !this.store.state.isBookmark)
           this.key++
         })
+      },
+      showAlertModal(msg: string) {
+       // const alertModal = new bootstrap.Modal('#alertModal')
+        //alertModal.show()
+        this.msg = msg
+        this.modalVisible = true
       }
     }
   })

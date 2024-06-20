@@ -280,6 +280,8 @@
     col?: string
   }
 
+  const emit = defineEmits(["showAlertModal"])
+
   const items           = ref<Item[]>([])
   const list            = ref<Item[]>([])
   const checkedData     = ref<Item>()
@@ -531,21 +533,21 @@
     // 수정화면인 경우 상품코드와 바코드의 중복값을 체크하지 않는다.
     if(isUpdate.value) {
       getApi("/stock/goods/validate", { goodsCode: state.masterForm.goodsCode, barcode: state.masterForm.barcode }).then((res) => {
-        console.log(res.data.goodsCode)
-        if(!!res.data.goodsCode) {
-          alert(res.data.goodsCode)
+        if(res.data.goodsCodeErrorMsg) {
+          alert(res.data.goodsCodeErrorMsg)
           return false
         }
 
-        if(!!res.data.barcode) {
-          alert(res.data.barcode)
+        if(res.data.barcodeErrorMsg) {
+          alert(res.data.barcodeErrorMsg)
           return false
         }
       })      
     }
 
     if(!state.masterForm.goodsName) {
-      alert("상품명을 입력해주세요.")
+      emit("showAlertModal", "상품명을 입력해주세요.")
+      //alert("상품명을 입력해주세요.")
       return false
     }
 

@@ -44,13 +44,13 @@ public class GoodsService {
 
         String validateGoodsCode = goodsRepository.validateGoodsCode(goodsCode);
 
-        String validatebarcode = goodsRepository.validatebarcode(barcode).toString();
-        System.out.println("1111 : " + validateGoodsCode);
+        Long validatebarcode = goodsRepository.validatebarcode(barcode);
+        
         if(validateGoodsCode != "" && validateGoodsCode != null) {
-            result.put("goodsCode", "상품코드가 중복되었습니다.");
+            result.put("goodsCodeErrorMsg", "상품코드가 중복되었습니다.");
         }
-        if(validatebarcode != "" && validatebarcode != null) {
-            result.put("barcode", "바코드가 중복되었습니다.");
+        if(validatebarcode != null) {
+            result.put("barcodeErrorMsg", "바코드가 중복되었습니다.");
         }
         
         return result;
