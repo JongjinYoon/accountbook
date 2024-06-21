@@ -28,7 +28,9 @@
             </ol>
           </nav>
           <router-view @showAlertModal="showAlertModal"></router-view>
-          <AlertModal :msg="msg" :visible="modalVisible" />
+          <Teleport to="body">
+            <AlertModal :msg="msg" :visible="modalVisible" @close="close()"/>
+          </Teleport>
         </main>
       </div>
       <div class="row mt-5"></div>
@@ -102,10 +104,11 @@
         })
       },
       showAlertModal(msg: string) {
-       // const alertModal = new bootstrap.Modal('#alertModal')
-        //alertModal.show()
         this.msg = msg
         this.modalVisible = true
+      },
+      close() {
+        this.modalVisible = false
       }
     }
   })
