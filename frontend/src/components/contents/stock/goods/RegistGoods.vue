@@ -534,12 +534,12 @@
     if(isUpdate.value) {
       getApi("/stock/goods/validate", { goodsCode: state.masterForm.goodsCode, barcode: state.masterForm.barcode }).then((res) => {
         if(res.data.goodsCodeErrorMsg) {
-          alert(res.data.goodsCodeErrorMsg)
+          emit("showAlertModal", res.data.goodsCodeErrorMsg)
           return false
         }
 
         if(res.data.barcodeErrorMsg) {
-          alert(res.data.barcodeErrorMsg)
+          emit("showAlertModal", res.data.barcodeErrorMsg)
           return false
         }
       })      
@@ -547,7 +547,6 @@
 
     if(!state.masterForm.goodsName) {
       emit("showAlertModal", "상품명을 입력해주세요.")
-      //alert("상품명을 입력해주세요.")
       return false
     }
 
