@@ -530,25 +530,22 @@
 
   async function validate() {
     const validate = ref(true)
-    // 수정화면인 경우 상품코드와 바코드의 중복값을 체크하지 않는다.
-    if(isUpdate.value) {
-      await getApi("/stock/goods/validate", { goodsCode: state.masterForm.goodsCode, barcode: state.masterForm.barcode }).then((res) => {
-        if(res.data.goodsCodeErrorMsg) {
-          emit("showAlertModal", res.data.goodsCodeErrorMsg)
-          validate.value = false
-        }
-
-        if(res.data.barcodeErrorMsg) {
-          emit("showAlertModal", res.data.barcodeErrorMsg)
-          validate.value = false
-        }
-      })      
-    }
 
     if(!state.masterForm.goodsName) {
       emit("showAlertModal", "상품명을 입력해주세요.")
       validate.value = false
     }
+    
+    // 수정화면인 경우 상품코드와 바코드의 중복값을 체크하지 않는다.
+    if(isUpdate.value) {      
+      const res = await getApi("/stock/goods/validate", { goodsCode: state.masterForm.goodsCode, barcode: state.masterForm.barcode })
+
+      if(res.data.barcodeErrorMsg || res.data.goodsCodeErrorMsg) {
+        emit("showAlertModal", res.data.barcodeErrorMsg ? res.data.barcodeErrorMsg : res.data.goodsCodeErrorMsg)
+        validate.value = false
+      }
+    }
+    
     return validate.value
   }
 
