@@ -36,8 +36,6 @@ public class GoodsDetailListDto {
 
   private String spec;
 
-  private String useYn;
-
   private String deleteYn;
 
   private static ModelMapper modelMapper = new ModelMapper();

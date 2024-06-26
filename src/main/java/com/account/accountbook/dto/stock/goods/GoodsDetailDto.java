@@ -34,8 +34,6 @@ public class GoodsDetailDto {
 
   private String spec;
 
-  private String useYn;
-
   private String deleteYn;
 
   public GoodsDetail toEntity() {
@@ -50,7 +48,6 @@ public class GoodsDetailDto {
             .subCompanyCode(subCompanyCode)
             .productCode(productCode)
             .spec(spec)
-            .useYn(useYn)
             .deleteYn(deleteYn)
             .build();
   }

@@ -40,8 +40,6 @@ public class GoodsDto {
 
   private int goodsPrice;
 
-  private String useYn;
-
   private String deleteYn;
 
   public Goods toEntity() {
@@ -58,7 +56,6 @@ public class GoodsDto {
             .totalProdCnt(totalProdCnt)
             .totalProdPrice(totalProdPrice)
             .goodsPrice(goodsPrice)
-            .useYn(useYn)
             .deleteYn(deleteYn)
             .build();
   }

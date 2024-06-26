@@ -302,7 +302,6 @@
     totalProdCnt: 0,
     totalProdPrice: 0, 
     goodsPrice: 0,
-    useYn: 'Y',
     deleteYn: 'N'
   }
   const initModalForm = {
@@ -515,8 +514,8 @@
     })
   }
 
-  function save() {
-    if(validate()) {
+  async function save() {
+    if(await validate()) {
       postApi("/stock/goods/regist", state).then(() => {
         common.back()
       })
@@ -529,28 +528,28 @@
     })    
   }
 
-  function validate() {
+  async function validate() {
+    const validate = ref(true)
     // 수정화면인 경우 상품코드와 바코드의 중복값을 체크하지 않는다.
     if(isUpdate.value) {
-      getApi("/stock/goods/validate", { goodsCode: state.masterForm.goodsCode, barcode: state.masterForm.barcode }).then((res) => {
+      await getApi("/stock/goods/validate", { goodsCode: state.masterForm.goodsCode, barcode: state.masterForm.barcode }).then((res) => {
         if(res.data.goodsCodeErrorMsg) {
           emit("showAlertModal", res.data.goodsCodeErrorMsg)
-          return false
+          validate.value = false
         }
 
         if(res.data.barcodeErrorMsg) {
           emit("showAlertModal", res.data.barcodeErrorMsg)
-          return false
+          validate.value = false
         }
       })      
     }
 
     if(!state.masterForm.goodsName) {
       emit("showAlertModal", "상품명을 입력해주세요.")
-      return false
+      validate.value = false
     }
-
-    return true
+    return validate.value
   }
 
   onMounted(() => {

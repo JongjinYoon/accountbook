@@ -63,9 +63,6 @@ public class Goods extends BaseEntity {
   @Column(name = "goods_price")
   private int goodsPrice;
   
-  @Column(name = "use_yn")
-  private String useYn;
-
   @Column(name = "delete_yn")
   private String deleteYn; 
 

@@ -61,9 +61,6 @@ public class GoodsDetail extends BaseEntity {
   @Column(name = "spec")
   private String spec;  
   
-  @Column(name = "use_yn")
-  private String useYn;
-
   @Column(name = "delete_yn")
   private String deleteYn;
   
