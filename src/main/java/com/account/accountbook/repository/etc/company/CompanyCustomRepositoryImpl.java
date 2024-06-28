@@ -52,7 +52,18 @@ public class CompanyCustomRepositoryImpl implements CompanyCustomRepository {
             .from(company)
             .where(companyNamePredicate, companyCodePredicate, companyTypePredicate)
             .fetch();
-    }  
+    } 
+
+    @Override
+    public String getMaxCompanyCode(String companyType) {
+        Predicate productCodePredicate = QUtils.contains(company.companyCode, companyType);
+
+        String result = jpaQueryFactory.select(company.companyCode.max())
+            .from(company)
+            .where(productCodePredicate)
+            .fetchFirst();
+        return result;
+    }
 
     // @Override
     // public List<Code> getItemCodeList(String upperCodeParam, String codeParam) {        

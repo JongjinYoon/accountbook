@@ -102,7 +102,6 @@
     list.value.splice(0)
 
     list.value = viewList
-
   }
   
   function setCheckBox(param: Array<Item>) {
@@ -129,12 +128,10 @@
 
   function reset() {
     state.form = common.reset(state.form)
-
     search()
   }
 
   onMounted(() => {
-
     search()
   })
 

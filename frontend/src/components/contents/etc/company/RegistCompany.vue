@@ -1,7 +1,7 @@
 <template>
   <div class="row g-5 mt-2">    
     <div class="col-md-7 col-lg-8">
-      <h4 class="mb-3">코드등록</h4>
+      <h4 class="mb-3">업체등록</h4>
       <form class="needs-validation" novalidate @submit.prevent>
         <div class="row g-3">
           <div class="col-sm-6">
@@ -15,23 +15,13 @@
             />
           </div>
           <div class="col-sm-6">
-            <Input v-model="state.form.companyCode" 
-                   :label="'업체코드'" 
-                   :id="'companyCode'" 
-                   :required="true"
-                   :readonly="readonly"
-            />
-          </div>
-        </div>
-        <div class="my-3 row g-3">
-          <div class="col-sm-6">
             <Input v-model="state.form.companyName" 
                    :label="'업체명'" 
                    :id="'companyName'" 
                    :required="true"
             />
           </div>
-        </div>        
+        </div>       
         <div class="row g-3">
           <div class="col-sm-6">
             <div class="my-5">   
@@ -74,7 +64,6 @@
   const data = ref({})
   const state = reactive({
     form: {
-      companyCode:"",
       companyName:"",
       companyType:"C01",
       useYn:"Y"
@@ -83,9 +72,7 @@
   const readonly = ref(false)
 
   function search() {
-    getApi("/etc/comapny/getComapnyDetail", data.value).then((res) => {
-      state.form.companyCode = res.data.companyCode
-
+    getApi("/etc/company/getComapnyDetail", data.value).then((res) => {
       state.form.companyName = res.data.companyName
 
       state.form.companyType = res.data.companyType
@@ -95,11 +82,11 @@
   }
 
   function save() {
-    postApi("/etc/comapny/registComapny", state.form)
+    postApi("/etc/company/registCompany", state.form)
   }
 
   function deleteData() {
-    postApi("/etc/comapny/deleteComapny", state.form).then(() => {
+    postApi("/etc/company/deleteCompany", state.form).then(() => {
       common.back
     })    
   }

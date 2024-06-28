@@ -54,7 +54,19 @@ public class CompanyService {
 
         try {
             Company companyEntity = company.toEntity();
+            String companyType = companyEntity.getCompanyType();
+            String maxCompanyCode = companyRepository.getMaxCompanyCode(companyType);
 
+            System.out.println("maxCompanyCode : " + maxCompanyCode);
+
+            if(maxCompanyCode == null) {
+                companyEntity.setCompanyCode(companyType + "-0000");
+            } else {
+                String seq = String.format("%04d", Integer.parseInt(maxCompanyCode.toString().substring(4, 8)) + 1);
+
+                companyEntity.setCompanyCode(companyType + "-" + seq);
+            }
+            
             companyRepository.save(companyEntity);
             
             result = "insert";

@@ -10,7 +10,7 @@ public interface CompanyCustomRepository {
 
     public List<CompanyDto> getCompanyList(HashMap<String, String> params);
 
-    // public List<Code> getItemCodeList(String upperCode, String code);
+    public String getMaxCompanyCode(String companyType);
 
      public void deleteByCompanyCode(Company company);
 }
