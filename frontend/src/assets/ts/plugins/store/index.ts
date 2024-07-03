@@ -69,6 +69,7 @@ export default createStore<State>({
   },
   plugins: [
     createPersistedState({
+      storage: window.sessionStorage,
       paths: ['userTbPk', 'userId', 'activeMenu', 'currentMenuCode','upperMenuName', 'upperMenuCode', 'currentMenuName', 'isBookmark']
     })
   ]
