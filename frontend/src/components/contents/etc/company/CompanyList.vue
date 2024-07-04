@@ -4,10 +4,10 @@
       <SearchGroup @search="search">
         <template v-slot:InputGroup>
           <div class="col-md-3">
-            <Select v-model="state.form.comapnyType" 
+            <Select v-model="state.form.companyType" 
                     :code="'COMPANY'" 
                     :label="'업체분류'" 
-                    :id="'comapnyType'"
+                    :id="'companyType'"
                     :required="true" 
                     @change="search"
             />
@@ -71,7 +71,8 @@
   interface Item {
     companyCode: string,
     companyName: string,
-    comapnyType: string,
+    companyType: string,
+    companyTypeName: string,
     useYn: string
   }
 
@@ -82,7 +83,7 @@
 
   const state = reactive({
     form: {
-      comapnyType: "",
+      companyType: "",
       companyName: ""
     }
   })
@@ -92,7 +93,7 @@
   const checkedlist = ref<Item[]>([])
   const header = ref<Header[]>([
     {key: "companyName", value: "업체명"},
-    {key: "comapnyTypeName", value: "업체분류"},
+    {key: "companyTypeName", value: "업체분류"},
     {key: "useYn", value: "사용여부"}
   ])
   const rowCount = ref(0)
@@ -109,13 +110,13 @@
   }
   
   function search() {
-    state.form = common.sessionStorageInit(state.form)
+    state.form = common.storeBackData(state.form)
 
     getApi("/etc/company/getCompanyList", state.form).then((res) => {
       items.value.splice(0)
 
       items.value = res.data
-
+      
       rowCount.value = items.value.length
     })
   }  

@@ -122,7 +122,7 @@
   }
   
   function search() {
-    state.form = common.sessionStorageInit(state.form)
+    state.form = common.storeBackData(state.form)
 
     getApi("/etc/menu/getMenuList", state.form).then((res) => {
       items.value.splice(0)

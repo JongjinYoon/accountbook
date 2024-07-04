@@ -4,7 +4,7 @@ import java.util.HashMap;
 import java.util.List;
 
 import org.springframework.stereotype.Repository;
-import com.account.accountbook.dto.etc.company.CompanyDto;
+import com.account.accountbook.dto.etc.company.CompanyListDto;
 import com.account.accountbook.entity.etc.code.QCode;
 import com.account.accountbook.entity.etc.company.Company;
 import com.account.accountbook.entity.etc.company.QCompany;
@@ -29,7 +29,7 @@ public class CompanyCustomRepositoryImpl implements CompanyCustomRepository {
     QCode code = QCode.code1;
 
     @Override
-    public List<CompanyDto> getCompanyList(HashMap<String, String> params) {
+    public List<CompanyListDto> getCompanyList(HashMap<String, String> params) {
         Predicate companyNamePredicate = QUtils.contains(company.companyName, params.get("companyName"));
 
         Predicate companyCodePredicate = QUtils.eq(company.companyCode, params.get("companyCode"));
@@ -38,7 +38,7 @@ public class CompanyCustomRepositoryImpl implements CompanyCustomRepository {
 
         return jpaQueryFactory
             .select(Projections
-                    .fields(CompanyDto.class,
+                    .fields(CompanyListDto.class,
                             company.companyCode,
                             company.companyName,
                             company.companyType,
@@ -64,18 +64,6 @@ public class CompanyCustomRepositoryImpl implements CompanyCustomRepository {
             .fetchFirst();
         return result;
     }
-
-    // @Override
-    // public List<Code> getItemCodeList(String upperCodeParam, String codeParam) {        
-    //     Predicate upperCodePredicate = QUtils.eq(code.upperCode, upperCodeParam);
-
-    //     Predicate codePredicate = QUtils.eq(code.code, codeParam);
-
-    //     return jpaQueryFactory.selectFrom(code)
-    //         .where(codePredicate, upperCodePredicate)
-    //         .orderBy(code.sort.asc())
-    //         .fetch();
-    // }
 
     @Override
     public void deleteByCompanyCode(Company params) {

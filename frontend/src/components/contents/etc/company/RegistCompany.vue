@@ -64,6 +64,7 @@
   const data = ref({})
   const state = reactive({
     form: {
+      companyCode:"",
       companyName:"",
       companyType:"C01",
       useYn:"Y"
@@ -72,11 +73,10 @@
   const readonly = ref(false)
 
   function search() {
-    getApi("/etc/company/getComapnyDetail", data.value).then((res) => {
+    getApi("/etc/company/getCompanyDetail", data.value).then((res) => {
+      state.form.companyCode = res.data.companyCode
       state.form.companyName = res.data.companyName
-
       state.form.companyType = res.data.companyType
-
       state.form.useYn = res.data.useYn
     })
   }
@@ -87,7 +87,7 @@
 
   function deleteData() {
     postApi("/etc/company/deleteCompany", state.form).then(() => {
-      common.back
+      common.back()
     })    
   }
   

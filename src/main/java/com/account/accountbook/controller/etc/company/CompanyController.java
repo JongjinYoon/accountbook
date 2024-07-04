@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import com.account.accountbook.dto.etc.company.CompanyDto;
+import com.account.accountbook.dto.etc.company.CompanyListDto;
 import com.account.accountbook.service.common.JwtService;
 import com.account.accountbook.service.etc.company.CompanyService;
 import com.account.accountbook.utils.CommonUtils;
@@ -48,24 +49,17 @@ public class CompanyController {
 
     @GetMapping("/getCompanyList")
     public ResponseEntity getCompanyList(@RequestParam HashMap<String, String> params) {
-        List<CompanyDto> companyList = companyService.getCompanyList(params);
+        List<CompanyListDto> companyList = companyService.getCompanyList(params);
 
         return new ResponseEntity<>(companyList, HttpStatus.OK);
     }
 
-    // @GetMapping("/getCompanyDetail")
-    // public ResponseEntity getCodeDetail(@RequestParam HashMap<String, String> params) {
-    //     CodeDto code = commonService.getCompanyDetail(params);
+    @GetMapping("/getCompanyDetail")
+    public ResponseEntity getCodeDetail(@RequestParam HashMap<String, String> params) {
+        CompanyDto code = companyService.getCompanyDetail(params);
 
-    //     return new ResponseEntity<>(code, HttpStatus.OK);
-    // }
-
-    // @GetMapping("/getUpperCode")
-    // public ResponseEntity getUpperCode(@RequestParam("upperCode") String upperCode) {
-    //     List<CodeDto> upperCodeList = commonService.getUpperCode(upperCode);
-
-    //     return new ResponseEntity<>(upperCodeList, HttpStatus.OK);
-    // }
+        return new ResponseEntity<>(code, HttpStatus.OK);
+    }
 
     @PostMapping("/registCompany")
     public ResponseEntity save(@RequestBody CompanyDto company) { 
@@ -74,12 +68,12 @@ public class CompanyController {
         return CommonUtils.getHttpResponseEntity(result);
     }
     
-    // @PostMapping("/deleteCompany")
-    // public ResponseEntity delete(@RequestBody CodeDto code) { 
-    //     String result = commonService.delete(code); 
+    @PostMapping("/deleteCompany")
+    public ResponseEntity delete(@RequestBody CompanyDto company) { 
+        String result = companyService.delete(company); 
 
-    //     return CommonUtils.getHttpResponseEntity(result);
-    // }
+        return CommonUtils.getHttpResponseEntity(result);
+    }
 
     @PostMapping("/deleteAll")
     public ResponseEntity deleteAll(@RequestBody List<CompanyDto> companyList) { 

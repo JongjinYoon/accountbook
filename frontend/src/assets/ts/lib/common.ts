@@ -86,7 +86,7 @@ function reset(param: Object) {
  * @param param 검색조건
  * @returns form
  */
-function sessionStorageInit(param: Object) {      
+function storeBackData(param: Object) {      
   const form = JSON.parse(sessionStorage.getItem("form"))         // 이전 파라미터
 
   const initForm = JSON.parse(sessionStorage.getItem("initForm")) // 해당 페이지의 초기 파라미터
@@ -109,7 +109,7 @@ function sessionStorageInit(param: Object) {
 }
 
 /**
- * 뒤로가기 시 검색조건을 유지한다.
+ * 뒤로가기
  */
 function back() {
   store.commit('setIsRouteBack', true)
@@ -136,7 +136,7 @@ export default {
     },
     setTable,    
     reset,    
-    sessionStorageInit,    
+    storeBackData,    
     setSelectItems,
     back,
     isUpdate

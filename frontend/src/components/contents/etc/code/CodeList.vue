@@ -115,7 +115,7 @@
   }
   
   function search() {
-    state.form = common.sessionStorageInit(state.form)
+    state.form = common.storeBackData(state.form)
 
     getApi("/etc/code/getCode", state.form).then((res) => {
       items.value.splice(0)

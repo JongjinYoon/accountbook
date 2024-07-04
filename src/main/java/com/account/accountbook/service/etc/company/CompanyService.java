@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
 import com.account.accountbook.dto.etc.company.CompanyDto;
+import com.account.accountbook.dto.etc.company.CompanyListDto;
 import com.account.accountbook.entity.etc.company.Company;
 import com.account.accountbook.repository.etc.company.CompanyRepository;
 
@@ -20,22 +21,21 @@ public class CompanyService {
     @Autowired
     CompanyRepository companyRepository;  
     
-    public List<CompanyDto> getCompanyList(HashMap<String, String> params) {
+    public List<CompanyListDto> getCompanyList(HashMap<String, String> params) {
 
-        List<CompanyDto> companyList = companyRepository.getCompanyList(params);
+        List<CompanyListDto> companyList = companyRepository.getCompanyList(params);
 
         return companyList;
     }
 
-    // public CodeDto getCodeDetail(HashMap<String, String> params) {
+    public CompanyDto getCompanyDetail(HashMap<String, String> params) {
 
-    //     String code = params.get("code");
-    //     String upperCode = params.get("upperCode");
+        String companyCode = params.get("companyCode");
         
-    //     CodeDto codeDto = CodeDto.of(codeRepository.findByUpperCodeAndCode(upperCode, code));
+        CompanyDto companyDto = CompanyDto.of(companyRepository.findByCompanyCode(companyCode));
 
-    //     return codeDto;
-    // }
+        return companyDto;
+    }
 
     // public List<CodeDto> getUpperCode(String upperCode) {
 
@@ -77,20 +77,20 @@ public class CompanyService {
         return result;
     }
 
-    // public String delete(CodeDto code) {
-    //     String result = "";
-    //     try {
-    //         Code codeEntity = code.toEntity();
+    public String delete(CompanyDto company) {
+        String result = "";
+        try {
+            Company companyEntity = company.toEntity();
 
-    //         codeRepository.delete(codeEntity);
+            companyRepository.delete(companyEntity);
 
-    //         result = "delete";
-    //     } catch (DataAccessException e) {
-    //         e.printStackTrace();
-    //     }
+            result = "delete";
+        } catch (DataAccessException e) {
+            e.printStackTrace();
+        }
         
-    //     return result;
-    // }
+        return result;
+    }
 
     public String deleteAll(List<CompanyDto> company) {
         String result = "";

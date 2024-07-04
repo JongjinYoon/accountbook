@@ -110,7 +110,7 @@
   }
   
   function search() {
-    state.form = common.sessionStorageInit(state.form)
+    state.form = common.storeBackData(state.form)
 
     getApi("/stock/goods/getList", state.form).then((res) => {
       items.value.splice(0)
