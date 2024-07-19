@@ -2,8 +2,6 @@ package com.account.accountbook.controller.stock.goods;
 
 import java.util.HashMap;
 import java.util.List;
-
-import org.hibernate.mapping.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

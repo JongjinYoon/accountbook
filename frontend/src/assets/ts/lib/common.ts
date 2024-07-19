@@ -1,6 +1,7 @@
 import _ from "lodash"
 import store from "../plugins/store"
 import router from "../plugins/router"
+import { defineEmits } from 'vue'
 
 interface item {
   [key: string]: number | string | boolean
@@ -131,6 +132,11 @@ function isUpdate(): boolean {
   return result
 }
 
+function showAlertModal(msg: string) {
+  const emit = defineEmits(["showAlertModal"])
+  emit('showAlertModal', msg)
+}
+
 export default {
     install(app: any) {
     },
@@ -139,6 +145,7 @@ export default {
     storeBackData,    
     setSelectItems,
     back,
-    isUpdate
+    isUpdate,
+    showAlertModal
 }
 

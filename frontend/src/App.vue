@@ -27,9 +27,9 @@
               </li>
             </ol>
           </nav>
-          <router-view @showAlertModal="showAlertModal"></router-view>
+          <router-view :eventBus="eventBus"></router-view>
           <Teleport to="body">
-            <AlertModal :msg="msg" :visible="modalVisible" @close="close()"/>
+            <AlertModal :msg="msg" :visible="modalVisible" @close="modalClose()"/>
           </Teleport>
         </main>
       </div>
@@ -39,7 +39,7 @@
 </template>
 
 <script lang="ts">
-  import { defineComponent, watch } from 'vue';
+  import { defineComponent, ref, watch } from 'vue';
   import { useStore } from "@/assets/ts/plugins/store";
   import { useRoute } from 'vue-router';
   import TopMenu from '@/layouts/TopMenu.vue';
@@ -66,7 +66,24 @@
         checkLogin();
       })
 
-      return { store }
+      const msg = ref("")
+      const modalVisible = ref(false)
+
+      /**
+       * 자식 컴포넌트에 공통적으로 사용 할 eventBus 구현
+       */
+      const eventBus = {
+        showAlertModal: function (param: string) {
+          msg.value = param
+          modalVisible.value = true
+        }
+      }
+      
+      function modalClose() {
+        modalVisible.value = false
+      }
+
+      return { store, eventBus, msg, modalVisible, modalClose }
     },
     components: {
       TopMenu,
@@ -77,9 +94,7 @@
       return {
         upperMenuCode: 'ROOT' as string,
         upperMenuName: '' as string,
-        key: 0 as number,
-        modalVisible: false as boolean,
-        msg: '' as string
+        key: 0 as number
        }
     },
     methods: {
@@ -102,13 +117,6 @@
           this.store.commit('setIsBookmark', !this.store.state.isBookmark)
           this.key++
         })
-      },
-      showAlertModal(msg: string) {
-        this.msg = msg
-        this.modalVisible = true
-      },
-      close() {
-        this.modalVisible = false
       }
     }
   })

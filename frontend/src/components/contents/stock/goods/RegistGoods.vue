@@ -280,7 +280,11 @@
     col?: string
   }
 
-  const emit = defineEmits(["showAlertModal"])
+  const props = defineProps<{
+    eventBus: {
+      showAlertModal: (param: string) => void;
+    }
+  }>()
 
   const items           = ref<Item[]>([])
   const list            = ref<Item[]>([])
@@ -532,7 +536,7 @@
     const validate = ref(true)
 
     if(!state.masterForm.goodsName) {
-      emit("showAlertModal", "상품명을 입력해주세요.")
+      props.eventBus.showAlertModal("상품명을 입력해주세요.")
       validate.value = false
     }
     
@@ -541,7 +545,7 @@
       const res = await getApi("/stock/goods/validate", { goodsCode: state.masterForm.goodsCode, barcode: state.masterForm.barcode })
 
       if(res.data.barcodeErrorMsg || res.data.goodsCodeErrorMsg) {
-        emit("showAlertModal", res.data.barcodeErrorMsg ? res.data.barcodeErrorMsg : res.data.goodsCodeErrorMsg)
+        props.eventBus.showAlertModal(res.data.barcodeErrorMsg ? res.data.barcodeErrorMsg : res.data.goodsCodeErrorMsg)
         validate.value = false
       }
     }

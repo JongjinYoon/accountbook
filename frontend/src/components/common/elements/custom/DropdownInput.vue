@@ -80,7 +80,6 @@
   function getItems(code: string) {
     getApi(props.link, { upperCode: code }).then((res) => {
       items.value = common.setSelectItems(res.data)
-      console.log(res.data)
     })
   }
 
