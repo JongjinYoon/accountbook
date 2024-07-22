@@ -256,6 +256,7 @@
   import ModalTable from '@/components/common/elements/custom/modal/ModalTable.vue';
   import Pagination from '@/components/common/Pagination.vue';
   import common from '@/assets/ts/lib/common';
+  import emitter from '@/assets/ts/plugins/emitter';
 
   interface Item {
     goodsDetailCode: string,
@@ -279,12 +280,6 @@
     label: string,
     col?: string
   }
-
-  const props = defineProps<{
-    eventBus: {
-      showAlertModal: (param: string) => void;
-    }
-  }>()
 
   const items           = ref<Item[]>([])
   const list            = ref<Item[]>([])
@@ -536,7 +531,7 @@
     const validate = ref(true)
 
     if(!state.masterForm.goodsName) {
-      props.eventBus.showAlertModal("상품명을 입력해주세요.")
+      emitter.emit('modalControll', "상품명을 입력해주세요.")
       validate.value = false
     }
     
@@ -545,7 +540,7 @@
       const res = await getApi("/stock/goods/validate", { goodsCode: state.masterForm.goodsCode, barcode: state.masterForm.barcode })
 
       if(res.data.barcodeErrorMsg || res.data.goodsCodeErrorMsg) {
-        props.eventBus.showAlertModal(res.data.barcodeErrorMsg ? res.data.barcodeErrorMsg : res.data.goodsCodeErrorMsg)
+        emitter.emit(res.data.barcodeErrorMsg ? res.data.barcodeErrorMsg : res.data.goodsCodeErrorMsg)
         validate.value = false
       }
     }

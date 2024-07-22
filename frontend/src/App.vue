@@ -27,7 +27,7 @@
               </li>
             </ol>
           </nav>
-          <router-view :eventBus="eventBus"></router-view>
+          <router-view></router-view>
           <Teleport to="body">
             <AlertModal :msg="msg" :visible="modalVisible" @close="modalClose()"/>
           </Teleport>
@@ -47,6 +47,7 @@
   import axios from 'axios';
   import { postApi } from './assets/ts/plugins/axios';
   import AlertModal from '@/components/common/elements/custom/modal/AlertModal.vue';
+  import emitter from './assets/ts/plugins/emitter';
 
   export default defineComponent({
     name: 'App',
@@ -67,23 +68,20 @@
       })
 
       const msg = ref("")
-      const modalVisible = ref(false)
-
-      /**
-       * 자식 컴포넌트에 공통적으로 사용 할 eventBus 구현
-       */
-      const eventBus = {
-        showAlertModal: function (param: string) {
-          msg.value = param
-          modalVisible.value = true
-        }
-      }
+      const modalVisible = ref(false)      
       
       function modalClose() {
         modalVisible.value = false
       }
 
-      return { store, eventBus, msg, modalVisible, modalClose }
+      function showAlertModal(param: string) {
+        msg.value = param
+        modalVisible.value = true
+      }
+      
+      emitter.on("modalControll", showAlertModal)
+
+      return { store, msg, modalVisible, modalClose }
     },
     components: {
       TopMenu,
