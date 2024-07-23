@@ -284,7 +284,6 @@
   const items           = ref<Item[]>([])
   const list            = ref<Item[]>([])
   const checkedData     = ref<Item>()
-  const data            = ref({})
   const rowCount        = ref(0)
   const tableRowCount   = ref(0)
   const today           = new Date()
@@ -385,16 +384,13 @@
   /**
    * 컴포넌트 초기화
    */
-  function initComponent() {
-    if(history.state.searchParams != null && history.state.searchParams != 'undefined') {    
-      data.value = JSON.parse(history.state.searchParams)
+  function initComponent() {    
+    readonly.value = history.state.isDetailView // 상세보기로 넘어온 경우 true
 
-      readonly.value = true
+    isUpdate.value = !history.state.isDetailView
 
-      isUpdate.value = false
+    if(readonly.value) search()
 
-      search()
-    }
     getBarcodeSeq()  // 바코드 끝 4자리
   }
 
@@ -469,7 +465,7 @@
   }
 
   function search() {
-    getApi("/stock/goods/getGoodsDetail", data.value).then((res) => {      
+    getApi("/stock/goods/getGoodsDetail", JSON.parse(history.state.searchParams)).then((res) => {      
       state.masterForm = res.data.masterForm
       
       res.data.detailForm.forEach((element: any, index: number) => {

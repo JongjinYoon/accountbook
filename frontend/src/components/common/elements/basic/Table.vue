@@ -83,7 +83,7 @@
   }
 
   function routerLink(index: number) {
-    router.push({path: props.link, state: { searchParams: JSON.stringify(_.pick(props.list[index], props.searchParams))} } as RouteLocationRaw) 
+    router.push({path: props.link, state: { searchParams: JSON.stringify(_.pick(props.list[index], props.searchParams)), isDetailView: true} } as RouteLocationRaw) 
   }
 
   function setCheckBox(index: number) {

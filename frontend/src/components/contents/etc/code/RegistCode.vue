@@ -119,9 +119,8 @@
   }
 
   onMounted(() => {
-    if(common.isUpdate()) {
-      readonly.value = true
-      search()
-    }
+    readonly.value = history.state.isDetailView // 상세보기로 넘어온 경우 true
+    
+    if(readonly.value) search()
   })
 </script>

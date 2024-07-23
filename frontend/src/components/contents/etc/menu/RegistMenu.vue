@@ -94,7 +94,6 @@
   import { onMounted, reactive, ref } from 'vue';
   import common from '@/assets/ts/lib/common';
 
-  const data = ref({})
   const state = reactive({
     form: {
       menuTbPk: "",
@@ -110,7 +109,7 @@
   const readonly = ref(false)
 
   function search() {
-    getApi("/etc/menu/getMenuDetail", data.value).then((res) => {
+    getApi("/etc/menu/getMenuDetail", JSON.parse(history.state.searchParams)).then((res) => {
       state.form.menuTbPk = res.data.menuTbPk
 
       state.form.type = res.data.type
@@ -140,13 +139,9 @@
   }
 
   onMounted(() => {
-    if(history.state.searchParams != null && history.state.searchParams != 'undefined') {    
-      data.value = JSON.parse(history.state.searchParams)
-
-      readonly.value = true
-
-      search()
-    }
+    readonly.value = history.state.isDetailView // 상세보기로 넘어온 경우 true
+    
+    if(readonly.value) search()
   })
 </script>
 

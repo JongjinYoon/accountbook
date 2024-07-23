@@ -61,7 +61,6 @@
   import { onMounted, reactive, ref } from 'vue';
   import common from '@/assets/ts/lib/common';
 
-  const data = ref({})
   const state = reactive({
     form: {
       companyCode:"",
@@ -73,7 +72,7 @@
   const readonly = ref(false)
 
   function search() {
-    getApi("/etc/company/getCompanyDetail", data.value).then((res) => {
+    getApi("/etc/company/getCompanyDetail", JSON.parse(history.state.searchParams)).then((res) => {
       state.form.companyCode = res.data.companyCode
       state.form.companyName = res.data.companyName
       state.form.companyType = res.data.companyType
@@ -92,12 +91,8 @@
   }
   
   onMounted(() => {
-    if(history.state.searchParams != null && history.state.searchParams != 'undefined') {    
-      data.value = JSON.parse(history.state.searchParams)
-
-      readonly.value = true
-
-      search()
-    }
+    readonly.value = history.state.isDetailView // 상세보기로 넘어온 경우 true
+    
+    if(readonly.value) search()
   })
 </script>

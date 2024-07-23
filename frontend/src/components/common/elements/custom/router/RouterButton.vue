@@ -1,5 +1,5 @@
 <template>
-  <router-link :to="props.link">
+  <router-link :to="{ path: props.link, state: { isDetailView: false }}">
     <button class="btn btn-outline-success">
       {{ props.buttonName }}
     </button>
