@@ -144,7 +144,3 @@
     if(readonly.value) search()
   })
 </script>
-
-<style>
-
-</style>

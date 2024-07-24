@@ -380,20 +380,7 @@
 
     state.masterForm.totalProdCnt = state.detailForm.reduce((total, item) => total + item.detailCnt, 0)
   })
-
-  /**
-   * 컴포넌트 초기화
-   */
-  function initComponent() {    
-    readonly.value = history.state.isDetailView // 상세보기로 넘어온 경우 true
-
-    isUpdate.value = !history.state.isDetailView
-
-    if(readonly.value) search()
-
-    getBarcodeSeq()  // 바코드 끝 4자리
-  }
-
+  
   function getBarcodeSeq() {
     getApi("/stock/goods/getBarcodeSeq", { productCode: state.masterForm.productCode }).then((res) => {     
       barcodeSeq.value = res.data
@@ -527,7 +514,7 @@
     const validate = ref(true)
 
     if(!state.masterForm.goodsName) {
-      emitter.emit('modalControll', "상품명을 입력해주세요.")
+      emitter.emit('modalControll', "상품명" + process.env.VUE_APP_INPUT_ERROR_MESSAGE)
       validate.value = false
     }
     
@@ -545,7 +532,13 @@
   }
 
   onMounted(() => {
-    initComponent()
+    readonly.value = history.state.isDetailView // 상세보기로 넘어온 경우 true
+
+    isUpdate.value = !history.state.isDetailView
+
+    if(readonly.value) search()
+
+    getBarcodeSeq()  // 바코드 끝 4자리
   })
 </script>
 
