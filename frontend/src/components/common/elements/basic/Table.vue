@@ -1,6 +1,17 @@
 <template>
   <br>
-    <label>총 {{ props.rowCount }} 건</label>
+    <div class="d-flex justify-content-between align-items-center">
+      <label>총 {{ props.rowCount }} 건</label>    
+      <div class="btn-group">
+        <button class="btn btn-outline-light dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="color: black;">
+          {{ sortLabel }}
+        </button>
+        <ul class="dropdown-menu">
+          <li style="cursor:pointer;" @click="handleChange('기본순', '')">기본순</li>
+          <li style="cursor:pointer;" @click="handleChange('등록순', 'createDate')">등록순</li>
+        </ul>
+      </div>
+    </div>
     <table class="table table-hover border">
     <thead>
       <tr>
@@ -40,6 +51,7 @@
   import _ from 'lodash'
   import { RouteLocationRaw, useRouter } from 'vue-router';
   import common from '@/assets/ts/lib/common';
+  import store from '@/assets/ts/plugins/store';
 
   interface item {
     [key: string]: number | string | boolean
@@ -66,8 +78,11 @@
   })
 
   const emit = defineEmits([
-    'setCheckBox'
+    'setCheckBox',
+    'sortChange'
   ])
+
+  const sortLabel = ref("정렬순서")
 
   const router = useRouter();
   const items = ref<item[]>([])
@@ -110,6 +125,12 @@
     }    
 
     emit('setCheckBox', checkedlist.value)
+  }
+
+  function handleChange(label: string, sortType: string) {
+    sortLabel.value = label
+    store.commit('setSortType', sortType)
+    emit("sortChange")
   }
 
   watch (

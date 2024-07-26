@@ -13,6 +13,7 @@ export interface State {
     currentMenuName: string
     isRouteBack: boolean
     isBookmark: boolean
+    sortType: string
 }
 
 export const key: InjectionKey<Store<State>> = Symbol();
@@ -30,7 +31,8 @@ export default createStore<State>({
       currentMenuCode: 'L11',
       currentMenuName: '매입등록',
       isRouteBack: false,
-      isBookmark: false
+      isBookmark: false,
+      sortType: ""
     };
   },
   mutations: {
@@ -63,6 +65,9 @@ export default createStore<State>({
     },
     setActiveMenu(state, activeMenu: number): any {
       state.activeMenu = activeMenu
+    },
+    setSortType(state, sortType: string): any {
+      state.sortType = sortType
     }
   },
   getters: {

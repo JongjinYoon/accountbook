@@ -514,7 +514,7 @@
     const validate = ref(true)
 
     if(!state.masterForm.goodsName) {
-      emitter.emit('modalControll', "상품명" + process.env.VUE_APP_INPUT_ERROR_MESSAGE)
+      emitter.emit('modalControll', "상품명" + process.env.VUE_APP_INPUT_ERROR_MESSAGE) // 상품명을(를) 입력해주세요.
       validate.value = false
     }
     
@@ -523,7 +523,7 @@
       const res = await getApi("/stock/goods/validate", { goodsCode: state.masterForm.goodsCode, barcode: state.masterForm.barcode })
 
       if(res.data.barcodeErrorMsg || res.data.goodsCodeErrorMsg) {
-        emitter.emit(res.data.barcodeErrorMsg ? res.data.barcodeErrorMsg : res.data.goodsCodeErrorMsg)
+        emitter.emit(res.data.barcodeErrorMsg ? res.data.barcodeErrorMsg : res.data.goodsCodeErrorMsg) // 바코드 / 상품코드가 중복되었습니다.
         validate.value = false
       }
     }
