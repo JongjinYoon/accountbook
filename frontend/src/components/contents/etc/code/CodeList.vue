@@ -47,6 +47,7 @@
                 :header="header" 
                 :rowCount="rowCount"
                 v-on:setCheckBox="setCheckBox"
+                v-on:sortChange="search"
     />
     <Pagination :items="items" 
                 v-on:setViewList="setViewList" 
@@ -68,6 +69,7 @@
   import SearchGroup from '@/components/common/elements/custom/SearchGroup.vue';
   import RouterButton from '@/components/common/elements/custom/router/RouterButton.vue';
   import Select from '@/components/common/elements/basic/Select.vue';
+  import store from '@/assets/ts/plugins/store';
 
   interface Item {
     upperCodeName: string,
@@ -86,7 +88,8 @@
     form: {
       upperCode: "ROOT",
       codeName: "",
-      code: ""
+      code: "",
+      sortType: ""
     }
   })
   
@@ -116,7 +119,8 @@
   
   function search() {
     state.form = common.storeBackData(state.form)
-
+    state.form.sortType = store.state.sortType
+    console.log("??? : ", state.form)
     getApi("/etc/code/getCode", state.form).then((res) => {
       items.value.splice(0)
 

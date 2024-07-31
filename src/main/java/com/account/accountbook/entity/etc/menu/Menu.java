@@ -1,5 +1,7 @@
 package com.account.accountbook.entity.etc.menu;
 
+import com.account.accountbook.entity.common.BaseEntity;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -21,7 +23,7 @@ import lombok.ToString;
 @NoArgsConstructor
 @AllArgsConstructor
 @Table(name = "menu_tb")
-public class Menu {
+public class Menu extends BaseEntity {
   
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
